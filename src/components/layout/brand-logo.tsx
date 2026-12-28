@@ -21,13 +21,13 @@ type BrandLogoProps = {
   priority?: boolean;
 };
 
-/** The G wordmark: a black mark with the letter, wordmark and red full stop. */
+/** The Helix wordmark: a black mark with the letter, wordmark and red full stop. */
 export function BrandLogo({
   href = "/",
   size = "md",
   variant = "full",
   className,
-  label = "G home",
+  label = "Helix home",
 }: BrandLogoProps) {
   const dimensions = SIZE_CLASSES[size];
 
@@ -44,7 +44,7 @@ export function BrandLogo({
           dimensions.mark,
         )}
       >
-        G
+        H
       </span>
       {variant === "full" ? (
         <span
@@ -54,7 +54,7 @@ export function BrandLogo({
             dimensions.name,
           )}
         >
-          G<span className="text-accent">.</span>
+          Helix<span className="text-accent">.</span>
         </span>
       ) : null}
     </Link>

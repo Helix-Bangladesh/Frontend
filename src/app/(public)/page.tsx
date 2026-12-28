@@ -13,9 +13,9 @@ import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/seo/jso
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "G — Thoughtful Tech for Everyday Life",
+  title: "Helix — Thoughtful Tech for Everyday Life",
   description:
-    "Explore smarter technology, everyday essentials and useful gadgets — chargers, cables, power banks and mobile accessories at G in Bangladesh.",
+    "Explore smarter technology, everyday essentials and useful gadgets — chargers, cables, power banks and mobile accessories at Helix in Bangladesh.",
   path: "/",
   // The title already carries the brand; the root template would repeat it.
   absoluteTitle: true,

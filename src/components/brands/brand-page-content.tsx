@@ -37,7 +37,7 @@ function normalizeSort(value: string | null): string {
 
 function initialsOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "G";
+  if (words.length === 0) return "Helix";
   if (words.length === 1) return words[0].slice(0, 1).toUpperCase();
   return (words[0][0] + words[1][0]).toUpperCase();
 }
@@ -99,7 +99,7 @@ export function BrandPageContent({ slug }: { slug: string }) {
     (brand) => brand.slug?.toLowerCase() === normalizedSlug || brandSlug(brand.name) === normalizedSlug,
   );
   const brandName = apiBrand?.name ?? profile?.name ?? null;
-  const tagline = profile?.tagline ?? (brandName ? `Official ${brandName} range at G` : "");
+  const tagline = profile?.tagline ?? (brandName ? `Official ${brandName} range at Helix` : "");
   const logoSrc = apiBrand?.logoUrl && isRenderableImageSrc(apiBrand.logoUrl) ? apiBrand.logoUrl.trim() : null;
 
   const selectedCategory = paramOrNull(searchParams.get("category"));

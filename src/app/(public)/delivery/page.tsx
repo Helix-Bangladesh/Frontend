@@ -4,7 +4,7 @@ import { PolicyLayout, PolicySection } from "@/components/common/policy-layout";
 
 export const metadata: Metadata = {
   title: "Shipping Policy",
-  description: "G shipping policy: delivery times, charges and Cash on Delivery.",
+  description: "Helix shipping policy: delivery times, charges and Cash on Delivery.",
 };
 
 // DRAFT wording. Confirm delivery times and charges with the courier before launch.

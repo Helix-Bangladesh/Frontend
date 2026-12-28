@@ -219,7 +219,7 @@ export function TopPicksGrid() {
 
 export function TopPicks() {
   return (
-    <Section title="G's Top Picks">
+    <Section title="Helix's Top Picks">
       <TopPicksGrid />
     </Section>
   );

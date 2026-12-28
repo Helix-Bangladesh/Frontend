@@ -23,7 +23,7 @@ function post(
     excerpt,
     category: "Charging Tips",
     coverImage,
-    author: "G Editorial",
+    author: "Helix Editorial",
     publishedAt: date,
     content: { type: "doc", content: sections.flatMap(([h, body]) => [heading(h), paragraph(body)]) },
   };

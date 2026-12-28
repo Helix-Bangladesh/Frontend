@@ -39,7 +39,7 @@ export function CartDrawer() {
   );
   const expectedReadiness = getCartPreOrderReadiness(items);
 
-  const orderText = `Hello G! I'd like to place an order:\n${purchasableItems
+  const orderText = `Hello Helix! I'd like to place an order:\n${purchasableItems
     .map(
       (item) =>
         `- ${productShortName(item.product)} x ${item.quantity} - ${formatPrice(

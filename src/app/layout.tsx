@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: ["G", "electronics", "charger", "cable", "power bank", "mobile accessories", "bangladesh"],
+  keywords: ["Helix", "electronics", "charger", "cable", "power bank", "mobile accessories", "bangladesh"],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -80,8 +80,8 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE.url],
   },
   icons: {
-    icon: [{ url: "/logo/g-icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/logo/g-icon.svg" }],
+    icon: [{ url: "/logo/helix-icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/logo/helix-icon.svg" }],
   },
 };
 

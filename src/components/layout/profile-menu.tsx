@@ -49,7 +49,7 @@ export function ProfileMenu() {
             {user?.username ?? "Member"}
           </p>
           <p className="text-xs font-normal text-ink-muted">
-            G member
+            Helix member
           </p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />

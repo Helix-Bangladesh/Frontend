@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: Props) {
           Loved this read?
         </h2>
         <p className="mt-2 text-sm text-ink/50">
-          Shop chargers, cables and power banks at G.
+          Shop chargers, cables and power banks at Helix.
         </p>
         <Link
           href="/shop"

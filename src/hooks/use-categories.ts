@@ -56,7 +56,7 @@ export function useCategories() {
   };
 }
 
-/** Uploaded image first, then bundled art, then a neutral G illustration. */
+/** Uploaded image first, then bundled art, then a neutral Helix illustration. */
 export function categoryImageSrc(category: Pick<StoreCategory, "imageUrl" | "art">): string {
   if (category.imageUrl && isRenderableImageSrc(category.imageUrl)) {
     return category.imageUrl.trim();

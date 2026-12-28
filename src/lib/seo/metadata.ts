@@ -44,7 +44,7 @@ export interface PageMetadataInput {
   noIndex?: boolean;
   /**
    * Emit the title verbatim. Needed by the homepage, whose already contains the
-   * brand — otherwise the root layout's `%s | G` template appends it twice.
+   * brand — otherwise the root layout's `%s | Helix` template appends it twice.
    */
   absoluteTitle?: boolean;
 }

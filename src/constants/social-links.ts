@@ -5,8 +5,8 @@
 /**
  * Social profiles shown in the storefront footer.
  *
- * Add G's real profile URLs here at launch. Until then each network renders as
- * "coming soon" instead of linking to an account that does not belong to G.
+ * Add Helix's real profile URLs here at launch. Until then each network renders as
+ * "coming soon" instead of linking to an account that does not belong to Helix.
  */
 
 /** Social network keys used by the footer icons and the SEO sameAs map. */

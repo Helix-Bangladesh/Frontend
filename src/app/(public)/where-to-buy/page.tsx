@@ -6,7 +6,7 @@ import { STORES } from "@/constants/stores";
 
 export const metadata: Metadata = {
   title: "Where to Buy & Service Centres",
-  description: "Find a G store or service centre near you, or order online with delivery all over Bangladesh.",
+  description: "Find a Helix store or service centre near you, or order online with delivery all over Bangladesh.",
 };
 
 // The shops and centres are placeholders in constants/stores.ts.
@@ -43,7 +43,7 @@ export default function WhereToBuyPage() {
     <div className="mx-auto max-w-[1100px] px-4 py-10 lg:px-12">
       <h1 className="font-sans! text-3xl font-semibold! text-ink">Where to Buy &amp; Service Centres</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
-        Buy from a G store, or order online and we deliver all over Bangladesh with Cash on Delivery.
+        Buy from a Helix store, or order online and we deliver all over Bangladesh with Cash on Delivery.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/shop" className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white no-underline hover:bg-accent-dark">

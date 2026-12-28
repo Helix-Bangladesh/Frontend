@@ -308,7 +308,7 @@ function ComboDetailContent({ slug }: { slug: string }) {
                   <div>
                     <p className="text-xs uppercase tracking-wider text-ink-muted">Brand</p>
                     <p className="mt-1 font-medium text-ink">
-                      {displayCombo.brand || "G Bundle"}
+                      {displayCombo.brand || "Helix Bundle"}
                     </p>
                   </div>
                   <div>

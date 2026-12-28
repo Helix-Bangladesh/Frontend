@@ -31,7 +31,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: `${name} Products Price in Bangladesh`,
-    description: `Shop ${name} products at G — genuine warranty, cash on delivery and delivery all over Bangladesh.`,
+    description: `Shop ${name} products at Helix — genuine warranty, cash on delivery and delivery all over Bangladesh.`,
     path: `/brands/${slug}`,
   });
 }

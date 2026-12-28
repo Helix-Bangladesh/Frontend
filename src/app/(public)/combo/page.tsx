@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
     // No brand suffix: the root template already appends the site name.
     title: "Bundles",
     description:
-        "G charging bundles: buy the pieces together at one price.",
+        "Helix charging bundles: buy the pieces together at one price.",
     path: "/combo",
 });
 

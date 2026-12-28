@@ -40,7 +40,7 @@ const POINTS = [
   { icon: <TruckIcon />, lines: ["Delivery", "All over Bangladesh"] },
   { icon: <ShieldIcon />, lines: [`${WARRANTY_MONTHS} Months`, "Warranty"] },
   { icon: <SupportIcon />, lines: ["Cash on Delivery", "Pay when it arrives"] },
-  { icon: <BangladeshMap className={iconClass} />, lines: ["Curated Tech", "Chosen by G"] },
+  { icon: <BangladeshMap className={iconClass} />, lines: ["Curated Tech", "Chosen by Helix"] },
 ];
 
 export function TrustStrip() {

@@ -4,14 +4,14 @@ import { PolicyLayout, PolicySection } from "@/components/common/policy-layout";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of the G store, your orders and your account.",
+    "The terms that govern your use of the Helix store, your orders and your account.",
 };
 
 export default function TermsOfServicePage() {
   return (
     <PolicyLayout
       title="Terms of Service"
-      intro="These terms govern your use of the G store. By browsing or ordering from us, you agree to them."
+      intro="These terms govern your use of the Helix store. By browsing or ordering from us, you agree to them."
     >
       <PolicySection title="Using Our Store">
         <p>
@@ -73,7 +73,7 @@ export default function TermsOfServicePage() {
 
       <PolicySection title="Intellectual Property">
         <p>
-          The G name and logo, and the content of this store, belong to their
+          The Helix name and logo, and the content of this store, belong to their
           owners or licensors. Brand names and product imagery belong to their
           respective owners and are used to identify the goods we sell.
         </p>

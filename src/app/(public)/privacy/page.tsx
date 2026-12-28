@@ -4,7 +4,7 @@ import { PolicyLayout, PolicySection } from "@/components/common/policy-layout";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How G collects, uses and protects your personal information — including the third-party services we rely on.",
+    "How Helix collects, uses and protects your personal information — including the third-party services we rely on.",
 };
 
 export default function PrivacyPolicyPage() {

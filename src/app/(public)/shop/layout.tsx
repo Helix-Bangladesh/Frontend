@@ -18,7 +18,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Shop All Products",
   description:
-    "Chargers, cables, power banks and mobile accessories from G, delivered across Bangladesh.",
+    "Chargers, cables, power banks and mobile accessories from Helix, delivered across Bangladesh.",
   path: "/shop",
 });
 

@@ -19,7 +19,7 @@ const CARD_CLASSES = "w-full sm:w-full";
 
 /** Title band wording and pictures for the whole shop and for each category. */
 const COLLECTIONS: Record<string, { text: string; art: string[] }> = {
-  all: { text: "Power banks, chargers, cables and mobile accessories from G, for charging at home, at work and on the road.", art: ["power-bank", "charger", "cable", "wireless-charger"] },
+  all: { text: "Power banks, chargers, cables and mobile accessories from Helix, for charging at home, at work and on the road.", art: ["power-bank", "charger", "cable", "wireless-charger"] },
   "power-banks": { text: "Carry extra charge for your phone and other devices when there is no socket nearby.", art: ["hero-power-banks"] },
   chargers: { text: "Wall chargers for charging phones and other devices at home and in the office.", art: ["hero-chargers"] },
   cables: { text: "Charging and data cables for everyday connections.", art: ["hero-cables"] },
@@ -36,7 +36,7 @@ const COLLECTIONS: Record<string, { text: string; art: string[] }> = {
 const LISTING_TABS = {
   new: {
     title: "New Arrivals",
-    description: "The latest products at G",
+    description: "The latest products at Helix",
   },
   popular: {
     title: "Popular Picks",
@@ -342,7 +342,7 @@ function ShopContent() {
   const collection =
     COLLECTIONS[selectedCategory ?? "all"] ??
     (chosen
-      ? { text: `Explore ${chosen.label} at G.`, art: chosen.art ? [chosen.art] : [] }
+      ? { text: `Explore ${chosen.label} at Helix.`, art: chosen.art ? [chosen.art] : [] }
       : COLLECTIONS.all);
   const title = searchLabel
     ? `Search results for "${searchLabel}"`

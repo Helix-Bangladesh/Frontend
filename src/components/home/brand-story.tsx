@@ -6,9 +6,9 @@ export function BrandStory() {
     <Section>
       <div className="grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div className="lg:pl-24">
-          <h2 className="font-sans text-2xl font-semibold">About G</h2>
+          <h2 className="font-sans text-2xl font-semibold">About Helix</h2>
           <p className="mt-4 max-w-sm text-base leading-relaxed text-ink">
-            G is a considered edit of chargers, power banks, cables and accessories in Bangladesh. You can buy online with cash on delivery, and shops can order from us in bulk.
+            Helix is a considered edit of chargers, power banks, cables and accessories in Bangladesh. You can buy online with cash on delivery, and shops can order from us in bulk.
           </p>
           <Link href="/about" className="mt-6 inline-block rounded-full bg-accent px-8 py-3 text-sm font-semibold text-white no-underline hover:bg-accent-dark">
             About Us

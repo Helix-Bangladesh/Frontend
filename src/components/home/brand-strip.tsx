@@ -2,7 +2,7 @@ import Link from "next/link";
 import { brandSlug } from "@/constants/brands";
 
 /**
- * The electronics brands the G store is built to carry. Edit this list as the
+ * The electronics brands the Helix store is built to carry. Edit this list as the
  * catalogue grows — each logo links to that brand's page and loads the artwork
  * at `/public/brands/<slug>.svg`.
  */

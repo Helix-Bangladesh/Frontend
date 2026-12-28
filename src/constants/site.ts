@@ -4,25 +4,24 @@ import type { Product } from "@/types/product";
 // resolves relative specifiers by their real file name.
 import { CATALOG_2026_PRODUCTS } from "./catalog-2026.ts";
 
-export const SITE_NAME = "G";
+export const SITE_NAME = "Helix";
 export const SITE_DESCRIPTION =
-  "Thoughtfully chosen technology, everyday essentials and useful gadgets from G in Bangladesh.";
-// TODO: set the real G domain before deploying.
-export const SITE_URL = "http://localhost:3000";
+  "Thoughtfully chosen technology, everyday essentials and useful gadgets from Helix in Bangladesh.";
+export const SITE_URL = "https://helixbangladesh.com";
 
 // WhatsApp order number (international format, digits only).
-// PLACEHOLDERS: replace these three with the real G details before launch.
+// PLACEHOLDERS: replace these three with the real Helix details before launch.
 export const SITE_WHATSAPP: string = "123456789";
-export const SITE_EMAIL: string = "hello@g.example";
+export const SITE_EMAIL: string = "hello@helixbangladesh.com";
 export const SITE_PHONE: string = "123456789";
 // PLACEHOLDER Facebook page name (used for the Messenger chat button): facebook.com/<name>.
-export const SITE_FACEBOOK_PAGE: string = "g.bd";
+export const SITE_FACEBOOK_PAGE: string = "helixbangladesh";
 
 // PLACEHOLDER hours: confirm before launch.
 export const SUPPORT_HOURS: string = "10:00 AM – 6:00 PM, Saturday to Thursday";
 
 // TODO: replace with the hashtag you will use.
-export const SITE_HASHTAG = "#G";
+export const SITE_HASHTAG = "#Helix";
 
 // TODO: confirm the warranty period before launch.
 export const WARRANTY_MONTHS = 6;

@@ -5,7 +5,7 @@ import { WARRANTY_MONTHS } from "@/constants/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "About G: thoughtfully chosen chargers, cables, power banks and mobile accessories in Bangladesh.",
+  description: "About Helix: thoughtfully chosen chargers, cables, power banks and mobile accessories in Bangladesh.",
   alternates: { canonical: "/about" },
 };
 
@@ -15,7 +15,7 @@ const linkClass = "text-accent underline";
 const SECTIONS: { title: string; body: ReactNode }[] = [
   {
     title: "A considered edit of everyday tech",
-    body: "G brings together thoughtfully chosen chargers, cables, power banks and mobile accessories in one dependable place. We want people in Bangladesh to find the technology they use every day, with someone local to turn to afterwards.",
+    body: "Helix brings together thoughtfully chosen chargers, cables, power banks and mobile accessories in one dependable place. We want people in Bangladesh to find the technology they use every day, with someone local to turn to afterwards.",
   },
   {
     title: "Charging for Everyday Life",
@@ -34,7 +34,7 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
     title: "Growing With Our Dealers",
     body: (
       <>
-        We want G to be easy to find across Bangladesh. Retailers and wholesalers are welcome to{" "}
+        We want Helix to be easy to find across Bangladesh. Retailers and wholesalers are welcome to{" "}
         <Link href="/dealer-enquiry" className={linkClass}>send a dealer enquiry</Link>.
       </>
     ),

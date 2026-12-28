@@ -43,7 +43,7 @@ function CategoryBannerImage({ banner, slug, title }: { banner: CategoryBanner |
   const image = (
     <img
       src={imageUrl}
-      alt={banner?.altText || `G ${title} banner`}
+      alt={banner?.altText || `Helix ${title} banner`}
       className="block h-auto w-full rounded-[8px]"
     />
   );
@@ -74,12 +74,12 @@ export function CategoryShowcase() {
   return (
     <>
       {blocks.map((block) => (
-        <section key={block.slug} className="mx-auto max-w-[1440px] px-3 py-6 sm:px-6 lg:px-12 lg:py-8" aria-label={`G ${block.title}`}>
+        <section key={block.slug} className="mx-auto max-w-[1440px] px-3 py-6 sm:px-6 lg:px-12 lg:py-8" aria-label={`Helix ${block.title}`}>
           <div className="mb-5 sm:mb-6">
             <CategoryBannerImage banner={bySlug[block.slug]} slug={block.slug} title={block.title} />
           </div>
 
-          <SectionBoxHeader title={`G ${block.title}`} action={<ViewAllLink href={categoryHref(block.slug)} />} />
+          <SectionBoxHeader title={`Helix ${block.title}`} action={<ViewAllLink href={categoryHref(block.slug)} />} />
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4">
             {block.items.map((product: Product) => (

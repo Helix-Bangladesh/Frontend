@@ -43,12 +43,12 @@ export function Footer() {
         <div className="mx-auto max-w-[1360px] px-6 pb-7 pt-10 sm:px-10 sm:pt-12 max-md:pb-[calc(112px+env(safe-area-inset-bottom))]">
           <div className="flex flex-col gap-5 border-b border-white/10 pb-8 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-2.5">
-              <Link href="/" aria-label="G home" className="inline-flex w-fit items-center gap-2.5 no-underline">
+              <Link href="/" aria-label="Helix home" className="inline-flex w-fit items-center gap-2.5 no-underline">
                 <span className="grid h-9 w-9 place-items-center rounded-[11px] bg-white text-[23px] font-semibold leading-none text-ink">
-                  G
+                  H
                 </span>
                 <span className="text-[22px] font-semibold leading-none tracking-[-0.075em] text-white">
-                  G<span className="text-accent">.</span>
+                  Helix<span className="text-accent">.</span>
                 </span>
               </Link>
               <p className="text-sm text-white/50">Thoughtful technology for the everyday.</p>

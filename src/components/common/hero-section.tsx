@@ -17,7 +17,7 @@ type HeroImageSlide = {
   altText?: string;
 };
 
-/** The G-branded fallback shown while no banners have been published. */
+/** The Helix-branded fallback shown while no banners have been published. */
 type HeroGSlide = {
   kind: "g";
   id: string;
@@ -43,7 +43,7 @@ const G_SLIDES: HeroGSlide[] = [
   {
     kind: "g",
     id: "g-discover",
-    eyebrow: "The G edit / Everyday tech",
+    eyebrow: "The Helix edit / Everyday tech",
     title: "Discover what's next.",
     text: "Explore smarter technology, everyday essentials, and useful gadgets from the brands you trust.",
     primaryLabel: "Explore products",
@@ -124,7 +124,7 @@ function ImageSlidePoster({ slide, priority }: { slide: HeroImageSlide; priority
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={posterSrc(slide.imageUrl)}
-      alt={slide.altText?.trim() || "G promotion"}
+      alt={slide.altText?.trim() || "Helix promotion"}
       className="h-full w-full object-cover"
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
@@ -133,7 +133,7 @@ function ImageSlidePoster({ slide, priority }: { slide: HeroImageSlide; priority
 }
 
 /**
- * The G Liquid Glass banner — a compact strip with copy on the left and the
+ * The Helix Liquid Glass banner — a compact strip with copy on the left and the
  * product stage on the right, sized to the Motion View banner proportion
  * (~2.9:1 on desktop) rather than a tall hero.
  */

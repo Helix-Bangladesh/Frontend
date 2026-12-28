@@ -4,7 +4,7 @@ import { SITE_EMAIL, SITE_PHONE, WARRANTY_MONTHS } from "@/constants/site";
 
 export const metadata: Metadata = {
   title: "Dealer Enquiry",
-  description: "Sell G chargers, cables and power banks. Send a dealer, wholesale or bulk order enquiry to G.",
+  description: "Sell Helix chargers, cables and power banks. Send a dealer, wholesale or bulk order enquiry to Helix.",
   alternates: { canonical: "/dealer-enquiry" },
 };
 
@@ -22,7 +22,7 @@ const REASONS = [
   { title: "Dealer pricing", text: "Prices for retailers, wholesalers and bulk buyers are shared on enquiry." },
   { title: "Warranty support", text: `Products carry a ${WARRANTY_MONTHS} month warranty against manufacturing defects.` },
   { title: "Delivery across Bangladesh", text: "Orders can be sent to your shop or warehouse." },
-  { title: "A local contact", text: "You deal with G for orders, stock and after-sales questions." },
+  { title: "A local contact", text: "You deal with Helix for orders, stock and after-sales questions." },
 ];
 
 export default function DealerEnquiryPage() {
@@ -32,7 +32,7 @@ export default function DealerEnquiryPage() {
     <div className="mx-auto max-w-[1100px] px-4 py-10 md:py-14">
       <h1 className="text-center font-sans! text-3xl font-semibold! text-ink md:text-4xl">Dealer Enquiry</h1>
       <p className="mx-auto mt-3 max-w-[640px] text-center text-sm leading-6 text-ink-muted md:text-base">
-        Sell G products in your shop, supply other retailers, or order in bulk for your company.
+        Sell Helix products in your shop, supply other retailers, or order in bulk for your company.
       </p>
 
       <h2 className="mt-10 font-sans! text-lg font-semibold! text-ink">Our Offerings</h2>

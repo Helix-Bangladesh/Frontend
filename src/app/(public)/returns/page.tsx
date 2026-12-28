@@ -4,7 +4,7 @@ import { WARRANTY_MONTHS } from "@/constants/site";
 
 export const metadata: Metadata = {
   title: "Cancellation & Replacement Policy",
-  description: "G cancellation, replacement and refund policy for online orders.",
+  description: "Helix cancellation, replacement and refund policy for online orders.",
 };
 
 // DRAFT wording. Confirm every period and condition with the business before launch.
