@@ -1,15 +1,13 @@
 import Link from "next/link";
+import { HelixMark, HelixWordmark } from "@/components/layout/helix-logo";
 import { cn } from "@/lib/utils";
 
 const SIZE_CLASSES = {
-  sm: { mark: "h-6 w-6 rounded-[8px] text-[15px]", name: "text-[15px]" },
-  md: { mark: "h-7 w-7 rounded-[9px] text-[17px]", name: "text-[17px]" },
-  lg: { mark: "h-8 w-8 rounded-[10px] text-[20px]", name: "text-[20px]" },
-  header: {
-    mark: "h-[31px] w-[31px] rounded-[10px] text-[20px] lg:h-[34px] lg:w-[34px] lg:text-[22px]",
-    name: "text-[19px] lg:text-[20px]",
-  },
-  footer: { mark: "h-9 w-9 rounded-[11px] text-[23px]", name: "text-[22px]" },
+  sm: { wordmark: "h-4", mark: "h-4 w-4" },
+  md: { wordmark: "h-5", mark: "h-5 w-5" },
+  lg: { wordmark: "h-6", mark: "h-6 w-6" },
+  header: { wordmark: "h-[19px] lg:h-[22px]", mark: "h-5 w-5 lg:h-6 lg:w-6" },
+  footer: { wordmark: "h-6", mark: "h-6 w-6" },
 } as const;
 
 type BrandLogoProps = {
@@ -21,7 +19,7 @@ type BrandLogoProps = {
   priority?: boolean;
 };
 
-/** The Helix wordmark: a black mark with the letter, wordmark and red full stop. */
+/** The helix. wordmark link — official kit artwork, tinted through text colour. */
 export function BrandLogo({
   href = "/",
   size = "md",
@@ -35,28 +33,13 @@ export function BrandLogo({
     <Link
       href={href}
       aria-label={label}
-      className={cn("inline-flex shrink-0 items-center gap-[9px] no-underline", className)}
+      className={cn("inline-flex shrink-0 items-center no-underline", className)}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "grid place-items-center bg-ink font-semibold leading-none text-white",
-          dimensions.mark,
-        )}
-      >
-        H
-      </span>
-      {variant === "full" ? (
-        <span
-          aria-hidden="true"
-          className={cn(
-            "font-semibold leading-none tracking-[-0.075em] text-ink",
-            dimensions.name,
-          )}
-        >
-          Helix<span className="text-accent">.</span>
-        </span>
-      ) : null}
+      {variant === "icon" ? (
+        <HelixMark className={cn("text-ink", dimensions.mark)} />
+      ) : (
+        <HelixWordmark className={cn("text-ink", dimensions.wordmark)} />
+      )}
     </Link>
   );
 }

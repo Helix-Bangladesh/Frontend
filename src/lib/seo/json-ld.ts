@@ -226,7 +226,7 @@ function publisherNode(): JsonLdNode {
     url: SITE_ORIGIN,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/logo/helix-icon.svg"),
+      url: absoluteUrl("/logo/helix-square-light.png"),
     },
   };
 }
@@ -280,7 +280,7 @@ export function generateOrganizationJsonLd(): JsonLdNode {
     description: SITE_DESCRIPTION,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/logo/helix-icon.svg"),
+      url: absoluteUrl("/logo/helix-square-light.png"),
     },
     address: {
       "@type": "PostalAddress",

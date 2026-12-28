@@ -169,7 +169,7 @@ function WishlistItemCard({ entry }: { entry: WishlistEntry }) {
         className="relative block aspect-square overflow-hidden bg-ink/[0.03]"
       >
         <ProductImage
-          src={product.images?.[0] || "/logo/helix-icon.svg"}
+          src={product.images?.[0] || "/logo/helix-square-light.png"}
           alt={productShortName(product)}
           fallbackId={product.id}
           fill

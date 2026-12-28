@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { HelixWordmark } from "@/components/layout/helix-logo";
 import { FooterSocial } from "@/components/layout/footer-social";
 import { FooterWatcher } from "@/components/layout/footer-watcher";
 import { SITE_EMAIL, SITE_NAME, SITE_PHONE, SITE_WHATSAPP } from "@/constants/site";
@@ -43,13 +44,8 @@ export function Footer() {
         <div className="mx-auto max-w-[1360px] px-6 pb-7 pt-10 sm:px-10 sm:pt-12 max-md:pb-[calc(112px+env(safe-area-inset-bottom))]">
           <div className="flex flex-col gap-5 border-b border-white/10 pb-8 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-2.5">
-              <Link href="/" aria-label="Helix home" className="inline-flex w-fit items-center gap-2.5 no-underline">
-                <span className="grid h-9 w-9 place-items-center rounded-[11px] bg-white text-[23px] font-semibold leading-none text-ink">
-                  H
-                </span>
-                <span className="text-[22px] font-semibold leading-none tracking-[-0.075em] text-white">
-                  Helix<span className="text-accent">.</span>
-                </span>
+              <Link href="/" aria-label="Helix home" className="inline-flex w-fit items-center no-underline">
+                <HelixWordmark className="h-6 text-white" />
               </Link>
               <p className="text-sm text-white/50">Thoughtful technology for the everyday.</p>
             </div>
