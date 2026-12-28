@@ -400,8 +400,8 @@
 }
 
 /* Brand logo strip under the hero: white logo cards with soft faded edges.
-   Logos rest as white/grey silhouettes and bloom into their brand colours on
-   hover or keyboard focus; touch devices start in colour, as they cannot hover. */
+   Real brand artwork rests in greyscale and blooms into full colour on hover or
+   keyboard focus; touch devices start in colour, as they cannot hover. */
 .brand-marquee {
   overflow: hidden;
   padding: 18px 0 14px;
@@ -410,8 +410,8 @@
 }
 
 .brand-logo {
-  filter: grayscale(1) brightness(0);
-  opacity: 0.22;
+  filter: grayscale(1);
+  opacity: 0.55;
   transition:
     filter 300ms ease,
     opacity 300ms ease;

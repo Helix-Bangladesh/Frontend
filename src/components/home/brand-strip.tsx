@@ -4,7 +4,8 @@ import { brandSlug } from "@/constants/brands";
 /**
  * The electronics brands the Helix store is built to carry. Edit this list as the
  * catalogue grows — each logo links to that brand's page and loads the artwork
- * at `/public/brands/<slug>.svg`.
+ * at `/public/brands/<file>`. Square badges and stacked lockups get a taller
+ * render so they stay optically close to the wordmarks.
  */
 export const STORE_BRANDS = [
   "Anker",
@@ -19,11 +20,24 @@ export const STORE_BRANDS = [
   "Kinyo",
 ] as const;
 
+const BRAND_LOGOS: Record<string, { file: string; tall?: boolean }> = {
+  anker: { file: "anker.svg" },
+  xiaomi: { file: "xiaomi.svg", tall: true },
+  baseus: { file: "baseus.png", tall: true },
+  ugreen: { file: "ugreen.png" },
+  "black-shark": { file: "black-shark.svg", tall: true },
+  plextone: { file: "plextone.png" },
+  jcally: { file: "jcally.png", tall: true },
+  qkz: { file: "qkz.png" },
+  piva: { file: "piva.png", tall: true },
+  kinyo: { file: "kinyo.png" },
+};
+
 /**
  * Logo strip between the hero and the category tiles, in the reference store's
- * white logo-card row. Logos rest as white/grey silhouettes and bloom into their
- * brand colours on hover or keyboard focus; the track loops slowly and pauses
- * while hovered, so the card under the cursor stays put to show its colour.
+ * white logo-card row. Logos rest in greyscale and bloom into their brand
+ * colours on hover or keyboard focus; the track loops slowly and pauses while
+ * hovered, so the card under the cursor stays put to show its colour.
  */
 export function BrandStrip() {
   const items = [...STORE_BRANDS, ...STORE_BRANDS];
@@ -35,6 +49,8 @@ export function BrandStrip() {
           {items.map((brand, index) => {
             const duplicate = index >= STORE_BRANDS.length;
             const slug = brandSlug(brand);
+            const logo = BRAND_LOGOS[slug];
+            if (!logo) return null;
 
             return (
               <li key={`${slug}-${index}`} className="shrink-0 pr-2.5 sm:pr-3">
@@ -47,10 +63,12 @@ export function BrandStrip() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`/brands/${slug}.svg`}
+                    src={`/brands/${logo.file}`}
                     alt=""
                     draggable={false}
-                    className="brand-logo h-[24px] w-auto max-w-full select-none object-contain sm:h-[28px]"
+                    className={`brand-logo w-auto max-w-full select-none object-contain ${
+                      logo.tall ? "h-[34px] sm:h-[40px]" : "h-[24px] sm:h-[28px]"
+                    }`}
                   />
                 </Link>
               </li>
