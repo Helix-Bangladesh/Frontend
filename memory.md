@@ -76,7 +76,7 @@ src/
 - `NAV_LINKS`, `BRANDS` (~30 brands), `CATEGORIES`, `DUMMY_PRODUCTS` + `CATALOG_2026_PRODUCTS`.
 
 ## Images
-`next.config.mjs` `images.remotePatterns` allows **one** host — `ik.imagekit.io` with `pathname: "/7sz3r4tou/**"` (P1.5b). Eight scaffold-era hosts (images.unsplash.com, encrypted-tbn0.gstatic.com, `**.googleapis.com`, picsum.photos, example.com, images.squarespace-cdn.com, skynellebeauty.com, lavishta.com) were removed: none was referenced anywhere in `src/`, and each one widened the image-optimizer attack surface behind GHSA-2xp9-vwfh-vxw4. The pathname pins the optimizer to our own ImageKit endpoint, because `ik.imagekit.io` is multi-tenant. An image URL stored on a removed host now renders `ProductImage`'s placeholder.
+`next.config.mjs` `images.remotePatterns` allows **one** host — `ik.imagekit.io` with `pathname: "/ce1winhi0/**"` (P1.5b). Eight scaffold-era hosts (images.unsplash.com, encrypted-tbn0.gstatic.com, `**.googleapis.com`, picsum.photos, example.com, images.squarespace-cdn.com, skynellebeauty.com, lavishta.com) were removed: none was referenced anywhere in `src/`, and each one widened the image-optimizer attack surface behind GHSA-2xp9-vwfh-vxw4. The pathname pins the optimizer to our own ImageKit endpoint, because `ik.imagekit.io` is multi-tenant. An image URL stored on a removed host now renders `ProductImage`'s placeholder.
 
 ## Toocki changes
 - `/dealer-enquiry` posts to `/dealer-enquiries` on the API. Its wording is a draft.

@@ -2,7 +2,7 @@
  * The read-side guard for stored **image** URLs.
  *
  * `images.remotePatterns` in `next.config.mjs` allows exactly one remote origin —
- * `https://ik.imagekit.io/7sz3r4tou/**`. That list is a *loader* control, and it
+ * `https://ik.imagekit.io/ce1winhi0/**`. That list is a *loader* control, and it
  * fails loudly rather than gracefully: `next/image`'s default loader **throws**
  * at render time when the src's host is not configured.
  *
@@ -42,14 +42,14 @@
 export const IMAGE_REMOTE_HOSTNAME = "ik.imagekit.io";
 
 /** Our endpoint id on that multi-tenant host. */
-export const IMAGE_REMOTE_PATH_PREFIX = "/7sz3r4tou";
+export const IMAGE_REMOTE_PATH_PREFIX = "/ce1winhi0";
 
 /** A site-relative path, and only a site-relative path (mirrors `safe-href.ts`). */
 function isSiteRelativePath(src: string): boolean {
   return src.startsWith("/") && src[1] !== "/" && src[1] !== "\\";
 }
 
-/** `https://ik.imagekit.io/7sz3r4tou/…` — hostname AND endpoint prefix. */
+/** `https://ik.imagekit.io/ce1winhi0/…` — hostname AND endpoint prefix. */
 function isAllowedRemoteImage(src: string): boolean {
   if (!src.startsWith("https://")) {
     return false;

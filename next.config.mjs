@@ -76,7 +76,7 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "ik.imagekit.io",
-        pathname: "/7sz3r4tou/**",
+        pathname: "/ce1winhi0/**",
       },
     ],
   },
