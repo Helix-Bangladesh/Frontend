@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400" width="1440" height="400" role="img" aria-label="G Power Banks">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fafaf9"/>
+      <stop offset="0.55" stop-color="#f4f4f2"/>
+      <stop offset="1" stop-color="#e8e8e5"/>
+    </linearGradient>
+    <linearGradient id="stage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5161d"/>
+      <stop offset="1" stop-color="#b90f15"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e5161d" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e5161d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="400" fill="url(#bg)"/>
+  <circle cx="1200" cy="80" r="300" fill="url(#glow)"/>
+  <circle cx="1330" cy="340" r="160" fill="#ffffff" opacity="0.6"/>
+  <rect x="1000" y="64" width="356" height="272" rx="40" fill="url(#stage)" stroke="#ffffff" stroke-width="2"/>
+  <rect x="1000.75" y="64.75" width="354.5" height="270.5" rx="39.25" fill="none" stroke="#e8e8e5"/>
+  <rect x="1050" y="112" width="104" height="176" rx="26" fill="#0b0b0c"/>
+  <rect x="1062" y="124" width="80" height="152" rx="18" fill="#2a2f3a"/>
+  <circle cx="1102" cy="252" r="8" fill="url(#accent)"/>
+  <rect x="1186" y="140" width="126" height="108" rx="28" fill="#ffffff" stroke="#e8e8e5" stroke-width="2"/>
+  <rect x="1206" y="162" width="86" height="14" rx="7" fill="#0b0b0c"/>
+  <rect x="1206" y="188" width="58" height="10" rx="5" fill="#97979d"/>
+  <rect x="1206" y="216" width="40" height="12" rx="6" fill="url(#accent)"/>
+  <text x="96" y="140" font-family="-apple-system, 'SF Pro Display', Inter, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="7" fill="#e5161d">G</text>
+  <rect x="128" y="122" width="30" height="2" rx="1" fill="#e5161d"/>
+  <text x="170" y="130" font-family="-apple-system, 'SF Pro Display', Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="5" fill="#55555b">EVERYDAY TECH</text>
+  <text x="96" y="236" font-family="-apple-system, 'SF Pro Display', Inter, Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2" fill="#0b0b0c">G Power Banks</text>
+  <text x="96" y="296" font-family="-apple-system, 'SF Pro Display', Inter, Arial, sans-serif" font-size="28" font-weight="400" fill="#55555b">Charge on the move</text>
+  <rect x="96" y="328" width="222" height="52" rx="26" fill="url(#accent)"/>
+  <text x="128" y="362" font-family="-apple-system, 'SF Pro Display', Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1" fill="#ffffff">SHOP NOW  →</text>
+</svg>

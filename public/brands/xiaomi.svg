@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="56" viewBox="0 0 162 56">
+  <title>Xiaomi</title>
+  <rect x="8" y="10" width="36" height="36" rx="10" fill="#FF6900"/>
+  <path d="M17 20l9 8-9 8M35 20l-9 8 9 8" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="38" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" letter-spacing="0.6" fill="#FF6900">XIAOMI</text>
+</svg>

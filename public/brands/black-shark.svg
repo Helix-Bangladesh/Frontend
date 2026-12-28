@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="56" viewBox="0 0 210 56">
+  <title>Black Shark</title>
+  <rect x="8" y="10" width="36" height="36" rx="10" fill="#0b0b0c"/>
+  <path d="M15 41 33 15 37 41H30.5L28.5 27.5 21 41Z" fill="#20D16B"/>
+  <text x="54" y="37" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" letter-spacing="0.8" fill="#0b0b0c">BLACK SHARK</text>
+</svg>
