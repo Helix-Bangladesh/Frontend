@@ -24,6 +24,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
   { name: "Piva", slug: "piva", tagline: "Everyday tech essentials" },
   { name: "Kinyo", slug: "kinyo", tagline: "Smart living, simplified" },
   { name: "Toocki", slug: "toocki", tagline: "Charging, simplified" },
+  { name: "SIO", slug: "sio", tagline: "Fast charging, built to last" },
 ];
 
 /** URL slug for a brand name (`Black Shark` → `black-shark`). */
