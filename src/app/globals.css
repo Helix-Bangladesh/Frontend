@@ -423,16 +423,6 @@
   opacity: 1;
 }
 
-/* SIO stays pinned at the start of the strip in full colour while the rest scroll. */
-.brand-logo--featured {
-  filter: none;
-  opacity: 1;
-}
-
-.brand-strip-row .brand-marquee {
-  padding: 0;
-}
-
 @media (hover: none) {
   .brand-logo {
     filter: none;
