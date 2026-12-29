@@ -87,6 +87,11 @@ export function CartItemRow({ item }: CartItemProps) {
               {productShortName(product)}
             </h4>
           )}
+          {item.variantLabel ? (
+            <p className="mt-0.5 text-xs font-medium text-ink-muted">
+              Colour: <span className="text-ink-soft">{item.variantLabel}</span>
+            </p>
+          ) : null}
           <p className="mt-0.5 text-sm font-semibold text-brand-600">
             {showPrice ? formatPrice(product.price) : "Price unavailable"}
             {showPrice && product.compareAtPrice && product.compareAtPrice > product.price ? (

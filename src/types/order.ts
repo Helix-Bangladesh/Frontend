@@ -40,6 +40,8 @@ export interface OrderItem {
   productId?: string;
   comboId?: string;
   title: string;
+  variantLabel?: string;
+  variantSku?: string;
   quantity: number;
   price: number;
   thumbnail: string;
@@ -114,6 +116,7 @@ export interface CreateOrderPayload {
   items: Array<{
     itemId: string;
     itemType: "product" | "combo";
+    variantLabel?: string;
     title: string;
     price: number;
     thumbnail: string;

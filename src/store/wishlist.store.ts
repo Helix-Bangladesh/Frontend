@@ -127,7 +127,7 @@ export const useWishlistStore = create<WishlistState>()(
 
           const wasAdded = useCartStore.getState().items.some(
             (item) =>
-              (item.itemId || item.product.id) === entry.itemId &&
+              item.product.id === entry.itemId &&
               (item.itemType ?? getCartItemType(item.product)) === entry.itemType
           );
 

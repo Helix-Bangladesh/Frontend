@@ -258,6 +258,9 @@ export function OrderHistory({
                       <p className="line-clamp-2 text-sm font-medium text-ink">
                         {item.title}
                       </p>
+                      {item.variantLabel ? (
+                        <p className="text-xs text-ink-muted">Colour: {item.variantLabel}</p>
+                      ) : null}
                       <p className="text-xs text-ink-muted">Qty {item.quantity}</p>
                       {item.fulfillmentType === "pre_order" ? (
                         <p className="text-xs text-ink-muted">

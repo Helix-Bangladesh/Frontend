@@ -259,11 +259,12 @@ function CheckoutContent() {
   const validationItems = useMemo(
     () =>
       items.map((item) => ({
-        itemId: item.itemId || item.product.id,
+        itemId: item.product.id || item.itemId,
         itemType:
           item.itemType ??
           item.product.itemType ??
           (item.product.category === "combo" ? ("combo" as const) : ("product" as const)),
+        variantLabel: item.variantLabel,
         quantity: item.quantity,
       })),
     [items],
@@ -422,8 +423,9 @@ function CheckoutContent() {
     try {
       const order = await createOrder.mutateAsync({
         items: items.map((item) => ({
-          itemId: item.itemId || item.product.id,
+          itemId: item.product.id || item.itemId,
           itemType: item.itemType ?? item.product.itemType ?? (item.product.category === "combo" ? "combo" : "product"),
+          variantLabel: item.variantLabel,
           title: item.product.name,
           price: item.product.price,
           thumbnail: item.product.images?.[0] ?? "",
@@ -784,6 +786,9 @@ function CheckoutContent() {
                         <p className="line-clamp-2 font-medium text-ink-soft">
                           {productShortName(item.product)}
                         </p>
+                        {item.variantLabel ? (
+                          <p className="text-xs text-ink-muted">Colour: {item.variantLabel}</p>
+                        ) : null}
                         <p className="text-xs text-ink-muted">
                           Qty {item.quantity}
                           {isPreOrderProduct(item.product) ? " / PRE-ORDER" : ""}

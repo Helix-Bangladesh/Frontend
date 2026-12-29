@@ -16,7 +16,7 @@ import type { CartItem, Product } from "@/types/product";
 function getProductCartIds(items: CartItem[]) {
   return items
     .filter((item) => (item.itemType ?? item.product.itemType ?? "product") === "product")
-    .map((item) => item.itemId || item.product.id)
+    .map((item) => item.product.id || item.itemId)
     .filter(Boolean);
 }
 
@@ -26,7 +26,7 @@ function RecommendationRow({ product }: { product: Product }) {
     state.items.some(
       (item) =>
         (item.itemType ?? item.product.itemType ?? "product") === "product" &&
-        (item.itemId || item.product.id) === product.id,
+        (item.product.id || item.itemId) === product.id,
     ),
   );
   const [isAdding, setIsAdding] = useState(false);

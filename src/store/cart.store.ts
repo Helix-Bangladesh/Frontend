@@ -10,6 +10,8 @@ import type { CartCatalogStatus, CartItem, Product } from "@/types/product";
 type CartItemType = "product" | "combo";
 export type AddItemOptions = {
   openCart?: boolean;
+  /** Which colour/variant was chosen on the product page. Omit for the default (first) option. */
+  variantLabel?: string;
 };
 type CartSyncResult =
   | {
@@ -17,6 +19,8 @@ type CartSyncResult =
       status: "verified";
       product: Product;
       quantity: number;
+      variantLabel?: string;
+      variantSku?: string;
     }
   | {
       key: string;
@@ -38,9 +42,58 @@ export function getCartItemType(product: Product): CartItemType {
   return product.itemType ?? (product.category === "combo" ? "combo" : "product");
 }
 
-function getCartItemIdentity(product: Product): { itemId: string; itemType: CartItemType } {
+/** Stable cart-line key for a colour option; the base product id remains the catalog reference. */
+export function cartLineId(productId: string, variantLabel?: string): string {
+  return variantLabel ? `${productId}::v:${encodeURIComponent(variantLabel)}` : productId;
+}
+
+/**
+ * Applies the chosen option's price, original price, stock and images to a copy
+ * of the product. Returns null when a requested colour no longer exists.
+ */
+export function resolveProductVariant(
+  product: Product,
+  requestedLabel?: string,
+): { product: Product; variantLabel?: string; variantSku?: string } | null {
+  const variants = product.sizeOptions ?? [];
+  if (variants.length === 0) return { product };
+
+  const requested = requestedLabel?.trim().toLowerCase();
+  const variant = requested
+    ? variants.find((option) => option.label.trim().toLowerCase() === requested)
+    : variants[0];
+  if (!variant) return null;
+
+  const variantImages = (variant.images ?? []).filter(Boolean);
+  const images = variantImages.length > 0
+    ? variantImages
+    : variant.image
+      ? [variant.image, ...(product.images ?? []).filter((image) => image !== variant.image)]
+      : product.images;
+
   return {
-    itemId: product.id || product.slug,
+    product: {
+      ...product,
+      price: variant.price,
+      compareAtPrice:
+        variant.compareAtPrice && variant.compareAtPrice > variant.price
+          ? variant.compareAtPrice
+          : undefined,
+      stock: variant.stock,
+      images,
+      hoverImage: images[1] ?? images[0] ?? product.hoverImage,
+    },
+    variantLabel: variant.label,
+    variantSku: variant.sku,
+  };
+}
+
+function getCartItemIdentity(
+  product: Product,
+  variantLabel?: string,
+): { itemId: string; itemType: CartItemType } {
+  return {
+    itemId: cartLineId(product.id || product.slug, variantLabel),
     itemType: getCartItemType(product),
   };
 }
@@ -112,6 +165,8 @@ function getHttpStatus(error: unknown): number | undefined {
 function syncItemFromCatalog(
   item: CartItem,
   catalogProduct: Product,
+  variantLabel?: string,
+  variantSku?: string,
 ): CartItem {
   const itemType = item.itemType ?? getCartItemType(item.product);
   const nextProduct = {
@@ -125,8 +180,10 @@ function syncItemFromCatalog(
 
   return {
     ...item,
-    itemId: item.itemId || catalogProduct.id || catalogProduct.slug,
+    itemId: cartLineId(item.product.id || item.product.slug, variantLabel),
     itemType,
+    variantLabel,
+    variantSku,
     product: nextProduct,
     quantity: nextQuantity,
     catalogStatus: "verified",
@@ -161,15 +218,17 @@ export const useCartStore = create<CartState>()(
       isSyncingCatalog: false,
       catalogSyncError: null,
 
-      addItem: (product, quantity = 1, { openCart = true } = {}) => {
-        if (!isPurchasableProduct(product)) {
+      addItem: (product, quantity = 1, { openCart = true, variantLabel } = {}) => {
+        const resolved = resolveProductVariant(product, variantLabel);
+        if (!resolved || !isPurchasableProduct(resolved.product)) {
           return;
         }
 
-        const identity = getCartItemIdentity(product);
-        const normalizedQuantity = clampQuantity(quantity, getPurchasableQuantityLimit(product));
+        const { product: resolvedProduct, variantLabel: chosenLabel, variantSku } = resolved;
+        const identity = getCartItemIdentity(resolvedProduct, chosenLabel);
+        const normalizedQuantity = clampQuantity(quantity, getPurchasableQuantityLimit(resolvedProduct));
         const normalizedProduct: Product = {
-          ...product,
+          ...resolvedProduct,
           itemType: identity.itemType,
         };
 
@@ -182,7 +241,7 @@ export const useCartStore = create<CartState>()(
             const existing = state.items[existingIndex];
             const nextQuantity = clampQuantity(
               existing.quantity + normalizedQuantity,
-              getPurchasableQuantityLimit(product),
+              getPurchasableQuantityLimit(resolvedProduct),
             );
 
             const nextItems = [...state.items];
@@ -190,6 +249,8 @@ export const useCartStore = create<CartState>()(
               ...existing,
               itemId: identity.itemId,
               itemType: identity.itemType,
+              variantLabel: chosenLabel,
+              variantSku,
               product: normalizedProduct,
               quantity: nextQuantity,
               catalogStatus: "verified",
@@ -208,6 +269,8 @@ export const useCartStore = create<CartState>()(
               {
                 itemId: identity.itemId,
                 itemType: identity.itemType,
+                variantLabel: chosenLabel,
+                variantSku,
                 product: normalizedProduct,
                 quantity: normalizedQuantity,
                 catalogStatus: "verified",
@@ -260,7 +323,13 @@ export const useCartStore = create<CartState>()(
             }
 
             const nextProduct =
-              item.product.stock === stock ? item.product : { ...item.product, stock };
+              item.product.stock === stock ? item.product : {
+                ...item.product,
+                stock,
+                sizeOptions: item.product.sizeOptions?.map((option) =>
+                  option.label === item.variantLabel ? { ...option, stock } : option,
+                ),
+              };
             const nextQuantity =
               stock > 0 ? clampQuantity(item.quantity, stock) : item.quantity;
             const nextItem: CartItem = {
@@ -321,15 +390,30 @@ export const useCartStore = create<CartState>()(
                   itemType === "combo"
                     ? await comboService.getBySlug(sourceId)
                     : await productService.getBySlug(sourceId);
+                const resolved = itemType === "product"
+                  ? resolveProductVariant(catalogProduct, item.variantLabel)
+                  : { product: catalogProduct, variantLabel: undefined, variantSku: undefined };
+
+                if (!resolved) {
+                  return {
+                    key: getCartItemKey(item),
+                    status: "missing",
+                    message: item.variantLabel
+                      ? `The ${item.variantLabel} colour is no longer available.`
+                      : "This product option is no longer available.",
+                  } as const;
+                }
 
                 return {
                   key: getCartItemKey(item),
                   status: "verified",
-                  product: catalogProduct,
+                  product: resolved.product,
                   quantity:
-                    catalogProduct.stock > 0
-                      ? clampQuantity(item.quantity, catalogProduct.stock)
+                    resolved.product.stock > 0
+                      ? clampQuantity(item.quantity, resolved.product.stock)
                       : item.quantity,
+                  variantLabel: resolved.variantLabel,
+                  variantSku: resolved.variantSku,
                 } as const;
               } catch (error) {
                 const status = getHttpStatus(error);
@@ -359,7 +443,12 @@ export const useCartStore = create<CartState>()(
               }
 
               if (result.status === "verified") {
-                return syncItemFromCatalog(normalizedItem, result.product);
+                return syncItemFromCatalog(
+                  normalizedItem,
+                  result.product,
+                  result.variantLabel,
+                  result.variantSku,
+                );
               }
 
               return {
@@ -459,7 +548,7 @@ export const useCartStore = create<CartState>()(
       name: "toocki-cart",
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
-      version: 2,
+      version: 3,
       migrate: (persistedState) => {
         const state = persistedState as Partial<CartState> | undefined;
         const items = Array.isArray(state?.items)
@@ -475,6 +564,8 @@ export const useCartStore = create<CartState>()(
         items: state.items.map((item) => ({
           itemId: item.itemId,
           itemType: item.itemType,
+          variantLabel: item.variantLabel,
+          variantSku: item.variantSku,
           product: item.product,
           quantity: item.quantity,
           catalogStatus: item.catalogStatus,

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { AlertCircle, Bell, Check, Heart, Loader2, Minus, Plus, ShieldCheck, ShoppingCart, Star, Zap } from "lucide-react";
 import { useProduct, useRelatedProducts } from "@/hooks/use-products";
 import { useAuthStore } from "@/store/auth.store";
-import { useCartStore } from "@/store/cart.store";
+import { cartLineId, useCartStore } from "@/store/cart.store";
 import { useToastStore } from "@/store/toast.store";
 import { useRecentlyViewedStore } from "@/store/recently-viewed.store";
 import { useWishlistStore } from "@/store/wishlist.store";
@@ -69,7 +69,9 @@ export default function ProductPage() {
   );
 
   const sizeOptions: SizeOption[] = product?.sizeOptions ?? [];
-  const selectedSizeOption = sizeOptions[selectedSize] ?? sizeOptions[0];
+  const selectedOption = sizeOptions[selectedSize] ?? sizeOptions[0];
+  const selectedOptionIndex = selectedOption ? Math.max(sizeOptions.indexOf(selectedOption), 0) : 0;
+  const selectedSizeOption = selectedOption;
   // An option saved without a price uses the product's, as the SEO layout does.
   const displayPrice = selectedSizeOption?.price || product?.price || 0;
   const compareAtPrice = selectedSizeOption?.compareAtPrice ?? product?.compareAtPrice;
@@ -82,8 +84,9 @@ export default function ProductPage() {
 
   useEffect(() => {
     if (!fetched || isPreOrder) return;
-    syncItemStock(fetched.id, effectiveStock, productItemType);
-  }, [effectiveStock, fetched, isPreOrder, productItemType, syncItemStock]);
+    const lineId = cartLineId(fetched.id, selectedOption?.label);
+    syncItemStock(lineId, effectiveStock, productItemType);
+  }, [effectiveStock, fetched, isPreOrder, productItemType, selectedOption?.label, syncItemStock]);
 
   const recordViewed = useRecentlyViewedStore((s) => s.record);
   useEffect(() => {
@@ -108,7 +111,10 @@ export default function ProductPage() {
     addItem(
       { ...product, price: displayPrice, compareAtPrice, itemType: productItemType },
       chosenQuantity,
-      getCartAddOptions(goToCheckout ? undefined : source),
+      {
+        ...getCartAddOptions(goToCheckout ? undefined : source),
+        variantLabel: selectedOption?.label,
+      },
     );
     if (goToCheckout) {
       router.push("/checkout");
@@ -205,7 +211,14 @@ export default function ProductPage() {
 
   // Only URLs `next/image` can render: the default loader throws for a host that
   // is not in `images.remotePatterns`, and a throw here removes the whole page.
-  const storedImages = (product.images ?? []).filter(isRenderableImageSrc);
+  const variantImages = (
+    selectedOption?.images?.length
+      ? selectedOption.images
+      : selectedOption?.image
+        ? [selectedOption.image]
+        : []
+  ).filter(isRenderableImageSrc);
+  const storedImages = (variantImages.length ? variantImages : product.images ?? []).filter(isRenderableImageSrc);
   const images = storedImages.length
     ? storedImages
     : [product.hoverImage].filter(isRenderableImageSrc);
@@ -233,7 +246,6 @@ export default function ProductPage() {
   const keyFeatures = (product.keyIngredients ?? [])
     .map((item) => item.name?.trim())
     .filter((name): name is string => Boolean(name));
-  const selectedOption = sizeOptions[selectedSize];
   const selectedOptionLabel = selectedOption?.volume || selectedOption?.label || "";
   const optionAvailable = selectedOption ? isPreOrder || selectedOption.stock > 0 : canPurchase;
   const stockLabel = isPreOrder
@@ -264,7 +276,7 @@ export default function ProductPage() {
 
         <section className="rounded-[1.75rem] bg-white p-4 shadow-xl shadow-zinc-900/5 ring-1 ring-border sm:p-5 lg:p-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-8 xl:gap-10">
-            <PdpGallery key={product.id} images={images} name={fullName} badge={badge} />
+            <PdpGallery key={`${product.id}:${selectedOption?.label ?? "default"}`} images={images} name={fullName} badge={badge} />
 
             <div className="min-w-0">
               {sample ? (
@@ -388,15 +400,24 @@ export default function ProductPage() {
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2.5">
                     {sizeOptions.map((option, index) => {
-                      const optionLabel = option.volume || option.label;
+                      const optionLabel = option.label || option.volume || "";
                       const available = isPreOrder || option.stock > 0;
-                      const active = selectedSize === index;
+                      const active = (selectedOption?.label ?? "") === option.label;
+                      const swatch = optionLabel.trim().toLowerCase();
+                      const lightSwatch = swatch === "white" || swatch === "gray" || swatch === "grey";
+                      const swatchClass =
+                        swatch === "black" ? "border-zinc-900 bg-zinc-900"
+                          : swatch === "white" ? "border-zinc-300 bg-white"
+                            : swatch === "orange" ? "border-orange-500 bg-orange-500"
+                              : swatch === "gray" || swatch === "grey" ? "border-zinc-400 bg-zinc-400"
+                                : "border-zinc-300 bg-zinc-200";
                       return (
                         <button
                           key={`${option.label}-${index}`}
                           type="button"
                           onClick={() => setSelectedSize(index)}
                           aria-pressed={active}
+                          aria-label={`${option.label}${option.sku ? ` (${option.sku})` : ""}`}
                           className={cn(
                             "flex min-w-[4.75rem] flex-col items-center gap-1.5 rounded-xl px-3 py-2.5 ring-1 transition",
                             active
@@ -407,11 +428,18 @@ export default function ProductPage() {
                         >
                           <span
                             className={cn(
-                              "flex h-7 w-7 items-center justify-center rounded-full",
-                              active ? "bg-zinc-400 text-white" : "bg-zinc-200 text-transparent",
+                              "flex h-7 w-7 items-center justify-center rounded-full border",
+                              swatchClass,
                             )}
                           >
-                            <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                            <Check
+                              className={cn(
+                                "h-3.5 w-3.5",
+                                active ? (lightSwatch ? "text-ink" : "text-white") : "text-transparent",
+                              )}
+                              strokeWidth={3}
+                              aria-hidden="true"
+                            />
                           </span>
                           <span className="text-[11px] font-medium leading-tight text-ink-soft">{optionLabel}</span>
                         </button>
@@ -536,7 +564,7 @@ export default function ProductPage() {
         price={priceText}
         comparePrice={compareText}
         options={optionLabels}
-        selected={selectedSize}
+        selected={selectedOptionIndex}
         onSelect={setSelectedSize}
         label={buttonLabel}
         disabled={!canPurchase && !outOfStock}

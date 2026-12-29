@@ -19,7 +19,7 @@ export const shippingService = {
   },
 
   async quote(payload: {
-    items: Array<{ itemId: string; itemType: "product" | "combo"; quantity: number }>;
+    items: Array<{ itemId: string; itemType: "product" | "combo"; variantLabel?: string; quantity: number }>;
     shippingAddress: ShippingQuoteAddress;
     couponCode?: string;
   }, guest = false) {

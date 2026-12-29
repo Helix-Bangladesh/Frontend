@@ -80,10 +80,15 @@ export interface ProductMedia {
 
 export interface SizeOption {
   label: string;
-  volume: string;
+  volume?: string;
+  sku?: string;
+  /** Selling price for this colour/variant. */
   price: number;
+  /** Higher struck-through original price for this colour/variant. */
   compareAtPrice?: number;
   stock: number;
+  image?: string;
+  images?: string[];
 }
 
 export interface Category {
@@ -95,9 +100,12 @@ export interface Category {
 }
 
 export interface CartItem {
+  /** For a variant line this is `${product.id}::v:${colour}`, while product.id stays the catalog id. */
   itemId: string;
   itemType: "product" | "combo";
   product: Product;
+  variantLabel?: string;
+  variantSku?: string;
   quantity: number;
   catalogStatus?: CartCatalogStatus;
   catalogMessage?: string;

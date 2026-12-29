@@ -359,7 +359,10 @@ export default function TrackOrderPage() {
             <ul className="mt-5 divide-y divide-ink/10 text-sm">
               {order.items.map((item, index) => (
                 <li key={`${item.title}-${index}`} className="flex items-center justify-between gap-3 py-2.5">
-                  <span className="min-w-0 truncate text-ink">{item.title}</span>
+                  <span className="min-w-0 truncate text-ink">
+                    {item.title}
+                    {item.variantLabel ? <span className="text-ink-muted"> · {item.variantLabel}</span> : null}
+                  </span>
                   <span className="shrink-0 text-ink/60">
                     {item.quantity} × {formatPrice(item.price)}
                   </span>
