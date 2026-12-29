@@ -54,6 +54,9 @@ function CategoryBannerImage({ banner, slug, title }: { banner: CategoryBanner |
   );
 }
 
+/** Each category block shows at most six cards: two columns × three rows on phones. */
+const MAX_PRODUCTS_PER_CATEGORY = 6;
+
 export function CategoryShowcase() {
   const { data } = useProducts({ limit: "100" });
   const { bySlug } = useCategoryBanners();
@@ -64,7 +67,9 @@ export function CategoryShowcase() {
     .map((category) => ({
       slug: category.slug,
       title: category.label,
-      items: products.filter((product) => product.category === category.slug),
+      items: products
+        .filter((product) => product.category === category.slug)
+        .slice(0, MAX_PRODUCTS_PER_CATEGORY),
     }))
     .filter((block) => block.items.length > 0);
 
