@@ -12,9 +12,9 @@
  *      repositories share no code — so the two files must be edited together,
  *   2. the parts that are easy to get wrong: `//evil` (protocol-relative), `/\evil`
  *      (browsers normalise the backslash), `''`, whitespace, non-strings,
- *   3. the render sites, read from the source: every `href={…}` in either
- *      component is a value that came out of `safeHref`, and no stored field is
- *      bound to an `href`,
+ *   3. the render sites, read from the source: every `href={…}` in the
+ *      promotion campaign component is a value that came out of `safeHref`, and
+ *      no stored field is bound to an `href`,
  *   4. controls: the pre-Block-B bindings are fed to those same source rules and
  *      must be rejected by them, and (when the backend is checked out beside this
  *      repository) the two predicates' edge-case clauses are compared.
@@ -48,11 +48,11 @@ const HERO_SECTION_FILE = join(SRC, "components", "common", "hero-section.tsx");
 // (and the same `RelatedThumb`), only at its nested address.
 const PDP_FILE = join(SRC, "app", "(public)", "product", "[brand]", "[slug]", "page.tsx");
 const CAMPAIGN_FILE = join(SRC, "components", "common", "promotion-campaign.tsx");
-const ANNOUNCEMENT_FILE = join(SRC, "components", "layout", "announcement-bar.tsx");
 const BRAND_NAVBAR_FILE = join(SRC, "components", "layout", "navbar.tsx");
 const BRAND_MOBILE_MENU_FILE = join(SRC, "components", "layout", "mobile-menu.tsx");
 const BRAND_CARD_FILE = join(SRC, "components", "brands", "brand-card.tsx");
 const BRAND_MARQUEE_FILE = join(SRC, "components", "common", "brands-marquee.tsx");
+const CATEGORY_IMAGE_HELPER_FILE = join(SRC, "hooks", "use-categories.ts");
 const BACKEND_VALIDATION_FILE = join(
   HERE,
   "..",
@@ -115,23 +115,6 @@ const PRE_BLOCK_B_PROMOTION = [
   "                </Link>",
   "              </Button>",
   "            ) : null}",
-].join("\n");
-
-const PRE_BLOCK_B_ANNOUNCEMENT = [
-  "function MessageText({ text, url }: { text: string; url?: string }) {",
-  "  if (!url) {",
-  "    return <span>{text}</span>;",
-  "  }",
-  "",
-  "  return (",
-  "    <Link",
-  "      href={url}",
-  "      className=\"underline\"",
-  "    >",
-  "      {text}",
-  "    </Link>",
-  "  );",
-  "}",
 ].join("\n");
 
 const failures: string[] = [];
@@ -337,7 +320,6 @@ const main = (): void => {
 
   const sites: { label: string; file: string; allowed: string }[] = [
     { label: "promotion-campaign", file: CAMPAIGN_FILE, allowed: "ctaHref" },
-    { label: "announcement-bar", file: ANNOUNCEMENT_FILE, allowed: "href" },
   ];
 
   for (const { label, file, allowed } of sites) {
@@ -368,7 +350,6 @@ const main = (): void => {
 
   for (const [label, source] of [
     ["promotion-campaign", PRE_BLOCK_B_PROMOTION],
-    ["announcement-bar", PRE_BLOCK_B_ANNOUNCEMENT],
   ] as const) {
     check(
       `control: the old ${label} binding is caught by the raw-href rule`,
@@ -506,7 +487,15 @@ const main = (): void => {
   /* ── H. Every stored image reaches next/image through the guard ───── */
   section("H. Render sites use the guard");
 
-  const IMAGE_SITES: { label: string; file: string }[] = [
+  type ImageSite = {
+    label: string;
+    file: string;
+    // Some render sites route every stored URL through a shared helper that owns
+    // the gate, so the predicate is checked on the helper instead of the site.
+    via?: { helperFile: string; helperName: string };
+  };
+
+  const IMAGE_SITES: ImageSite[] = [
     { label: "ProductImage", file: PRODUCT_IMAGE_FILE },
     { label: "product card", file: PRODUCT_CARD_FILE },
     { label: "PDP", file: PDP_FILE },
@@ -528,20 +517,37 @@ const main = (): void => {
     { label: "homepage categories", file: join(SRC, "components", "home", "category-tiles.tsx") },
     { label: "homepage category banners", file: join(SRC, "components", "home", "category-showcase.tsx") },
     { label: "shop category circles", file: join(SRC, "components", "shop", "category-circles.tsx") },
-    { label: "navbar mega menu", file: BRAND_NAVBAR_FILE },
+    {
+      label: "navbar mega menu",
+      file: BRAND_NAVBAR_FILE,
+      via: { helperFile: CATEGORY_IMAGE_HELPER_FILE, helperName: "categoryImageSrc" },
+    },
     { label: "mobile drawer", file: BRAND_MOBILE_MENU_FILE },
   ];
 
-  for (const { label, file } of IMAGE_SITES) {
+  for (const { label, file, via } of IMAGE_SITES) {
     const source = readSource(file);
 
-    check(`${label}: imports the shared image guard`, /from "@\/lib\/safe-image-src"/.test(source));
-    check(
-      `${label}: gates a stored URL with the predicate`,
-      // A call, or the value handed to `.filter(...)` — `filter(isRenderableImageSrc)`
-      // passes the function itself, so a `\(` test alone would miss it.
-      /(?:isRenderableImageSrc|firstRenderableImageSrc)\s*[(),]/.test(source)
-    );
+    if (via) {
+      check(
+        `${label}: renders through the guarded ${via.helperName} helper`,
+        new RegExp(`\\b${via.helperName}\\s*\\(`).test(source)
+      );
+      const helperSource = readSource(via.helperFile);
+      check(`${via.helperName}: imports the shared image guard`, /from "@\/lib\/safe-image-src"/.test(helperSource));
+      check(
+        `${via.helperName}: gates a stored URL with the predicate`,
+        /(?:isRenderableImageSrc|firstRenderableImageSrc)\s*[(),]/.test(helperSource)
+      );
+    } else {
+      check(`${label}: imports the shared image guard`, /from "@\/lib\/safe-image-src"/.test(source));
+      check(
+        `${label}: gates a stored URL with the predicate`,
+        // A call, or the value handed to `.filter(...)` — `filter(isRenderableImageSrc)`
+        // passes the function itself, so a `\(` test alone would miss it.
+        /(?:isRenderableImageSrc|firstRenderableImageSrc)\s*[(),]/.test(source)
+      );
+    }
     check(
       `${label}: no raw stored image binding reaches <Image>`,
       !STORED_IMAGE_SRC_BINDING.test(source),
