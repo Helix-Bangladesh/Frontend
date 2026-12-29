@@ -9,13 +9,14 @@ export const SITE_DESCRIPTION =
   "Thoughtfully chosen technology, everyday essentials and useful gadgets from Helix in Bangladesh.";
 export const SITE_URL = "https://helixbangladesh.com";
 
-// WhatsApp order number (international format, digits only).
-// PLACEHOLDERS: replace these three with the real Helix details before launch.
-export const SITE_WHATSAPP: string = "123456789";
-export const SITE_EMAIL: string = "hello@helixbangladesh.com";
-export const SITE_PHONE: string = "123456789";
-// PLACEHOLDER Facebook page name (used for the Messenger chat button): facebook.com/<name>.
-export const SITE_FACEBOOK_PAGE: string = "helixbangladesh";
+// Real contact numbers are configured through public environment variables so
+// the storefront never publishes the old demo number. Leave blank until the
+// Helix numbers are ready: phone/WhatsApp surfaces hide themselves cleanly.
+export const SITE_WHATSAPP: string = (process.env.NEXT_PUBLIC_SITE_WHATSAPP ?? "").replace(/\D/g, "");
+export const SITE_EMAIL: string = process.env.NEXT_PUBLIC_SITE_EMAIL?.trim() || "hello@helixbangladesh.com";
+export const SITE_PHONE: string = process.env.NEXT_PUBLIC_SITE_PHONE?.trim() || "";
+// Messenger chat page (facebook.com/<name>), configured when the real page is ready.
+export const SITE_FACEBOOK_PAGE: string = process.env.NEXT_PUBLIC_SITE_FACEBOOK_PAGE?.trim() || "";
 
 // PLACEHOLDER hours: confirm before launch.
 export const SUPPORT_HOURS: string = "10:00 AM – 6:00 PM, Saturday to Thursday";

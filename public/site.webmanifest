@@ -1,6 +1,6 @@
 {
-  "name": "helix.",
-  "short_name": "helix.",
+  "name": "Helix Bangladesh",
+  "short_name": "Helix",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -19,7 +19,11 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
-  "display": "standalone"
+  "theme_color": "#e5161d",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "description": "Chargers, cables, power banks and everyday technology from Helix in Bangladesh.",
+  "start_url": "/",
+  "scope": "/",
+  "orientation": "portrait-primary"
 }

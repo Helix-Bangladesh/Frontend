@@ -22,6 +22,7 @@ import { useCreateOrder } from "@/hooks/use-orders";
 import { useCreateAddress, useMyAddresses } from "@/hooks/use-addresses";
 import { formatPrice, cn } from "@/lib/utils";
 import { isBotProtectionSatisfied } from "@/lib/turnstile";
+import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 import { isBdMobile, saveGuestOrder } from "@/lib/guest-order";
 import { checkoutSchema, type CheckoutFormValues } from "@/lib/validators/checkout";
 import type { AddressFormValues } from "@/lib/validators/address";
@@ -79,6 +80,7 @@ function CheckoutContent() {
   const submitLockRef = useRef(false);
   const quoteRequestRef = useRef(0);
   const newAddressPanelRef = useRef<HTMLDivElement | null>(null);
+  const beginCheckoutRef = useRef(false);
   const checkoutBlockMessage = getCheckoutBlockMessage();
   const canProceedToCheckout = canCheckout();
 
@@ -102,6 +104,12 @@ function CheckoutContent() {
       landmark: "",
     },
   });
+
+  useEffect(() => {
+    if (beginCheckoutRef.current || items.length === 0 || !canProceedToCheckout) return;
+    beginCheckoutRef.current = true;
+    trackBeginCheckout(items);
+  }, [items, canProceedToCheckout]);
 
   useEffect(() => {
     if (user?.username) {
@@ -431,6 +439,7 @@ function CheckoutContent() {
       });
 
       if (isGuest) saveGuestOrder(order);
+      trackPurchase(order);
       clearCart();
       addToast(`Order ${order.orderNumber} placed successfully`, "success");
       router.push(`/order-success/${order.id}`);

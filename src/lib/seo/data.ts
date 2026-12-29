@@ -13,9 +13,10 @@
  *   - `NEXT_PUBLIC_API_URL` unset (CI, a fresh checkout) → no request at all;
  *   - a slow or failing API → a bounded timeout, then `null`, never a throw.
  *
- * `generateMetadata` must not be able to fail a page render, and `next build`
- * must not require a reachable API, so every path here degrades to the bundled
- * constants (`CATALOG_2026_PRODUCTS`, `DUMMY_PRODUCTS`) or to generic metadata.
+ * `generateMetadata` must not be able to fail a page render. Bundled fixtures
+ * (`CATALOG_2026_PRODUCTS`, `DUMMY_PRODUCTS`) are used only when no API base
+ * is configured (offline CI); a configured production site never exposes demo
+ * products as metadata, JSON-LD or sitemap entries.
  *
  * The explicit `.ts` extensions are required because `scripts/verify-seo.ts`
  * imports this chain under Node's type stripping.
@@ -166,6 +167,14 @@ export const lookupProductBySlug = cache(async (slug: string): Promise<ProductLo
     return { status: "missing" };
   }
 
+  // Bundled demo products are only an offline/CI fixture. Once an API base is
+  // configured (including production), an absent or unpublished product is
+  // never resurrected from the fixture as indexable content.
+  if (!apiBase()) {
+    const local = LOCAL_CATALOG_PRODUCTS.find((product) => product.slug === slug);
+    return local ? { status: "found", product: local } : { status: "missing" };
+  }
+
   const result = await fetchJsonDetailed(`/products/${encodeURIComponent(slug)}`);
   if (result.status === "ok") {
     const product = asProduct(result.payload, "product");
@@ -174,9 +183,26 @@ export const lookupProductBySlug = cache(async (slug: string): Promise<ProductLo
     }
   }
 
-  const local = LOCAL_CATALOG_PRODUCTS.find((product) => product.slug === slug);
-  if (local) {
-    return { status: "found", product: local };
+  return result.status === "missing" ? { status: "missing" } : { status: "unavailable" };
+});
+
+/** Combo counterpart of {@link lookupProductBySlug}. */
+export const lookupComboBySlug = cache(async (slug: string): Promise<ProductLookup> => {
+  if (!slug) {
+    return { status: "missing" };
+  }
+
+  if (!apiBase()) {
+    const local = LOCAL_CATALOG_COMBOS.find((combo) => combo.slug === slug);
+    return local ? { status: "found", product: local } : { status: "missing" };
+  }
+
+  const result = await fetchJsonDetailed(`/combos/${encodeURIComponent(slug)}`);
+  if (result.status === "ok") {
+    const combo = asProduct(result.payload, "combo");
+    if (combo && isCombo(combo)) {
+      return { status: "found", product: combo };
+    }
   }
 
   return result.status === "missing" ? { status: "missing" } : { status: "unavailable" };
@@ -188,18 +214,10 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   return result.status === "found" ? result.product : null;
 }
 
-/** A single combo, API first, bundled constants second. */
+/** A single combo — API/offline fixture via the lookup that separates 404 from outage. */
 export async function getComboBySlug(slug: string): Promise<Product | null> {
-  if (!slug) {
-    return null;
-  }
-
-  const fromApi = asProduct(await fetchJson(`/combos/${encodeURIComponent(slug)}`), "combo");
-  if (fromApi) {
-    return fromApi;
-  }
-
-  return LOCAL_CATALOG_COMBOS.find((combo) => combo.slug === slug) ?? null;
+  const result = await lookupComboBySlug(slug);
+  return result.status === "found" ? result.product : null;
 }
 
 export interface SeoCatalog {
@@ -225,20 +243,17 @@ function isBlogSummary(value: unknown): value is { slug: string; publishedAt?: s
  * present. The published blog *pages* never use this fallback.
  */
 export async function getSeoBlogPosts(): Promise<SeoBlogPost[]> {
-    const payload = await fetchJson("/blog");
-    const remote = (payload as { posts?: unknown } | null)?.posts;
-
-    if (Array.isArray(remote)) {
-        const posts = remote
-            .filter(isBlogSummary)
-            .map((post) => ({ slug: post.slug, createdAt: post.publishedAt ?? post.createdAt }));
-
-        if (posts.length > 0) {
-            return posts;
-        }
+    if (!apiBase()) {
+        return BLOG_POSTS.map((post) => ({ slug: post.slug, createdAt: post.date }));
     }
 
-    return BLOG_POSTS.map((post) => ({ slug: post.slug, createdAt: post.date }));
+    const payload = await fetchJson("/blog");
+    const remote = (payload as { posts?: unknown } | null)?.posts;
+    if (!Array.isArray(remote)) return [];
+
+    return remote
+        .filter(isBlogSummary)
+        .map((post) => ({ slug: post.slug, createdAt: post.publishedAt ?? post.createdAt }));
 }
 
 /**
@@ -247,6 +262,15 @@ export async function getSeoBlogPosts(): Promise<SeoBlogPost[]> {
  * than none.
  */
 export async function getSeoCatalog(): Promise<SeoCatalog> {
+  // Offline/CI harness with no API configured: keep the deterministic fixture
+  // so the sitemap verifier can exercise the builder.
+  if (!apiBase()) {
+    return {
+      products: [...LOCAL_CATALOG_PRODUCTS],
+      combos: [...LOCAL_CATALOG_COMBOS],
+    };
+  }
+
   const [productsPayload, combosPayload] = await Promise.all([
     fetchJson(`/products?limit=${CATALOG_PAGE_SIZE}`),
     fetchJson(`/combos?limit=${CATALOG_PAGE_SIZE}`),
@@ -258,13 +282,10 @@ export async function getSeoCatalog(): Promise<SeoCatalog> {
   const products = Array.isArray(remoteProducts) ? remoteProducts.filter(isProduct) : [];
   const combos = Array.isArray(remoteCombos) ? remoteCombos.filter(isProduct) : [];
 
-  const resolvedProducts = dedupeBySlug(
-    products.filter((product) => !isCombo(product)),
-  );
-  const resolvedCombos = dedupeBySlug(combos.filter(isCombo));
-
+  // Configured API: the published catalogue is the only source of truth. An
+  // empty collection means an empty sitemap section — never bundled demo rows.
   return {
-    products: resolvedProducts.length ? resolvedProducts : [...LOCAL_CATALOG_PRODUCTS],
-    combos: resolvedCombos.length ? resolvedCombos : [...LOCAL_CATALOG_COMBOS],
+    products: dedupeBySlug(products.filter((product) => !isCombo(product))),
+    combos: dedupeBySlug(combos.filter(isCombo)),
   };
 }

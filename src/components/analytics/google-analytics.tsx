@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { GA_MEASUREMENT_ID, GA_SCRIPT_SRC } from "@/constants/analytics";
+import { ANALYTICS_CONSENT_KEY, GA_MEASUREMENT_ID, GA_SCRIPT_SRC } from "@/constants/analytics";
+import { readAnalyticsConsent, type AnalyticsConsent } from "@/lib/analytics";
 
 type GtagFn = (...args: unknown[]) => void;
 
@@ -14,65 +15,77 @@ declare global {
   }
 }
 
-/**
- * The last path reported to GA.
- *
- * Module scope rather than a ref on purpose: React's development StrictMode
- * mounts effects twice, and a per-instance ref would send the same `page_view`
- * twice. Remounting the tracker (a layout re-render, a cache change) must not
- * produce a second hit for a page that has not changed.
- */
 let lastReportedPath: string | null = null;
 
-/**
- * Sends one `page_view` per URL, including the first render.
- *
- * gtag is configured with `send_page_view: false`, so this effect is the only
- * source of page views — the initial load and every client-side navigation are
- * counted exactly once. `useSearchParams` makes query-string changes
- * (`/shop?tab=new`) count as new pages; it is wrapped in Suspense by the caller
- * because it forces this subtree to render on the client.
- */
 function PageViewTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (!pathname) return;
-
+    if (!pathname || readAnalyticsConsent() !== "granted") return;
     const query = searchParams?.toString() ?? "";
     const pagePath = query ? `${pathname}?${query}` : pathname;
-
     if (lastReportedPath === pagePath) return;
-    lastReportedPath = pagePath;
 
-    window.gtag?.("event", "page_view", {
-      page_path: pagePath,
-      page_location: window.location.href,
-    });
+    let cancelled = false;
+    let attempts = 0;
+    let timer: number | undefined;
+
+    const send = () => {
+      if (cancelled) return;
+      if (typeof window.gtag !== "function") {
+        attempts += 1;
+        if (attempts < 30) timer = window.setTimeout(send, 200);
+        return;
+      }
+      if (lastReportedPath === pagePath) return;
+      lastReportedPath = pagePath;
+      window.gtag("event", "page_view", {
+        page_path: pagePath,
+        page_location: window.location.href,
+      });
+    };
+    send();
+
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
   }, [pathname, searchParams]);
 
   return null;
 }
 
 /**
- * Loads the Google tag after the page is interactive.
- *
- * `afterInteractive` (Next's recommended strategy for analytics) keeps the
- * loader off the critical path and out of the prerendered HTML, so it cannot
- * delay first paint, and it runs once per document.
- *
- * No Google Tag Manager: this is the standalone gtag.js snippet only.
+ * Consent-gated GA4 loader. No Google script is requested until the visitor has
+ * explicitly granted analytics storage; the choice is stored locally and can
+ * be reopened from Cookie settings in the footer.
  */
 export function GoogleAnalytics() {
-  // No Toocki Analytics property yet: send nothing until an ID is set.
-  if (!GA_MEASUREMENT_ID) return null;
+  const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
+  const [revision, setRevision] = useState(0);
+
+  useEffect(() => {
+    const sync = () => {
+      setConsent(readAnalyticsConsent());
+      setRevision((value) => value + 1);
+    };
+    sync();
+    window.addEventListener("storage", sync);
+    window.addEventListener("helix:analytics-preferences", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("helix:analytics-preferences", sync);
+    };
+  }, []);
+
+  if (!GA_MEASUREMENT_ID || consent !== "granted") return null;
 
   return (
     <>
-      <Script id="ga4-gtag" src={GA_SCRIPT_SRC} strategy="afterInteractive" />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config','${GA_MEASUREMENT_ID}',{send_page_view:false});`}
+      <Script key={`ga4-gtag-${revision}`} id="ga4-gtag" src={GA_SCRIPT_SRC} strategy="afterInteractive" />
+      <Script key={`ga4-init-${revision}`} id="ga4-init" strategy="afterInteractive">
+        {`window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});window.gtag('js',new Date());window.gtag('config','${GA_MEASUREMENT_ID}',{send_page_view:false});window.dispatchEvent(new Event('${ANALYTICS_CONSENT_KEY}-ready'));`}
       </Script>
       <Suspense fallback={null}>
         <PageViewTracker />

@@ -29,9 +29,10 @@ import {
 import { firstRenderableImageSrc, isRenderableImageSrc } from "@/lib/safe-image-src";
 import { productFullName, productShortName } from "@/lib/product-name";
 import { getCartAddOptions } from "@/lib/cart-add-interaction";
+import { trackViewItem } from "@/lib/analytics";
 import { requestRestockNotify } from "@/lib/restock-notify";
 import { sampleProduct } from "@/lib/sample-product";
-import type { Product, SizeOption } from "@/types/product";
+import type { SizeOption } from "@/types/product";
 
 function getErrorStatus(error: unknown) {
   return (error as { response?: { status?: number } } | undefined)?.response?.status;
@@ -86,7 +87,10 @@ export default function ProductPage() {
 
   const recordViewed = useRecentlyViewedStore((s) => s.record);
   useEffect(() => {
-    if (fetched) recordViewed(fetched);
+    if (fetched) {
+      recordViewed(fetched);
+      trackViewItem(fetched);
+    }
   }, [fetched, recordViewed]);
 
   // At most what is in stock (or what a pre-order allows), and never more than 10 at once.

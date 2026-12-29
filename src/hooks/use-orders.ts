@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { orderService } from "@/services/order.service";
-import type { CreateOrderPayload } from "@/types/order";
+import type { CreateOrderPayload, ReturnRequestPayload } from "@/types/order";
 
 export function useOrders() {
   return useQuery({
@@ -31,3 +31,18 @@ export function useCreateOrder() {
   });
 }
 
+
+
+export function useRequestReturn(orderId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: ReturnRequestPayload) => orderService.requestReturn(orderId, payload),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["orders"] }),
+        queryClient.invalidateQueries({ queryKey: ["order", orderId] }),
+      ]);
+    },
+  });
+}

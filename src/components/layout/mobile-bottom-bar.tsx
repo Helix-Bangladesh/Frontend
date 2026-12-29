@@ -22,9 +22,6 @@ const iconClass = "h-4 w-4 shrink-0 stroke-[1.8]";
 const dockShapePath =
   "M25.5 0.5H130.5C151.5 0.5 151.5 23.5 177.5 23.5C203.5 23.5 203.5 0.5 224.5 0.5H329.5A24.5 24.5 0 0 1 354 25A24.5 24.5 0 0 1 329.5 49.5H25.5A24.5 24.5 0 0 1 1 25A24.5 24.5 0 0 1 25.5 0.5Z";
 
-const formatCartSubtotal = (price: number) =>
-  `৳${price.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
 type CartFlight = CartAddAnimationDetail & { id: number };
 
 function CartAddFlight({
@@ -90,41 +87,6 @@ function CartAddFlight({
 }
 
 
-/**
- * Floating phone cart summary: a compact sticky tab fixed to the right edge,
- * just below the vertical middle — same plain two-block layout as the reference
- * phone cart tab (52px brand-red top + 27px white total strip), with no card
- * background of its own so the page shows around it.
- */
-function MobileCartWidget() {
-  const toggleCart = useCartStore((state) => state.toggleCart);
-  const totalItems = useCartStore((state) => state.totalItems());
-  const totalPrice = useCartStore((state) => state.totalPrice());
-  const { _ready } = useAuthStore();
-  const count = _ready ? totalItems : 0;
-  const subtotal = formatCartSubtotal(_ready ? totalPrice : 0);
-  const itemLabel = `${count} ${count === 1 ? "Item" : "Items"}`;
-
-  return (
-    <button
-      type="button"
-      onClick={toggleCart}
-      aria-label={`Cart, ${itemLabel}, total ${subtotal}`}
-      className="fixed right-0 top-[calc(50%+10px)] z-40 flex w-max min-w-[58px] max-w-[calc(100vw-8px)] -translate-y-1/2 flex-col overflow-hidden rounded-l-[8px] bg-transparent text-white shadow-[-4px_12px_24px_rgba(229,22,29,0.26)] transition-transform active:scale-95 md:hidden [body[data-footer]_&]:invisible"
-    >
-      <span className="flex h-[52px] w-full flex-col items-center justify-center gap-0.5 bg-accent px-2 pt-1">
-        <ShoppingCart className="h-[18px] w-[18px] shrink-0 stroke-[1.8]" aria-hidden="true" />
-        <span key={count} className="animate-cart-count-pop whitespace-nowrap text-xs leading-[14px] motion-reduce:animate-none">
-          {itemLabel}
-        </span>
-      </span>
-      <span className="flex h-[27px] w-full items-center justify-center rounded-bl-[8px] bg-white px-2 py-[5px] text-xs font-semibold leading-[17px] text-ink tabular-nums">
-        {subtotal}
-      </span>
-    </button>
-  );
-}
-
 /** Floating phone navigation dock; hidden from tablet width up. */
 export function MobileBottomBar() {
   const pathname = usePathname();
@@ -165,7 +127,6 @@ export function MobileBottomBar() {
           onComplete={handleFlightComplete}
         />
       ))}
-      <MobileCartWidget />
       <nav
         aria-label="Quick navigation"
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-[100px] md:hidden"

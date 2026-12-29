@@ -4,9 +4,9 @@ import { useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Top of the price slider. TODO: raise it if a product costs more than this. */
-export const PRICE_MAX = 5000;
-const STEP = 50;
+/** Upper bound for the price slider (covers every current and planned product). */
+export const PRICE_MAX = 100000;
+const STEP = 500;
 
 const thumbClass =
   "pointer-events-none absolute inset-x-0 top-0 h-3 w-full appearance-none bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-accent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-accent";

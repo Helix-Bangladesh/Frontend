@@ -1,13 +1,15 @@
 /**
- * Google Analytics 4 — the storefront's single measurement destination.
+ * Google Analytics 4 configuration.
  *
- * The ID lives here, not inline in the component, so the tag itself and every
- * future event helper read the same property. There is exactly ONE tag: the
- * loader is mounted once from the root layout, `GoogleAnalytics` keys both
- * injected scripts on fixed DOM ids (Next dedupes on them), and gtag's automatic
- * `page_view` is disabled so the component can send exactly one per navigation.
+ * Set NEXT_PUBLIC_GA_MEASUREMENT_ID (for example G-XXXXXXXXXX) in the
+ * storefront environment. With no ID configured every analytics helper is a
+ * safe no-op and no Google script or consent banner is loaded.
  */
-export const GA_MEASUREMENT_ID = "";
+export const GA_MEASUREMENT_ID = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "").trim();
 
-/** The official gtag.js loader for that property (the only GA script tag). */
-export const GA_SCRIPT_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+export const GA_SCRIPT_SRC = GA_MEASUREMENT_ID
+  ? `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`
+  : "";
+
+export const ANALYTICS_CONSENT_KEY = "helix-analytics-consent";
+export const ANALYTICS_PREFERENCES_EVENT = "helix:analytics-preferences";

@@ -16,6 +16,7 @@ import { useWishlistStore } from "@/store/wishlist.store";
 import { useToastStore } from "@/store/toast.store";
 import { cn, formatPrice } from "@/lib/utils";
 import { getCartAddOptions } from "@/lib/cart-add-interaction";
+import { trackViewItem } from "@/lib/analytics";
 import type { ComboProduct } from "@/services/combo.service";
 
 function clampQuantity(quantity: number, stock: number) {
@@ -79,6 +80,10 @@ function ComboDetailContent({ slug }: { slug: string }) {
     setQuantity(1);
     setSelectedImage(0);
   }, [slug]);
+
+  useEffect(() => {
+    if (combo) trackViewItem({ ...combo, itemType: "combo" });
+  }, [combo]);
 
   const statusCode = getErrorStatus(error);
   const isNotFound = statusCode === 404 || statusCode === 400 || !slug;

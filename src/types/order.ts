@@ -1,7 +1,38 @@
 export type DeliveryZone = "inside_dhaka" | "dhaka_suburban" | "outside_dhaka";
 export type PaymentMethod = "cash_on_delivery";
-export type PaymentStatus = "pending" | "paid" | "failed";
-export type OrderStatus = "pending" | "processing" | "shipped" | "delivered" | "cancelled";
+export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
+export type OrderStatus =
+  | "pending"
+  | "confirmed"
+  | "processing"
+  | "shipped"
+  | "delivered"
+  | "return_requested"
+  | "return_approved"
+  | "returned"
+  | "refunded"
+  | "cancelled";
+
+export type ReturnResolution = "refund" | "replacement";
+export type ReturnRequestStatus = "requested" | "approved" | "rejected" | "received" | "completed";
+
+export interface OrderReturnRequest {
+  reason: string;
+  details?: string;
+  resolution: ReturnResolution;
+  status: ReturnRequestStatus;
+  source: "customer" | "guest" | "admin";
+  requestedAt: string;
+  reviewedAt?: string;
+  reviewNote?: string;
+  receivedAt?: string;
+  restockedAt?: string;
+  stockRestoredLines?: number;
+  completedAt?: string;
+  refundAmount?: number;
+  refundReference?: string;
+  replacementTrackingNumber?: string;
+}
 
 export interface OrderItem {
   itemType: "product" | "combo";
@@ -72,6 +103,7 @@ export interface Order {
   trackingStatus?: OrderStatus;
   containsPreOrder?: boolean;
   expectedReadinessDate?: string;
+  returnRequest?: OrderReturnRequest;
   orderId?: string;
   userId?: string;
   createdAt: string;
@@ -99,4 +131,16 @@ export interface CreateOrderPayload {
    * second order. Sent from the same release the API starts honouring it.
    */
   idempotencyKey?: string;
+}
+
+
+export interface ReturnRequestPayload {
+  reason: string;
+  details?: string;
+  resolution: ReturnResolution;
+}
+
+export interface GuestReturnRequestPayload extends ReturnRequestPayload {
+  orderNumber: string;
+  phone: string;
 }

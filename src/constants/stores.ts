@@ -13,9 +13,5 @@ export type StoreEntry = {
   hours: string;
 };
 
-export const STORES: StoreEntry[] = [
-  { name: "Helix Store, Dhanmondi", kind: "shop", city: "Dhaka", address: "House 00, Road 00, Dhanmondi, Dhaka", phone: "123456789", hours: "10:00 AM – 8:00 PM, every day" },
-  { name: "Helix Store, Bashundhara City", kind: "shop", city: "Dhaka", address: "Level 0, Shop 000, Bashundhara City, Dhaka", phone: "123456789", hours: "10:00 AM – 9:00 PM, every day" },
-  { name: "Helix Store, Chattogram", kind: "shop", city: "Chattogram", address: "Shop 00, GEC Circle, Chattogram", phone: "123456789", hours: "10:00 AM – 8:00 PM, Saturday to Thursday" },
-  { name: "Helix Service Centre, Dhaka", kind: "service", city: "Dhaka", address: "House 00, Road 00, Mirpur, Dhaka", phone: "123456789", hours: "10:00 AM – 6:00 PM, Saturday to Thursday" },
-];
+// Demo addresses removed. Add real Helix outlets here when confirmed.
+export const STORES: StoreEntry[] = [];

@@ -18,6 +18,7 @@ import { PromotionCampaign } from "@/components/common/promotion-campaign";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { ChatButtons } from "@/components/layout/chat-buttons";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
+import { AnalyticsConsentBanner } from "@/components/analytics/analytics-consent";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/constants/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import "./globals.css";
@@ -105,6 +106,7 @@ export default function RootLayout({
             <SwipeHistory />
             <StoreHydration />
             <GoogleAnalytics />
+            <AnalyticsConsentBanner />
             <Navbar />
             <CartDrawer />
             <Toaster />

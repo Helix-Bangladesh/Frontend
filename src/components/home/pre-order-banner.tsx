@@ -5,7 +5,7 @@ import { Section } from "@/components/home/section";
 /** Homepage strip that leads to the Pre-order form. */
 export function PreOrderBanner() {
   return (
-    <Section className="pt-0">
+    <Section className="pt-2 sm:pt-4">
       <div className="relative overflow-hidden rounded-[8px] bg-[linear-gradient(160deg,#2a2f3a_0%,#15181e_55%,#0b0c10_100%)] px-5 py-7 text-white sm:px-9 sm:py-9">
         <CalendarClock
           aria-hidden="true"

@@ -142,8 +142,10 @@ export function PromotionCampaign() {
       <div
         className={cn(
           "fixed right-0 z-[60] sm:hidden",
-          // The product page has a fixed buy bar at the bottom, so lift the pill above it.
-          pathname.startsWith("/product/") ? "bottom-24" : "bottom-5",
+          // Keep the campaign pill above the mobile dock and product buy bar.
+          pathname.startsWith("/product/")
+            ? "bottom-[calc(204px+env(safe-area-inset-bottom))]"
+            : "bottom-[calc(116px+env(safe-area-inset-bottom))]",
         )}
       >
         <button

@@ -46,7 +46,7 @@ const POINTS = [
 export function TrustStrip() {
   return (
     <Section>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 rounded-[16px] bg-[#f4f4f2] px-4 py-6 sm:px-12 sm:py-8 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-7 rounded-[24px] bg-[#f4f4f2] px-5 py-8 sm:gap-x-6 sm:px-12 sm:py-10 lg:grid-cols-4">
         {POINTS.map(({ icon, lines }) => (
           <li key={lines.join(" ")} className="flex items-center gap-3 sm:gap-4 lg:justify-center">
             {icon}

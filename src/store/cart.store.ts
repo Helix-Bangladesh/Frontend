@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { comboService } from "@/services/combo.service";
 import { productService } from "@/services/product.service";
 import { getPurchasableQuantityLimit, isPurchasableProduct } from "@/lib/pre-order";
+import { trackAddToCart } from "@/lib/analytics";
 import type { CartCatalogStatus, CartItem, Product } from "@/types/product";
 
 type CartItemType = "product" | "combo";
@@ -216,6 +217,8 @@ export const useCartStore = create<CartState>()(
             isOpen: state.isOpen || openCart,
           };
         });
+
+        trackAddToCart(normalizedProduct, normalizedQuantity);
       },
 
       removeItem: (itemId, itemType) => {

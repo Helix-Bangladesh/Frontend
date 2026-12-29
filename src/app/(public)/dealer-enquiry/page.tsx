@@ -54,10 +54,11 @@ export default function DealerEnquiryPage() {
 
       <div className="mt-10 text-center text-sm leading-7 text-ink">
         <h2 className="font-sans! text-lg font-semibold! text-ink">Contact Us</h2>
-        <p>
-          Phone:{" "}
-          {SITE_PHONE ? <a href={`tel:${SITE_PHONE}`} className="text-accent">{SITE_PHONE}</a> : "coming soon"}
-        </p>
+        {SITE_PHONE ? (
+          <p>
+            Phone: <a href={`tel:${SITE_PHONE}`} className="text-accent">{SITE_PHONE}</a>
+          </p>
+        ) : null}
         <p>
           Email:{" "}
           {email ? <a href={`mailto:${email}`} className="text-accent">{email}</a> : "coming soon"}

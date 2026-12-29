@@ -1,5 +1,5 @@
 import api from "@/lib/axios";
-import type { CreateOrderPayload, Order } from "@/types/order";
+import type { CreateOrderPayload, GuestReturnRequestPayload, Order, ReturnRequestPayload } from "@/types/order";
 
 export const orderService = {
   create: async (orderData: CreateOrderPayload) => {
@@ -16,6 +16,16 @@ export const orderService = {
   /** Look an order up by its number and the phone it was placed with. */
   track: async (orderNumber: string, phone: string) => {
     const { data } = await api.post<{ success: boolean; order: Order }>("/orders/track", { orderNumber, phone });
+    return data.order;
+  },
+
+  requestReturn: async (orderId: string, payload: ReturnRequestPayload) => {
+    const { data } = await api.post<{ success: boolean; order: Order }>(`/orders/${orderId}/return-request`, payload);
+    return data.order;
+  },
+
+  requestGuestReturn: async (payload: GuestReturnRequestPayload) => {
+    const { data } = await api.post<{ success: boolean; order: Order }>("/orders/return-request", payload);
     return data.order;
   },
 

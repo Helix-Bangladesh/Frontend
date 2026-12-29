@@ -3,6 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { HelixWordmark } from "@/components/layout/helix-logo";
 import { FooterSocial } from "@/components/layout/footer-social";
 import { FooterWatcher } from "@/components/layout/footer-watcher";
+import { CookiePreferencesButton } from "@/components/analytics/cookie-preferences-button";
 import { SITE_EMAIL, SITE_NAME, SITE_PHONE, SITE_WHATSAPP } from "@/constants/site";
 
 const COLUMNS = [
@@ -71,16 +72,14 @@ export function Footer() {
             <div className="col-span-2 min-w-0 sm:col-span-1">
               <p className={headingClass}>Contact</p>
               <ul className="mt-3 space-y-3 text-[15px] leading-5">
-                <li className="flex min-w-0 items-start gap-2">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
-                  {SITE_PHONE ? (
+                {SITE_PHONE ? (
+                  <li className="flex min-w-0 items-start gap-2">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
                     <a href={`tel:${SITE_PHONE}`} className="break-words text-white/65 no-underline hover:text-white">
                       {SITE_PHONE}
                     </a>
-                  ) : (
-                    <span className="text-white/65">Phone number coming soon</span>
-                  )}
-                </li>
+                  </li>
+                ) : null}
                 {SITE_WHATSAPP ? (
                   <li className="flex min-w-0 items-start gap-2">
                     <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
@@ -120,6 +119,7 @@ export function Footer() {
                   {policy.label}
                 </Link>
               ))}
+              <CookiePreferencesButton />
             </nav>
           </div>
         </div>

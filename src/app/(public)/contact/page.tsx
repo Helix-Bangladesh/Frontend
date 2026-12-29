@@ -130,7 +130,7 @@ export default function ContactPage() {
             Whatever you need, we’re here to help.
           </h2>
           <ul className="mt-8 grid gap-8 text-center sm:grid-cols-2">
-            {HELP.map(({ icon: Icon, title, text, action, href, soon }) => (
+            {HELP.filter((item) => item.href).map(({ icon: Icon, title, text, action, href, soon }) => (
               <li key={title} className="sm:last:col-span-2">
                 <Icon className="mx-auto h-7 w-7 text-accent" aria-hidden="true" />
                 <p className="mt-3 text-sm font-semibold text-ink">{title}</p>

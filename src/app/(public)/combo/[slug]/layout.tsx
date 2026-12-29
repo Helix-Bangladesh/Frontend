@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getComboBySlug } from "@/lib/seo/data";
+import { notFound } from "next/navigation";
+import { lookupComboBySlug } from "@/lib/seo/data";
 import { generateBreadcrumbJsonLd, generateProductJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -24,7 +25,8 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const combo = await getComboBySlug(slug);
+  const lookup = await lookupComboBySlug(slug);
+  const combo = lookup.status === "found" ? lookup.product : null;
 
   if (!combo) {
     return buildPageMetadata({
@@ -49,7 +51,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ComboLayout({ params, children }: Props) {
   const { slug } = await params;
-  const combo = await getComboBySlug(slug);
+  const lookup = await lookupComboBySlug(slug);
+  if (lookup.status === "missing") notFound();
+  const combo = lookup.status === "found" ? lookup.product : null;
 
   return (
     <>

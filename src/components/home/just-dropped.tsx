@@ -36,7 +36,7 @@ export function JustDropped() {
   if (!loading && products.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1440px] px-3 py-8 sm:px-6 lg:px-12 lg:py-10" aria-label="Just dropped">
+    <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-12 lg:py-20" aria-label="Just dropped">
       <SectionBoxHeader
         title="Just dropped"
         action={<ViewAllLink href="/shop?tab=new" label="See all new" />}
@@ -44,7 +44,7 @@ export function JustDropped() {
       {loading ? (
         <div className={GRID_CLASS}>
           {Array.from({ length: MAX_PRODUCTS }).map((_, index) => (
-            <div key={index} className="aspect-[3/4] animate-pulse rounded-[18px] bg-[#f4f4f2]" />
+            <div key={index} className="aspect-[3/4] animate-pulse rounded-[22px] bg-[#f4f4f2]" />
           ))}
         </div>
       ) : isMobile ? (

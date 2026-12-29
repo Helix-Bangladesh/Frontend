@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { CheckCircle2, CircleX, Clock3, Package, Truck } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { CheckCircle2, CircleX, Clock3, Package, RotateCcw, Truck, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ProductImage } from "@/components/common/product-image";
 import { formatPrice, cn } from "@/lib/utils";
-import type { Order, OrderStatus, PaymentStatus } from "@/types/order";
+import type { Order, OrderStatus, PaymentStatus, ReturnResolution } from "@/types/order";
+import { useRequestReturn } from "@/hooks/use-orders";
+import { formatApiError } from "@/lib/api-errors";
 import { formatPreOrderDate, orderContainsPreOrder } from "@/lib/pre-order";
 
 const STATUS_META: Record<OrderStatus, { label: string; className: string; icon: ReactNode }> = {
@@ -16,6 +18,11 @@ const STATUS_META: Record<OrderStatus, { label: string; className: string; icon:
     label: "Pending",
     className: "bg-surface-soft text-ink-soft border-border",
     icon: <Clock3 className="h-4 w-4" />,
+  },
+  confirmed: {
+    label: "Confirmed",
+    className: "bg-sky-100 text-sky-700 border-sky-200",
+    icon: <CheckCircle2 className="h-4 w-4" />,
   },
   processing: {
     label: "Processing",
@@ -32,6 +39,26 @@ const STATUS_META: Record<OrderStatus, { label: string; className: string; icon:
     className: "bg-[#cde9d9] text-success border-[#cde9d9]",
     icon: <CheckCircle2 className="h-4 w-4" />,
   },
+  return_requested: {
+    label: "Return Requested",
+    className: "bg-amber-100 text-[#b76e00] border-amber-200",
+    icon: <RotateCcw className="h-4 w-4" />,
+  },
+  return_approved: {
+    label: "Return Approved",
+    className: "bg-sky-100 text-sky-700 border-sky-200",
+    icon: <Package className="h-4 w-4" />,
+  },
+  returned: {
+    label: "Returned",
+    className: "bg-violet-100 text-violet-700 border-violet-200",
+    icon: <RotateCcw className="h-4 w-4" />,
+  },
+  refunded: {
+    label: "Refunded",
+    className: "bg-[#cde9d9] text-success border-[#cde9d9]",
+    icon: <Wallet className="h-4 w-4" />,
+  },
   cancelled: {
     label: "Cancelled",
     className: "bg-brand-100 text-brand-700 border-brand-200",
@@ -43,10 +70,105 @@ const PAYMENT_META: Record<PaymentStatus, string> = {
   pending: "Pending payment",
   paid: "Paid",
   failed: "Payment failed",
+  refunded: "Refunded",
 };
 
 function getOrderStatus(order: Order): OrderStatus {
   return order.orderStatus ?? order.status ?? "pending";
+}
+
+
+function OrderReturnAction({ order, status }: { order: Order; status: OrderStatus }) {
+  const [open, setOpen] = useState(false);
+  const [resolution, setResolution] = useState<ReturnResolution>("refund");
+  const [reason, setReason] = useState("");
+  const [details, setDetails] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const mutation = useRequestReturn(order.id);
+
+  if (status !== "delivered" || order.returnRequest) {
+    return message ? (
+      <p role="status" className="mt-4 rounded-xl bg-secondary-50 px-4 py-3 text-sm text-secondary-800">{message}</p>
+    ) : null;
+  }
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setError(null);
+    if (reason.trim().length < 3) {
+      setError("Please tell us briefly what went wrong with the item.");
+      return;
+    }
+    try {
+      await mutation.mutateAsync({ resolution, reason: reason.trim(), details: details.trim() || undefined });
+      setOpen(false);
+      setReason("");
+      setDetails("");
+      setMessage("Return request submitted. You can follow its status here or on Track Order.");
+    } catch (requestError) {
+      setError(formatApiError(requestError, "Unable to submit the return request."));
+    }
+  }
+
+  if (!open) {
+    return (
+      <div className="mt-4 border-t border-brand-100 pt-4">
+        <Button type="button" variant="outline" size="sm" onClick={() => { setOpen(true); setMessage(null); }}>
+          <RotateCcw className="mr-2 h-3.5 w-3.5" />
+          Request return or replacement
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-4 space-y-3 rounded-2xl border border-ink/10 bg-surface p-4">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-ink">Return or replacement request</p>
+        <button type="button" onClick={() => setOpen(false)} className="text-xs text-ink-muted underline-offset-2 hover:underline">Cancel</button>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="space-y-1.5 text-sm text-ink">
+          <span className="font-medium">What would you like?</span>
+          <select
+            value={resolution}
+            onChange={(event) => setResolution(event.target.value as ReturnResolution)}
+            className="h-11 w-full rounded-xl border border-ink/10 bg-white px-3 text-base text-ink sm:text-sm"
+          >
+            <option value="refund">Refund</option>
+            <option value="replacement">Replacement</option>
+          </select>
+        </label>
+        <label className="space-y-1.5 text-sm text-ink sm:col-span-2">
+          <span className="font-medium">Reason</span>
+          <textarea
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            rows={2}
+            maxLength={500}
+            required
+            placeholder="Briefly describe the problem"
+            className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-base text-ink sm:text-sm"
+          />
+        </label>
+        <label className="space-y-1.5 text-sm text-ink sm:col-span-2">
+          <span className="font-medium">More details (optional)</span>
+          <textarea
+            value={details}
+            onChange={(event) => setDetails(event.target.value)}
+            rows={2}
+            maxLength={1000}
+            className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-base text-ink sm:text-sm"
+          />
+        </label>
+      </div>
+      {error ? <p role="alert" className="rounded-xl bg-brand-50 px-3 py-2.5 text-sm text-accent">{error}</p> : null}
+      <Button type="submit" size="sm" disabled={mutation.isPending} className="w-full sm:w-auto sm:px-6">
+        {mutation.isPending ? "Submitting..." : "Submit return request"}
+      </Button>
+    </form>
+  );
 }
 
 export function OrderHistory({
@@ -193,6 +315,7 @@ export function OrderHistory({
                   <Link href={`/order-success/${order.id}`}>View Details</Link>
                 </Button>
               </div>
+              <OrderReturnAction order={order} status={status} />
             </CardContent>
           </Card>
         );

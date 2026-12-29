@@ -15,7 +15,7 @@ export function ChatButtons() {
   if (!SITE_WHATSAPP && !SITE_FACEBOOK_PAGE) return null;
 
   return (
-    <div className="fixed bottom-[max(100px,calc(env(safe-area-inset-bottom)+90px))] right-4 z-40 md:bottom-[55px] lg:right-10 max-md:[body[data-footer]_&]:invisible [body[data-buy-bar]_&]:bottom-[184px] md:[body[data-buy-bar]_&]:bottom-[76px]">
+    <div className="fixed bottom-[55px] right-4 z-40 hidden md:block lg:right-10 [body[data-buy-bar]_&]:bottom-[76px]">
       {open ? (
         <div
           id="floating-support-options"

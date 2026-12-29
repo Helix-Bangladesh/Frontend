@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { SectionBoxHeader } from "@/components/home/section-box-header";
-import { ViewAllLink } from "@/components/home/view-all-link";
 import { categoryHref } from "@/constants/toocki";
 import { categoryImageSrc, useCategories } from "@/hooks/use-categories";
 import { isRenderableImageSrc } from "@/lib/safe-image-src";
@@ -122,13 +121,9 @@ export function CategoryTiles() {
   return (
     <section
       aria-labelledby="home-categories-heading"
-      className="mx-auto w-full max-w-[1440px] px-3 pb-2 pt-1 sm:px-6 lg:px-12 lg:pb-4 lg:pt-2"
+      className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:px-12 lg:pb-16 lg:pt-14"
     >
-      <SectionBoxHeader
-        id="home-categories-heading"
-        title="Categories"
-        action={<ViewAllLink href="/shop" label="All Products" />}
-      />
+      <SectionBoxHeader id="home-categories-heading" title="Categories" centered />
 
       <div className="overflow-hidden">
         <div
@@ -155,7 +150,7 @@ export function CategoryTiles() {
                 inert={duplicate ? true : undefined}
                 className="w-full min-w-0 shrink-0 snap-start"
               >
-                <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-8 lg:gap-4">
+                <ul className="grid grid-cols-4 gap-2.5 sm:gap-4 lg:grid-cols-8 lg:gap-5">
                   {page.map((category) => {
                     const image = imageFor(category);
 
@@ -163,7 +158,7 @@ export function CategoryTiles() {
                       <li key={category.slug} className="min-w-0">
                         <Link
                           href={categoryHref(category.slug)}
-                          className="group flex h-full flex-col items-center rounded-[8px] border border-[#ebebe9] bg-white p-2 no-underline transition-colors duration-300 hover:border-[#d6d6d2] sm:p-2.5"
+                          className="group flex h-full flex-col items-center rounded-[14px] border border-[#ebebe9] bg-white p-2 no-underline shadow-[0_2px_10px_rgba(15,17,22,0.025)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d6d6d2] hover:shadow-[0_8px_20px_rgba(15,17,22,0.07)] sm:p-3"
                         >
                           <span className="flex aspect-[5/4] w-full items-center justify-center overflow-hidden sm:aspect-[4/3]">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -175,7 +170,7 @@ export function CategoryTiles() {
                               className="h-full w-full scale-[1.08] select-none object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.14]"
                             />
                           </span>
-                          <span className="mt-1.5 flex min-h-[1.2rem] w-full items-start justify-center px-0.5 text-center text-[10px] font-light leading-[1.25] tracking-[-0.02em] text-ink sm:mt-2 sm:min-h-[1.3rem] sm:text-[13px] lg:text-[14px]">
+                          <span className="mt-2 flex min-h-[2rem] w-full items-start justify-center px-1 text-center text-[11px] font-normal leading-[1.35] tracking-[-0.01em] text-ink sm:mt-2.5 sm:min-h-[2.2rem] sm:text-[13px] lg:text-[14px]">
                             <span className="line-clamp-2">{category.label}</span>
                           </span>
                         </Link>

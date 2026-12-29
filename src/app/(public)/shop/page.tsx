@@ -263,6 +263,14 @@ function ShopContent() {
     const bestSeller = paramOrNull(searchParams.get("bestSeller"));
     const inStock = paramOrNull(searchParams.get("inStock"));
 
+    if (searchQuery) {
+      chips.push({
+        id: "search",
+        label: `Search: ${searchQuery}`,
+        remove: () => updateParam("search", null),
+      });
+    }
+
     if (brand) {
       chips.push({
         id: "brand",
@@ -327,6 +335,7 @@ function ShopContent() {
     setBand,
     activeMaxPrice,
     activeMinPrice,
+    searchQuery,
     searchParams,
     pushParams,
     updateParam,
@@ -438,6 +447,22 @@ function ShopContent() {
           {isError ? (
             <button type="button" onClick={() => void refetch()} className="mt-5 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white">
               Retry
+            </button>
+          ) : activeFilterCount > 0 ? (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-5 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
+            >
+              Clear filters
+            </button>
+          ) : selectedCategory ? (
+            <button
+              type="button"
+              onClick={() => updateParam("category", null)}
+              className="mt-5 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
+            >
+              View all products
             </button>
           ) : null}
         </div>

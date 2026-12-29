@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 /**
  * P1.4 Block C — the static half of the storefront's security headers.
  *
@@ -82,4 +83,9 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  silent: true,
+  widenClientFileUpload: false,
+});

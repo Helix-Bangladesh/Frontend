@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   description: "Find a Helix store or service centre near you, or order online with delivery all over Bangladesh.",
 };
 
-// The shops and centres are placeholders in constants/stores.ts.
 export default function WhereToBuyPage() {
   const shops = STORES.filter((store) => store.kind === "shop");
   const centres = STORES.filter((store) => store.kind === "service");
@@ -62,8 +61,22 @@ export default function WhereToBuyPage() {
         ) : null}
       </div>
 
-      {list("Shops", shops, <MapPin className="h-5 w-5" aria-hidden="true" />)}
-      {list("Service centres", centres, <Wrench className="h-5 w-5" aria-hidden="true" />)}
+      {shops.length > 0 || centres.length > 0 ? (
+        <>
+          {list("Shops", shops, <MapPin className="h-5 w-5" aria-hidden="true" />)}
+          {list("Service centres", centres, <Wrench className="h-5 w-5" aria-hidden="true" />)}
+        </>
+      ) : (
+        <div className="mt-10 rounded-2xl border border-ink/10 bg-surface p-6 sm:p-8">
+          <p className="font-semibold text-ink">Showroom addresses are being updated.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-soft">
+            Order online for delivery anywhere in Bangladesh, or contact our support team by email or WhatsApp for warranty and service help.
+          </p>
+          <Link href="/contact" className="mt-4 inline-flex rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white no-underline">
+            Contact support
+          </Link>
+        </div>
+      )}
 
       <p className="mt-10 text-sm text-ink-soft">
         Need a repair or replacement? See the <Link href="/returns" className="text-accent underline">replacement policy</Link> or{" "}

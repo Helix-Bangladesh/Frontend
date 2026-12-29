@@ -39,7 +39,6 @@ function CategoryBannerImage({ banner, slug, title }: { banner: CategoryBanner |
   if (!imageUrl) return null;
 
   const href = safeHref(banner?.targetUrl) ?? categoryHref(slug);
-  // eslint-disable-next-line @next/next/no-img-element
   const image = (
     <img
       src={imageUrl}
@@ -74,14 +73,14 @@ export function CategoryShowcase() {
   return (
     <>
       {blocks.map((block) => (
-        <section key={block.slug} className="mx-auto max-w-[1440px] px-3 py-6 sm:px-6 lg:px-12 lg:py-8" aria-label={`Helix ${block.title}`}>
-          <div className="mb-5 sm:mb-6">
+        <section key={block.slug} className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-12 lg:py-20" aria-label={`Helix ${block.title}`}>
+          <div className="mb-7 sm:mb-8">
             <CategoryBannerImage banner={bySlug[block.slug]} slug={block.slug} title={block.title} />
           </div>
 
           <SectionBoxHeader title={`Helix ${block.title}`} action={<ViewAllLink href={categoryHref(block.slug)} />} />
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5 lg:grid-cols-6 lg:gap-6">
             {block.items.map((product: Product) => (
               <HomeCard key={product.id} product={product} className="w-full sm:w-full" />
             ))}

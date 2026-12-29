@@ -1,0 +1,30 @@
+name: Production smoke
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser smoke dependency
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Run read-only production smoke
+        env:
+          SMOKE_BASE_URL: ${{ vars.SMOKE_BASE_URL || 'https://helixbangladesh.com' }}
+          SMOKE_API_URL: ${{ vars.SMOKE_API_URL || 'https://api.helixbangladesh.com/api' }}
+          SMOKE_ADMIN_URL: ${{ vars.SMOKE_ADMIN_URL || 'https://admin.helixbangladesh.com' }}
+          SMOKE_MAX_BROWSER_PRODUCTS: "100"
+        run: node scripts/smoke-production.mjs

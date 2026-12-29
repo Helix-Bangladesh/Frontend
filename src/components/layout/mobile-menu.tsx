@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Headset, Menu, Minus, Plus, ShieldCheck, User } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
-import { NavigationItem } from "@/components/layout/navigation-item";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { SITE_EMAIL, SITE_PHONE, SITE_WHATSAPP } from "@/constants/site";
@@ -153,15 +152,11 @@ export function MobileMenu({ trigger }: { trigger?: (open: () => void) => ReactN
               <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
                 {SITE_PHONE ? (
                   <a href={`tel:${SITE_PHONE}`} className="flex items-center gap-2 text-ink no-underline"><Headset className="h-5 w-5" />{SITE_PHONE}</a>
-                ) : (
-                  <span className="flex items-center gap-2"><Headset className="h-5 w-5" />Phone number coming soon</span>
-                )}
+                ) : null}
                 {SITE_WHATSAPP ? (
                   <a href={`https://wa.me/${SITE_WHATSAPP}`} target="_blank" rel="noopener noreferrer" className="text-ink no-underline">Say Hi! for Whatsapp</a>
-                ) : (
-                  <NavigationItem label="WhatsApp" comingSoon className="text-sm text-ink">Say Hi! for Whatsapp</NavigationItem>
-                )}
-                <span className="flex items-center gap-2"><ShieldCheck className="h-5 w-5" />{SITE_EMAIL}</span>
+                ) : null}
+                <a href={`mailto:${SITE_EMAIL}`} className="flex items-center gap-2 text-ink no-underline"><ShieldCheck className="h-5 w-5" />{SITE_EMAIL}</a>
               </div>
               <ul className="mt-5 border-t-2 border-white pt-4">
                 {SUPPORT_LINKS.map((link) => (
