@@ -2,50 +2,51 @@ import Link from "next/link";
 import { brandSlug } from "@/constants/brands";
 
 /**
- * The electronics brands the Helix store is built to carry. Edit this list as the
- * catalogue grows — each logo links to that brand's page and loads the artwork
- * at `/public/brands/<file>`. Square badges and stacked lockups get a taller
- * render so they stay optically close to the wordmarks.
+ * The brands shown in the home logo strip, in display order. Each logo links
+ * to its brand page and loads the optimised artwork in `/public/brands/<file>`.
+ * Wordmarks and square marks are sized separately so they stay optically even
+ * inside the same white card.
  */
 export const STORE_BRANDS = [
+  "OnePlus",
+  "Plextone",
   "SIO",
   "Anker",
+  "Toocki",
+  "ABEEL",
   "Xiaomi",
   "Baseus",
+  "realme",
   "UGREEN",
-  "Black Shark",
-  "Plextone",
-  "Jcally",
-  "QKZ",
-  "Piva",
-  "Kinyo",
+  "Essager",
 ] as const;
 
-const BRAND_LOGOS: Record<string, { file: string; tall?: boolean }> = {
-  sio: { file: "sio.webp", tall: true },
-  anker: { file: "anker.svg" },
-  xiaomi: { file: "xiaomi.svg", tall: true },
-  baseus: { file: "baseus.png", tall: true },
-  ugreen: { file: "ugreen.png" },
-  "black-shark": { file: "black-shark.svg", tall: true },
-  plextone: { file: "plextone.png" },
-  jcally: { file: "jcally.png", tall: true },
-  qkz: { file: "qkz.png" },
-  piva: { file: "piva.png", tall: true },
-  kinyo: { file: "kinyo.png" },
+type LogoSize = "wordmark" | "stacked" | "badge-lg" | "badge" | "tile";
+
+const BRAND_LOGOS: Record<string, { file: string; size: LogoSize }> = {
+  oneplus: { file: "oneplus.svg", size: "wordmark" },
+  sio: { file: "sio.webp", size: "badge-lg" },
+  toocki: { file: "toocki.webp", size: "wordmark" },
+  xiaomi: { file: "xiaomi.svg", size: "badge" },
+  realme: { file: "realme.webp", size: "tile" },
+  essager: { file: "essager.jpeg", size: "tile" },
+  plextone: { file: "Plextone.webp", size: "wordmark" },
+  anker: { file: "anker.webp", size: "wordmark" },
+  baseus: { file: "baseus.png", size: "tile" },
+  ugreen: { file: "ugreen.png", size: "wordmark" },
+  abeel: { file: "abeel.svg", size: "stacked" },
 };
 
 /**
- * Logo strip between the hero and the category tiles, in the reference store's
- * white logo-card row. Logos rest in greyscale and bloom into their brand
- * colours on hover or keyboard focus; the track loops slowly and pauses while
- * hovered, so the card under the cursor stays put to show its colour.
+ * Full-colour brand logo cards in the MotionView style: two across on phones,
+ * three on tablets and six on desktop, moving continuously on one shared track.
+ * The second copy is hidden from assistive tech and produces the seamless loop.
  */
 export function BrandStrip() {
   const items = [...STORE_BRANDS, ...STORE_BRANDS];
 
   return (
-    <section aria-label="Brands we carry" className="mx-auto w-full max-w-[1440px]">
+    <section aria-label="Brands we carry" className="brand-strip">
       <div className="brand-marquee">
         <ul className="brand-marquee-track">
           {items.map((brand, index) => {
@@ -55,22 +56,20 @@ export function BrandStrip() {
             if (!logo) return null;
 
             return (
-              <li key={`${slug}-${index}`} className="shrink-0 pr-2.5 sm:pr-3">
+              <li key={`${slug}-${index}`} className="brand-marquee-item">
                 <Link
                   href={`/brands/${slug}`}
                   aria-label={brand}
                   aria-hidden={duplicate ? true : undefined}
                   tabIndex={duplicate ? -1 : undefined}
-                  className="brand-logo-card group flex h-[58px] w-[132px] items-center justify-center rounded-[8px] border border-[#ebebe9] bg-white px-4 transition-colors duration-300 hover:border-[#d6d6d2] sm:h-[68px] sm:w-[164px] sm:px-5"
+                  className="brand-logo-card"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/brands/${logo.file}`}
                     alt=""
                     draggable={false}
-                    className={`brand-logo w-auto max-w-full select-none object-contain ${
-                      logo.tall ? "h-[34px] sm:h-[40px]" : "h-[24px] sm:h-[28px]"
-                    }`}
+                    className={`brand-logo brand-logo--${logo.size}`}
                   />
                 </Link>
               </li>

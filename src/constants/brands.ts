@@ -13,18 +13,17 @@ export type BrandProfile = {
 };
 
 export const BRAND_PROFILES: BrandProfile[] = [
+  { name: "OnePlus", slug: "oneplus", tagline: "Never Settle" },
+  { name: "Plextone", slug: "plextone", tagline: "Sound without limits" },
+  { name: "SIO", slug: "sio", tagline: "Fast charging, built to last" },
   { name: "Anker", slug: "anker", tagline: "Power your everyday" },
+  { name: "Toocki", slug: "toocki", tagline: "Charging, simplified" },
+  { name: "ABEEL", slug: "abeel", tagline: "Quality, Fast, Reliable" },
   { name: "Xiaomi", slug: "xiaomi", tagline: "Innovation for everyone" },
   { name: "Baseus", slug: "baseus", tagline: "Smart accessories, every day" },
+  { name: "realme", slug: "realme", tagline: "Dare to Leap" },
   { name: "UGREEN", slug: "ugreen", tagline: "Connect with confidence" },
-  { name: "Black Shark", slug: "black-shark", tagline: "Built for gamers" },
-  { name: "Plextone", slug: "plextone", tagline: "Sound without limits" },
-  { name: "Jcally", slug: "jcally", tagline: "Precision audio gear" },
-  { name: "QKZ", slug: "qkz", tagline: "Hear every detail" },
-  { name: "Piva", slug: "piva", tagline: "Everyday tech essentials" },
-  { name: "Kinyo", slug: "kinyo", tagline: "Smart living, simplified" },
-  { name: "Toocki", slug: "toocki", tagline: "Charging, simplified" },
-  { name: "SIO", slug: "sio", tagline: "Fast charging, built to last" },
+  { name: "Essager", slug: "essager", tagline: "Make life more meaningful" },
 ];
 
 /** URL slug for a brand name (`Black Shark` → `black-shark`). */

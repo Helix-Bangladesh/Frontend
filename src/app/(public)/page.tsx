@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/common/hero-section";
+import { HeroPromiseBar } from "@/components/home/hero-promise-bar";
 import { BlogRow } from "@/components/home/blog-row";
 import { CategoryShowcase } from "@/components/home/category-showcase";
 import { CategoryTiles } from "@/components/home/category-tiles";
@@ -31,6 +32,7 @@ export default function HomePage() {
       <JsonLd data={generateOrganizationJsonLd()} />
       <JsonLd data={generateWebSiteJsonLd()} />
       <HeroSection />
+      <HeroPromiseBar />
       <BrandStrip />
       <CategoryTiles />
       <JustDropped />

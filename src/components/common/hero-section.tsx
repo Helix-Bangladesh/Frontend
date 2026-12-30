@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { safeHref } from "@/lib/safe-href";
@@ -8,13 +8,15 @@ import { isRenderableImageSrc } from "@/lib/safe-image-src";
 import { useHeroSlides } from "@/hooks/use-hero-slides";
 import { cn } from "@/lib/utils";
 
-/** A poster uploaded from the admin's Hero Slider page. */
+/** A poster image slide, either uploaded from the admin or bundled with the storefront. */
 type HeroImageSlide = {
   kind: "image";
   id: string;
   imageUrl: string;
   targetUrl: string;
   altText?: string;
+  /** Square artwork shown in place of the landscape image on phones. */
+  mobileImageUrl?: string;
 };
 
 /** The Helix-branded fallback shown while no banners have been published. */
@@ -96,7 +98,21 @@ const G_SLIDES: HeroGSlide[] = [
   },
 ];
 
+const SIO_PROMO_SLIDE: HeroImageSlide = {
+  kind: "image",
+  id: "sio-nano-65w-promo",
+  imageUrl: "/banners/sio-nano-65w-banner.webp",
+  mobileImageUrl: "/banners/sio-nano-65w-mobile.webp",
+  targetUrl: "/product/sio/sio-nano-65w-gan-fast-charger-single-usb-c-port",
+  altText: "SIO Nano 65W GaN fast charger — Power, refined. From ৳2,390",
+};
+
+const STATIC_SLIDES: Slide[] = [SIO_PROMO_SLIDE, ...G_SLIDES];
+
 const IMAGEKIT_HOST = "ik.imagekit.io";
+
+/** One full rotation of the hero carousel. The active indicator fills for this long. */
+const HERO_AUTOPLAY_MS = 6500;
 
 /**
  * Appends an ImageKit transformation to an ImageKit URL.
@@ -120,15 +136,24 @@ function isExternalHref(targetUrl: string): boolean {
 
 /** A banner uploaded in the admin: finished artwork, so the whole poster is the link. */
 function ImageSlidePoster({ slide, priority }: { slide: HeroImageSlide; priority: boolean }) {
-  return (
+  const image = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={posterSrc(slide.imageUrl)}
       alt={slide.altText?.trim() || "Helix promotion"}
-      className="h-full w-full object-cover"
+      className={cn("h-full w-full", slide.mobileImageUrl ? "object-contain" : "object-cover")}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
     />
+  );
+
+  if (!slide.mobileImageUrl) return image;
+
+  return (
+    <picture className="block h-full w-full">
+      <source media="(max-width: 639px)" srcSet={posterSrc(slide.mobileImageUrl)} />
+      {image}
+    </picture>
   );
 }
 
@@ -163,7 +188,7 @@ function GSlideContent({
           : "radial-gradient(110% 120% at 78% 0%, #ffffff 0%, rgba(255,255,255,0) 58%), linear-gradient(160deg, #f6f6f4 0%, #ecece9 100%)",
       }}
     >
-      <div className="relative z-10 flex flex-col justify-center px-5 pb-9 pt-4 sm:px-7 sm:py-6 lg:px-10 lg:py-7 xl:px-12">
+      <div className="relative z-10 flex flex-col justify-center px-5 pb-9 pt-4 sm:px-7 sm:py-6 lg:py-7 lg:pl-[76px] lg:pr-10 xl:pl-[88px] xl:pr-12">
         <p
           className={cn(
             "flex items-center gap-2 text-[8px] font-semibold uppercase tracking-[0.14em] sm:gap-2.5 sm:text-[10px] sm:tracking-[0.2em]",
@@ -292,6 +317,9 @@ export function HeroSection() {
   const { slides: fetchedSlides, isLoading } = useHeroSlides();
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [cycle, setCycle] = useState(0);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
   const touchStart = useRef<number | null>(null);
 
   const uploadedSlides: HeroImageSlide[] = fetchedSlides
@@ -304,27 +332,49 @@ export function HeroSection() {
       altText: slide.altText,
     }));
 
-  const slides: Slide[] = !isLoading && uploadedSlides.length > 0 ? uploadedSlides : G_SLIDES;
-  const isCuratedFallback = slides[0]?.kind === "g";
+  const slides: Slide[] = !isLoading && uploadedSlides.length > 0 ? uploadedSlides : STATIC_SLIDES;
+  const hasStaticPromo = slides.some((slide) => slide.kind === "image" && slide.mobileImageUrl);
 
   // A shorter list (or a different first slide) can leave the index past the end
   // after a refetch, which would render an empty frame. Clamped during render
   // rather than in an effect, so nothing is written back just to fix a read.
   const activeIndex = current < slides.length ? current : 0;
   const activeSlide = slides[activeIndex];
-  const activeDark = activeSlide?.kind === "g" && activeSlide.tone === "graphite";
+  const activePaper = activeSlide?.kind === "g" && activeSlide.tone === "paper";
+  const mobileShade =
+    activeSlide?.kind === "g"
+      ? activeSlide.tone === "graphite"
+        ? "#0b0c10"
+        : "#d9d7d1"
+      : "#1a2024";
 
   const goTo = useCallback((index: number) => {
     setCurrent(index);
+    setCycle((value) => value + 1);
   }, []);
 
   const next = useCallback(() => {
     setCurrent((prev) => (prev + 1) % slides.length);
+    setCycle((value) => value + 1);
   }, [slides.length]);
 
   const prev = useCallback(() => {
     setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+    setCycle((value) => value + 1);
   }, [slides.length]);
+
+  /**
+   * Hovering or keyboard focus pauses both the slide timer and its progress
+   * animation. Resuming starts a fresh cycle so the bar restarts from a dot.
+   */
+  const syncPaused = useCallback((hovered: boolean, focused: boolean) => {
+    const wasPaused = hoveredRef.current || focusedRef.current;
+    hoveredRef.current = hovered;
+    focusedRef.current = focused;
+    const nowPaused = hovered || focused;
+    setPaused(nowPaused);
+    if (wasPaused && !nowPaused) setCycle((value) => value + 1);
+  }, []);
 
   useEffect(() => {
     if (paused || slides.length <= 1) return;
@@ -335,9 +385,9 @@ export function HeroSection() {
       return;
     }
 
-    const timer = setInterval(next, 6500);
-    return () => clearInterval(timer);
-  }, [next, paused, slides.length, current]);
+    const timer = window.setTimeout(next, HERO_AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [next, paused, slides.length, activeIndex, activeSlide?.id, cycle]);
 
   return (
     <section
@@ -345,18 +395,34 @@ export function HeroSection() {
       data-swipe-ignore="true"
       aria-roledescription="carousel"
       aria-label="Featured promotions"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") syncPaused(true, focusedRef.current);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") syncPaused(false, focusedRef.current);
+      }}
+      onFocus={(event) => {
+        const keyboardFocus = event.target instanceof HTMLElement && event.target.matches(":focus-visible");
+        syncPaused(hoveredRef.current, keyboardFocus);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          syncPaused(hoveredRef.current, false);
+        }
+      }}
     >
-      <div className="mx-auto mt-3 w-[calc(100%-24px)] max-w-[1360px] sm:w-[calc(100%-48px)]">
+      <div
+        className="hero-ambient mx-auto mt-3 w-full max-w-[1360px] sm:w-[calc(100%-48px)] lg:w-[calc(100%-32px)] lg:max-w-[1920px]"
+        style={{ "--hero-mobile-shade": mobileShade } as CSSProperties}
+      >
         <div
           className={cn(
-            "relative overflow-hidden rounded-[20px] sm:rounded-[24px]",
-            isCuratedFallback
-              ? "bg-surface-warm sm:h-[300px] lg:h-[340px] xl:h-[360px]"
-              : "h-[140px] border border-border bg-white sm:h-[250px] lg:h-[340px] xl:h-[360px]",
+            "relative overflow-hidden rounded-[16px] sm:rounded-[24px]",
+            hasStaticPromo
+              ? "h-[239px] bg-[#07090d] sm:h-[300px] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
+              : activeSlide?.kind === "g"
+                ? "bg-surface-warm sm:h-[300px] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
+                : "h-[140px] border border-border bg-white sm:h-[250px] lg:h-[340px] xl:h-[360px]",
           )}
           onTouchStart={(event) => {
             touchStart.current = event.touches[0].clientX;
@@ -427,60 +493,44 @@ export function HeroSection() {
           </div>
 
           {slides.length > 1 ? (
-            <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 sm:gap-1.5">
+            <>
               <button
+                type="button"
                 onClick={prev}
-                className={cn(
-                  "liquid-control hidden h-8 w-8 items-center justify-center rounded-full transition-all md:flex",
-                  isCuratedFallback
-                    ? activeDark
-                      ? "liquid-glass-dark text-white"
-                      : "liquid-glass text-ink"
-                    : "border border-white/90 bg-white/85 text-ink backdrop-blur-xs hover:bg-white",
-                )}
+                className="absolute left-5 top-1/2 z-30 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#1a2024]/90 text-white shadow-[0_6px_18px_rgba(0,0,0,0.24)] backdrop-blur-md transition-colors hover:bg-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/80 lg:flex"
                 aria-label="Previous banner"
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <ChevronLeft className="h-[18px] w-[18px]" />
               </button>
 
-              {slides.map((slide, i) => (
-                <button
-                  key={`dot-${slide.id}`}
-                  onClick={() => goTo(i)}
-                  className="flex h-8 w-6 items-center justify-center px-0.5"
-                  aria-label={`Go to banner ${i + 1}`}
-                  aria-current={i === activeIndex ? "true" : undefined}
-                >
-                  <span
-                    className={cn(
-                      "block h-1.5 rounded-full transition-all duration-300",
-                      isCuratedFallback
-                        ? activeDark
-                          ? "bg-white/40"
-                          : "bg-ink/20"
-                        : "bg-white shadow-[0_1px_3px_rgba(0,0,0,0.65)]",
-                      i === activeIndex ? "w-5 opacity-100" : "w-1.5 opacity-75",
-                      isCuratedFallback && i === activeIndex && (activeDark ? "bg-white" : "bg-ink"),
-                    )}
+              <div
+                className={cn("hero-dots", activePaper && "hero-dots--light")}
+                role="group"
+                aria-label="Choose a banner"
+                data-paused={paused ? "true" : undefined}
+                style={{ "--hero-interval": `${HERO_AUTOPLAY_MS}ms` } as CSSProperties}
+              >
+                {slides.map((slide, i) => (
+                  <button
+                    key={`dot-${slide.id}-${cycle}`}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    className="hero-dot"
+                    aria-label={`Go to banner ${i + 1}`}
+                    aria-current={i === activeIndex ? "true" : undefined}
                   />
-                </button>
-              ))}
+                ))}
+              </div>
 
               <button
+                type="button"
                 onClick={next}
-                className={cn(
-                  "liquid-control hidden h-8 w-8 items-center justify-center rounded-full transition-all md:flex",
-                  isCuratedFallback
-                    ? activeDark
-                      ? "liquid-glass-dark text-white"
-                      : "liquid-glass text-ink"
-                    : "border border-white/90 bg-white/85 text-ink backdrop-blur-xs hover:bg-white",
-                )}
+                className="absolute right-5 top-1/2 z-30 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#1a2024]/90 text-white shadow-[0_6px_18px_rgba(0,0,0,0.24)] backdrop-blur-md transition-colors hover:bg-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/80 lg:flex"
                 aria-label="Next banner"
               >
-                <ChevronRight className="h-3.5 w-3.5" />
+                <ChevronRight className="h-[18px] w-[18px]" />
               </button>
-            </div>
+            </>
           ) : null}
         </div>
       </div>
