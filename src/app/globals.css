@@ -513,13 +513,24 @@
   .brand-logo-card { transition: none; }
 }
 
-/* On phones the hero sits inside a soft shade that echoes the active banner,
-   like boAt's rounded mobile banner. From tablet width up the shade disappears
-   and the banner keeps its existing full-card treatment. */
+/* On phones each hero slide carries its own soft image shade, like boAt's
+   rounded mobile banner. Keeping the shade on the slide means it travels with
+   that banner during rotation instead of bleeding under its neighbours. */
 .hero-ambient {
   --hero-mobile-shade: #1a2024;
   padding: 10px;
   background: linear-gradient(180deg, #ffffff 25%, var(--hero-mobile-shade) 103.7%);
+}
+
+.hero-ambient--framed {
+  padding: 0;
+  background: none;
+}
+
+.hero-slide-frame {
+  height: 100%;
+  padding: 10px;
+  background: linear-gradient(180deg, #ffffff 25%, var(--hero-slide-shade, #1a2024) 103.7%);
 }
 
 @media (min-width: 640px) {
@@ -527,6 +538,25 @@
     padding: 0;
     background: none;
   }
+
+  .hero-slide-frame {
+    padding: 0;
+    background: none;
+  }
+}
+
+/* Admin-uploaded strip replaces the built-in promise row. Its width follows the
+   viewport, so one wide artwork works on both phone and laptop. */
+.hero-promise-upload {
+  width: 100%;
+  background: #f3c031;
+  line-height: 0;
+}
+
+.hero-promise-upload img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Slim, static yellow promise strip directly under the hero. Small bold copy
@@ -634,22 +664,13 @@
   padding: 4px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.32);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 2px 10px rgba(5, 7, 12, 0.18);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
   transform: translateX(-50%);
 }
 
-/* The pale paper slides need more contrast than a dark banner to keep the
-   frosted capsule visible without losing the glass look. */
+/* Over a white or paper slide the glass disappears completely, leaving only
+   the dots—just like boAt. On dark artwork the white tint still forms a pill. */
 .hero-dots--light {
-  background: rgba(255, 255, 255, 0.56);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 2px 10px rgba(15, 17, 22, 0.14),
-    0 0 0 1px rgba(15, 17, 22, 0.06);
+  background: transparent;
 }
 
 .hero-dot {
@@ -676,8 +697,7 @@
   inset: -10px -3px;
 }
 
-.hero-dot::after {
-  content: "";
+.hero-dot-core {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -687,18 +707,19 @@
 
 .hero-dot[aria-current="true"] {
   width: 10px;
+  overflow: hidden;
   padding: 0.5px;
   background: rgba(0, 0, 0, 0.7);
 }
 
-.hero-dot[aria-current="true"]::after {
+.hero-dot-core--active {
   background: #ffffff;
   transform: scaleX(0);
   transform-origin: left center;
   animation: hero-dot-timer var(--hero-interval, 6500ms) ease-in-out infinite;
 }
 
-.hero-dots[data-paused="true"] .hero-dot[aria-current="true"]::after {
+.hero-dots[data-paused="true"] .hero-dot-core--active {
   animation-play-state: paused;
 }
 
@@ -723,7 +744,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-dot { transition: none; }
-  .hero-dot[aria-current="true"]::after { animation: none; transform: scaleX(1); }
+  .hero-dot-core--active { animation: none; transform: scaleX(1); }
 }
 
 .animate-marquee {

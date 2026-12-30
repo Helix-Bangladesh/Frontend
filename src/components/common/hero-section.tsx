@@ -109,6 +109,11 @@ const SIO_PROMO_SLIDE: HeroImageSlide = {
 
 const STATIC_SLIDES: Slide[] = [SIO_PROMO_SLIDE, ...G_SLIDES];
 
+function mobileShadeFor(slide: Slide): string {
+  if (slide.kind !== "g") return "#1a2024";
+  return slide.tone === "graphite" ? "#0b0c10" : "#d9d7d1";
+}
+
 const IMAGEKIT_HOST = "ik.imagekit.io";
 
 /** One full rotation of the hero carousel. The active indicator fills for this long. */
@@ -179,7 +184,7 @@ function GSlideContent({
   return (
     <div
       className={cn(
-        "relative grid h-full w-full grid-cols-[1.08fr_0.92fr] items-stretch",
+        "relative grid h-full w-full grid-cols-[1.08fr_0.92fr] items-stretch overflow-hidden rounded-[16px] sm:rounded-none",
         dark ? "text-white" : "text-ink",
       )}
       style={{
@@ -334,6 +339,11 @@ export function HeroSection() {
 
   const slides: Slide[] = !isLoading && uploadedSlides.length > 0 ? uploadedSlides : STATIC_SLIDES;
   const hasStaticPromo = slides.some((slide) => slide.kind === "image" && slide.mobileImageUrl);
+  const slideCountRef = useRef(slides.length);
+
+  useEffect(() => {
+    slideCountRef.current = slides.length;
+  }, [slides.length]);
 
   // A shorter list (or a different first slide) can leave the index past the end
   // after a refetch, which would render an empty frame. Clamped during render
@@ -341,12 +351,7 @@ export function HeroSection() {
   const activeIndex = current < slides.length ? current : 0;
   const activeSlide = slides[activeIndex];
   const activePaper = activeSlide?.kind === "g" && activeSlide.tone === "paper";
-  const mobileShade =
-    activeSlide?.kind === "g"
-      ? activeSlide.tone === "graphite"
-        ? "#0b0c10"
-        : "#d9d7d1"
-      : "#1a2024";
+  const mobileShade = activeSlide ? mobileShadeFor(activeSlide) : "#1a2024";
 
   const goTo = useCallback((index: number) => {
     setCurrent(index);
@@ -354,14 +359,14 @@ export function HeroSection() {
   }, []);
 
   const next = useCallback(() => {
-    setCurrent((prev) => (prev + 1) % slides.length);
+    setCurrent((prev) => (prev + 1) % slideCountRef.current);
     setCycle((value) => value + 1);
-  }, [slides.length]);
+  }, []);
 
   const prev = useCallback(() => {
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+    setCurrent((prev) => (prev - 1 + slideCountRef.current) % slideCountRef.current);
     setCycle((value) => value + 1);
-  }, [slides.length]);
+  }, []);
 
   /**
    * Hovering or keyboard focus pauses both the slide timer and its progress
@@ -412,17 +417,20 @@ export function HeroSection() {
       }}
     >
       <div
-        className="hero-ambient mx-auto mt-3 w-full max-w-[1360px] sm:w-[calc(100%-48px)] lg:w-[calc(100%-32px)] lg:max-w-[1920px]"
+        className={cn(
+          "hero-ambient mx-auto mt-0 w-full max-w-[1360px] sm:mt-3 sm:w-[calc(100%-48px)] lg:w-[calc(100%-32px)] lg:max-w-[1920px]",
+          hasStaticPromo && "hero-ambient--framed",
+        )}
         style={{ "--hero-mobile-shade": mobileShade } as CSSProperties}
       >
         <div
           className={cn(
-            "relative overflow-hidden rounded-[16px] sm:rounded-[24px]",
+            "relative overflow-hidden",
             hasStaticPromo
-              ? "h-[239px] bg-[#07090d] sm:h-[300px] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
+              ? "h-[259px] sm:h-[300px] sm:rounded-[24px] sm:bg-[#07090d] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
               : activeSlide?.kind === "g"
-                ? "bg-surface-warm sm:h-[300px] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
-                : "h-[140px] border border-border bg-white sm:h-[250px] lg:h-[340px] xl:h-[360px]",
+                ? "rounded-[16px] bg-surface-warm sm:rounded-[24px] sm:h-[300px] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
+                : "h-[140px] rounded-[16px] border border-border bg-white sm:h-[250px] sm:rounded-[24px] lg:h-[340px] xl:h-[360px]",
           )}
           onTouchStart={(event) => {
             touchStart.current = event.touches[0].clientX;
@@ -443,7 +451,15 @@ export function HeroSection() {
                 return (
                   <div
                     key={slide.id}
-                    className="relative w-full shrink-0"
+                    className={cn(
+                      "relative h-full w-full shrink-0",
+                      hasStaticPromo && "hero-slide-frame",
+                    )}
+                    style={
+                      hasStaticPromo
+                        ? ({ "--hero-slide-shade": mobileShadeFor(slide) } as CSSProperties)
+                        : undefined
+                    }
                     aria-hidden={i === activeIndex ? undefined : true}
                     inert={i === activeIndex ? undefined : true}
                   >
@@ -462,13 +478,24 @@ export function HeroSection() {
               // missing value sends the visitor to the shop instead of becoming an
               // anchor that a `javascript:` string could occupy.
               const targetHref = safeHref(slide.targetUrl) ?? "/shop";
-              const linkClass =
-                "absolute inset-0 block focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent";
+              const linkClass = cn(
+                "absolute inset-0 block focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
+                hasStaticPromo &&
+                  "inset-[10px] overflow-hidden rounded-[16px] sm:inset-0 sm:rounded-none",
+              );
 
               return (
                 <div
                   key={slide.id}
-                  className="relative h-full w-full shrink-0"
+                  className={cn(
+                    "relative h-full w-full shrink-0",
+                    hasStaticPromo && "hero-slide-frame",
+                  )}
+                  style={
+                    hasStaticPromo
+                      ? ({ "--hero-slide-shade": mobileShadeFor(slide) } as CSSProperties)
+                      : undefined
+                  }
                   aria-hidden={i === activeIndex ? undefined : true}
                   inert={i === activeIndex ? undefined : true}
                 >
@@ -510,16 +537,26 @@ export function HeroSection() {
                 data-paused={paused ? "true" : undefined}
                 style={{ "--hero-interval": `${HERO_AUTOPLAY_MS}ms` } as CSSProperties}
               >
-                {slides.map((slide, i) => (
-                  <button
-                    key={`dot-${slide.id}-${cycle}`}
-                    type="button"
-                    onClick={() => goTo(i)}
-                    className="hero-dot"
-                    aria-label={`Go to banner ${i + 1}`}
-                    aria-current={i === activeIndex ? "true" : undefined}
-                  />
-                ))}
+                {slides.map((slide, i) => {
+                  const isActive = i === activeIndex;
+
+                  return (
+                    <button
+                      key={`dot-${slide.id}`}
+                      type="button"
+                      onClick={() => goTo(i)}
+                      className="hero-dot"
+                      aria-label={`Go to banner ${i + 1}`}
+                      aria-current={isActive ? "true" : undefined}
+                    >
+                      <span
+                        key={isActive ? `fill-${cycle}` : "core"}
+                        aria-hidden="true"
+                        className={cn("hero-dot-core", isActive && "hero-dot-core--active")}
+                      />
+                    </button>
+                  );
+                })}
               </div>
 
               <button
