@@ -1,19 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { WARRANTY_MONTHS } from "@/constants/site";
 import { useHomePromiseBar } from "@/hooks/use-home-promise-bar";
 import { isRenderableImageSrc } from "@/lib/safe-image-src";
+import type { HomePromiseBar } from "@/types/home-promise-bar";
 
-const PROMISES = [
-  "24/7 Support",
-  "100% Original",
-  `${WARRANTY_MONTHS} Months Warranty`,
-  "Cash on Delivery",
-];
-
-export function HeroPromiseBar() {
-  const { data } = useHomePromiseBar();
+export function HeroPromiseBar({ initialData }: { initialData?: HomePromiseBar | null }) {
+  const { data } = useHomePromiseBar(initialData);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const uploadedDesktop = data?.enabled && isRenderableImageSrc(data.imageUrl)
     ? data.imageUrl.trim()
@@ -46,15 +39,5 @@ export function HeroPromiseBar() {
     );
   }
 
-  return (
-    <section aria-label="Our promises" className="hero-promise-bar">
-      <ul className="hero-promise-list">
-        {PROMISES.map((promise) => (
-          <li key={promise} className="hero-promise-item">
-            {promise}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  return null;
 }

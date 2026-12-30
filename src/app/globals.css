@@ -545,8 +545,8 @@
   }
 }
 
-/* Admin-uploaded strip replaces the built-in promise row. Phones and tablets
-   show the full-width artwork. With separate desktop art the strip runs almost
+/* Admin-uploaded strip beneath the hero. Phones and tablets show the
+   full-width artwork. With separate desktop art the strip runs almost
    edge-to-edge on laptops; a shared image is capped so its lettering stays
    compact. The background matches the strip's yellow so any spare side space
    blends into one continuous bar. */
@@ -574,96 +574,6 @@
 
   .hero-promise-upload--art-directed img {
     max-width: 1500px;
-  }
-}
-
-/* Slim, static yellow promise strip directly under the hero. Small bold copy
-   with dot separators mirrors boAt's compact information bar on every width. */
-.hero-promise-bar {
-  width: 100%;
-  background: #f3c031;
-  color: #0a0a0a;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(116, 77, 0, 0.14);
-}
-
-.hero-promise-list {
-  display: flex;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: 6px 8px;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.hero-promise-item {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  font-size: 9.5px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.hero-promise-item + .hero-promise-item::before {
-  content: "";
-  width: 3px;
-  height: 3px;
-  margin-right: 6px;
-  flex: 0 0 auto;
-  border-radius: 999px;
-  background: currentColor;
-}
-
-@media (max-width: 350px) {
-  .hero-promise-list {
-    gap: 5px;
-  }
-
-  .hero-promise-item {
-    font-size: 9px;
-  }
-
-  .hero-promise-item + .hero-promise-item::before {
-    margin-right: 5px;
-  }
-}
-
-@media (min-width: 768px) {
-  .hero-promise-list {
-    padding: 7px 24px;
-    gap: 16px;
-  }
-
-  .hero-promise-item {
-    font-size: 11px;
-  }
-
-  .hero-promise-item + .hero-promise-item::before {
-    width: 3.5px;
-    height: 3.5px;
-    margin-right: 16px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-promise-list {
-    padding: 7px 32px;
-    gap: 20px;
-  }
-
-  .hero-promise-item {
-    font-size: 12px;
-  }
-
-  .hero-promise-item + .hero-promise-item::before {
-    width: 4px;
-    height: 4px;
-    margin-right: 20px;
   }
 }
 

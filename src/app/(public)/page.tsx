@@ -12,6 +12,7 @@ import { TrustStrip } from "@/components/home/trust-strip";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { getInitialHomePromiseBar } from "@/lib/home-promise-bar-server";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Helix — Thoughtful Tech for Everyday Life",
@@ -23,7 +24,9 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 /** Section order follows the reference homepage layout. */
-export default function HomePage() {
+export default async function HomePage() {
+  const initialPromiseBar = await getInitialHomePromiseBar();
+
   return (
     <div className="bg-surface">
       {/* Site-wide identity: the Organization node is the anchor (via @id) that
@@ -32,7 +35,7 @@ export default function HomePage() {
       <JsonLd data={generateOrganizationJsonLd()} />
       <JsonLd data={generateWebSiteJsonLd()} />
       <HeroSection />
-      <HeroPromiseBar />
+      <HeroPromiseBar initialData={initialPromiseBar} />
       <BrandStrip />
       <CategoryTiles />
       <JustDropped />
