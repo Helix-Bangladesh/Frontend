@@ -545,11 +545,13 @@
   }
 }
 
-/* Admin-uploaded strip replaces the built-in promise row. Its width follows the
-   viewport, so one wide artwork works on both phone and laptop. */
+/* Admin-uploaded strip replaces the built-in promise row. Phones and tablets
+   show the full-width artwork; desktop caps it so the lettering stays compact
+   beneath the taller hero instead of growing with the viewport. The background
+   matches the strip's yellow so the capped edges blend into a full-width bar. */
 .hero-promise-upload {
   width: 100%;
-  background: #f3c031;
+  background: #efc647;
   line-height: 0;
 }
 
@@ -557,6 +559,17 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+@media (min-width: 1024px) {
+  .hero-promise-upload {
+    overflow: hidden;
+  }
+
+  .hero-promise-upload img {
+    max-width: 1000px;
+    margin-inline: auto;
+  }
 }
 
 /* Slim, static yellow promise strip directly under the hero. Small bold copy
