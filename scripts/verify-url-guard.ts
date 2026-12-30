@@ -511,12 +511,11 @@ const main = (): void => {
     //
     { label: "brand card", file: BRAND_CARD_FILE },
     { label: "brand marquee", file: BRAND_MARQUEE_FILE },
-    // Admin-uploaded category pictures: homepage Categories tiles, the shop
-    // category circles, the homepage category banners, and the navbar / mobile
-    // drawer "By Product" tiles all gate the stored URL before rendering it.
+    // Admin-uploaded category pictures: homepage Categories tiles, the homepage
+    // category banners, and the navbar / mobile drawer "By Product" tiles all
+    // gate the stored URL before rendering it.
     { label: "homepage categories", file: join(SRC, "components", "home", "category-tiles.tsx") },
     { label: "homepage category banners", file: join(SRC, "components", "home", "category-showcase.tsx") },
-    { label: "shop category circles", file: join(SRC, "components", "shop", "category-circles.tsx") },
     {
       label: "navbar mega menu",
       file: BRAND_NAVBAR_FILE,
