@@ -2,5 +2,6 @@
 export type HomePromiseBar = {
   enabled: boolean;
   imageUrl: string;
+  mobileImageUrl?: string;
   altText?: string;
 };
