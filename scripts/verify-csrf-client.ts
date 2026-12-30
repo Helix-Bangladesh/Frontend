@@ -36,8 +36,10 @@ import {
 } from "../src/lib/csrf.ts";
 import {
   TURNSTILE_HEADER,
+  TURNSTILE_VERIFIED_KEY,
   clearTurnstileToken,
   getTurnstileToken,
+  markTurnstileVerified,
   setTurnstileToken,
 } from "../src/lib/turnstile.ts";
 
@@ -516,12 +518,18 @@ const main = async (): Promise<void> => {
   // `refreshTurnstile()` reaches for `window.turnstile.reset()`. Node has no
   // window, so a minimal stub is installed to observe it, and removed after.
   let resets = 0;
+  const verifiedFlags = new Map<string, string>();
 
   (globalThis as { window?: unknown }).window = {
     turnstile: {
       reset: () => {
         resets += 1;
       },
+    },
+    sessionStorage: {
+      getItem: (key: string) => verifiedFlags.get(key) ?? null,
+      setItem: (key: string, value: string) => verifiedFlags.set(key, value),
+      removeItem: (key: string) => verifiedFlags.delete(key),
     },
   };
 
@@ -543,6 +551,7 @@ const main = async (): Promise<void> => {
     //    what stops a redeemed token being replayed: Cloudflare redeems it the
     //    moment Siteverify sees it, whatever the route then answers.
     setTurnstileToken("token-write");
+    markTurnstileVerified();
     installAdapter([ok({ success: true })]);
     await api.post("/orders", { any: "body" });
     check(
@@ -554,6 +563,11 @@ const main = async (): Promise<void> => {
       "and the store is empty straight afterwards (single-use)",
       getTurnstileToken() === null,
       String(getTurnstileToken())
+    );
+    check(
+      "and the verified flag is cleared with it, so the gate waits for the new token",
+      !verifiedFlags.has(TURNSTILE_VERIFIED_KEY),
+      String(verifiedFlags.get(TURNSTILE_VERIFIED_KEY))
     );
     check("so a spent token asks the widget for a fresh challenge", resets === 1, String(resets));
 

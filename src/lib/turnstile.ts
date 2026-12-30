@@ -75,7 +75,7 @@ export const markTurnstileVerified = (): void => {
   }
 };
 
-/** Clears the flag — a token expired, or the challenge failed. */
+/** Clears the flag — a token expired, was spent, or the challenge failed. */
 export const clearTurnstileVerification = (): void => {
   try {
     storage()?.removeItem(TURNSTILE_VERIFIED_KEY);
@@ -87,11 +87,14 @@ export const clearTurnstileVerification = (): void => {
 /**
  * The gate the protected actions call before they proceed.
  *
- * `true` when the challenge has been solved for this session, or when the feature
- * is not configured at all (see {@link isTurnstileConfigured}).
+ * `true` when a fresh token is ready, or when the feature is not configured at
+ * all (see {@link isTurnstileConfigured}). The stored flag alone is not enough:
+ * tokens are single-use, so once one has been sent the gate must wait for the
+ * widget to issue its replacement.
  */
 export const isBotProtectionSatisfied = (): boolean => {
   if (!isTurnstileConfigured()) return true;
+  if (turnstileToken === null) return false;
 
   try {
     return storage()?.getItem(TURNSTILE_VERIFIED_KEY) === "true";
@@ -123,6 +126,7 @@ export function getTurnstileToken(): string | null {
 
 export const clearTurnstileToken = (): void => {
   turnstileToken = null;
+  clearTurnstileVerification();
 };
 
 /**
