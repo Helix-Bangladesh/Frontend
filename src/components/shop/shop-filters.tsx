@@ -52,6 +52,31 @@ function BandChoice({ name, bands, min, max, onChange }: { name: string; bands: 
 
 const taka = (value: number) => `৳${value.toLocaleString("en-IN")}`;
 
+function BrandChoices({ brands, selected, onChange }: { brands: string[]; selected: string[]; onChange: (brands: string[]) => void }) {
+  const selectedKeys = new Set(selected.map((brand) => brand.toLowerCase()));
+
+  return (
+    <ul className="space-y-2.5">
+      {brands.map((brand) => {
+        const checked = selectedKeys.has(brand.toLowerCase());
+        return (
+          <li key={brand}>
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink">
+              <input
+                type="checkbox"
+                checked={checked}
+                onChange={() => onChange(checked ? selected.filter((item) => item.toLowerCase() !== brand.toLowerCase()) : [...selected, brand])}
+                className="h-4 w-4 accent-accent"
+              />
+              {brand}
+            </label>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(true);
   return (
@@ -90,6 +115,9 @@ function PriceSlider({ min, max, onApply }: { min: number; max: number; onApply:
 }
 
 export function ShopFilters({
+  brands,
+  selectedBrands,
+  onBrandsChange,
   inStock,
   minPrice,
   maxPrice,
@@ -100,6 +128,9 @@ export function ShopFilters({
   onCapacityChange,
   onWattageChange,
 }: {
+  brands: string[];
+  selectedBrands: string[];
+  onBrandsChange: (brands: string[]) => void;
   inStock: boolean;
   minPrice: number;
   maxPrice: number;
@@ -112,6 +143,11 @@ export function ShopFilters({
 }) {
   return (
     <div className="rounded-[16px] border border-border bg-white px-4 shadow-[0_4px_18px_rgba(15,17,22,0.05)]">
+      {brands.length > 0 ? (
+        <Section title="Brands">
+          <BrandChoices brands={brands} selected={selectedBrands} onChange={onBrandsChange} />
+        </Section>
+      ) : null}
       <Section title="Availability">
         <label className="flex cursor-pointer items-center gap-2 text-sm text-ink">
           <input type="checkbox" checked={inStock} onChange={(event) => onStockChange(event.target.checked)} className="h-4 w-4 accent-accent" />

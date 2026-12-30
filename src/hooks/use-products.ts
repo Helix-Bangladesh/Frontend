@@ -47,8 +47,11 @@ function capacityOf(product: Product): number {
 function matchesFilters(product: Product, filters?: Record<string, string>): boolean {
   if (!filters) return true;
 
-  const brand = filters.brand?.trim().toLowerCase();
-  if (brand && product.brand?.toLowerCase() !== brand) return false;
+  const brands = (filters.brand ?? "")
+    .split(",")
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean);
+  if (brands.length > 0 && !brands.includes(product.brand?.trim().toLowerCase())) return false;
 
   const category = filters.category?.trim().toLowerCase();
   if (category && product.category?.toLowerCase() !== category) return false;

@@ -3,13 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Heart, ShoppingCart, Sparkles } from "lucide-react";
+import { ShoppingCart, Sparkles } from "lucide-react";
 import { cn, formatPrice } from "@/lib/utils";
-import { useWishlistStore } from "@/store/wishlist.store";
 import { useCartStore } from "@/store/cart.store";
-import { useToastStore } from "@/store/toast.store";
-import { useAuthStore } from "@/store/auth.store";
 import { createImageKitLoader, isImageKitUrl } from "@/lib/imagekit-delivery";
 import { isRenderableImageSrc } from "@/lib/safe-image-src";
 import { getProductAvailability } from "@/lib/pre-order";
@@ -39,12 +35,6 @@ interface ProductCardProps {
   compactImage?: boolean;
 }
 
-/** Compute discount percentage from original vs. current price */
-function discountPercent(price: number, compareAt?: number): number {
-  if (!compareAt || compareAt <= price) return 0;
-  return Math.round(((compareAt - price) / compareAt) * 100);
-}
-
 function formatCategoryLabel(category: string): string {
   return category.trim().replace(/-/g, " ").toUpperCase();
 }
@@ -61,8 +51,6 @@ function comboSetLabel(product: Product): string {
 
 const UI_COLORS = {
   cart: "bg-cart text-white hover:bg-cart-dark",
-  discount:
-    "relative isolate inline-flex h-6 items-center justify-center overflow-hidden rounded-full px-[10px] text-[11px] font-semibold leading-none text-white",
   newBadge: "bg-[#edf4fc] text-[#2f6bff]",
   bestBadge: "bg-[#fff3df] text-[#b76e00]",
 };
@@ -82,21 +70,14 @@ function renderableImages(product: Product): string[] {
 }
 
 export function ProductCard({ product, onNavigate, combo, compactImage }: ProductCardProps) {
-  const router = useRouter();
   const availableImages = renderableImages(product);
   const [mainImgSrc, setMainImgSrc] = useState<string>(availableImages[0] ?? "");
   const [mainFailed, setMainFailed] = useState<boolean>(false);
   const [hoverFailed, setHoverFailed] = useState<boolean>(false);
 
-  const isWishlisted = useWishlistStore((s) => s.isWishlisted(product.id));
-  const toggleWishlist = useWishlistStore((s) => s.toggleWishlist);
-  const isTogglingWishlist = useWishlistStore((s) => s.isToggling === product.id);
-  const { isAuthenticated, _ready } = useAuthStore();
   const addItem = useCartStore((s) => s.addItem);
   const itemType = product.itemType ?? (product.category === "combo" ? "combo" : "product");
-  const addToast = useToastStore((s) => s.addToast);
 
-  const discount = discountPercent(product.price, product.compareAtPrice);
   const displayCompareAt =
     product.compareAtPrice && product.compareAtPrice > product.price
       ? product.compareAtPrice
@@ -110,24 +91,6 @@ export function ProductCard({ product, onNavigate, combo, compactImage }: Produc
     if (onNavigate) {
       event.preventDefault();
       onNavigate(product);
-    }
-  };
-
-  const handleWishlist = async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!_ready || isTogglingWishlist) return;
-
-    if (!isAuthenticated) {
-      addToast("Please sign in to use your wishlist", "info");
-      router.push(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
-      return;
-    }
-
-    try {
-      const nextState = await toggleWishlist(product.id, itemType);
-      addToast(nextState ? `${productShortName(product)} added to wishlist` : "Removed from wishlist", "info");
-    } catch {
-      addToast("Could not update wishlist. Please try again.", "error");
     }
   };
 
@@ -203,35 +166,13 @@ export function ProductCard({ product, onNavigate, combo, compactImage }: Produc
           className={`relative m-2 overflow-hidden rounded-2xl bg-[#f7f7f5] ${compactImage ? "aspect-square" : "aspect-[4/5]"
             }`}
         >
-          {discount > 0 && (
-            <div className="pointer-events-none absolute right-3 top-3 left-auto z-30">
-              <span className={`discount-running-border relative isolate whitespace-nowrap uppercase tracking-wide ${UI_COLORS.discount}`}>
-                <span className="relative z-10">SAVE {discount}%</span>
-              </span>
-            </div>
-          )}
-
-          {!discount && badgeLabel && (
+          {badgeLabel && (
             <div
               className={`pointer-events-none absolute right-3 top-3 z-30 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide shadow-sm ${badgeClass}`}
             >
               {badgeLabel}
             </div>
           )}
-
-          <button
-            onClick={handleWishlist}
-            disabled={isTogglingWishlist}
-            className={cn(
-              "liquid-control absolute left-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/70 text-ink shadow-glass backdrop-blur-md after:absolute after:-inset-1.5 after:rounded-full after:content-[''] hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent/60",
-              isWishlisted ? "text-accent fill-accent" : "text-ink-soft hover:text-accent",
-              isTogglingWishlist && "cursor-wait opacity-70"
-            )}
-            title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
-            aria-label={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
-          >
-            <Heart className={cn("h-4 w-4", isWishlisted && "fill-current")} />
-          </button>
 
           {!mainFailed && mainImgSrc ? (
             <>
@@ -361,41 +302,6 @@ export function ProductCard({ product, onNavigate, combo, compactImage }: Produc
         className={`relative m-2 overflow-hidden rounded-2xl bg-[#f7f7f5] ${compactImage ? "aspect-square" : "aspect-[4/5]"
           }`}
       >
-        {/* Discount badge - combos and single cards */}
-        {!isCombo && discount > 0 && (
-          <div className="absolute right-3 top-3 left-auto z-30">
-            <span className={`discount-running-border relative isolate whitespace-nowrap uppercase tracking-wide ${UI_COLORS.discount}`}>
-              <span className="relative z-10">
-                SAVE {discount}%
-              </span>
-            </span>
-          </div>
-        )}
-
-        {comboSavings > 0 && isCombo && discount > 0 && (
-          <div className="pointer-events-none absolute right-3 top-3 left-auto z-30">
-            <span className={`discount-running-border relative isolate whitespace-nowrap uppercase tracking-wide ${UI_COLORS.discount}`}>
-              <span className="relative z-10">
-                SAVE {discount}%
-              </span>
-            </span>
-          </div>
-        )}
-
-        <button
-          onClick={handleWishlist}
-          disabled={isTogglingWishlist}
-          className={cn(
-            "liquid-control absolute left-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/70 text-ink shadow-glass backdrop-blur-md after:absolute after:-inset-1.5 after:rounded-full after:content-[''] hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent/60",
-            isWishlisted ? "text-accent fill-accent" : "text-ink-soft hover:text-accent",
-            isTogglingWishlist && "cursor-wait opacity-70"
-          )}
-          title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
-          aria-label={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
-        >
-          <Heart className={cn("h-4 w-4", isWishlisted && "fill-current")} />
-        </button>
-
         {!mainFailed && mainImgSrc ? (
           <Image
             src={mainImgSrc}

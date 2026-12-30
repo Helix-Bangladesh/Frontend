@@ -5,12 +5,13 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { ChevronDown, Filter, X } from "lucide-react";
 import { HomeCard } from "@/components/home/home-card";
 import { ProductListingLayout } from "@/components/product/product-listing-layout";
-import { CategoryCircles } from "@/components/shop/category-circles";
 import { CollectionBanner } from "@/components/shop/collection-banner";
 import { CAPACITY_BANDS, PRICE_MAX, ShopFilters, WATTAGE_BANDS, type Band } from "@/components/shop/shop-filters";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProducts } from "@/hooks/use-products";
 import { SORT_OPTIONS } from "@/constants/site";
+import { BRAND_PROFILES } from "@/constants/brands";
+import { useBrands } from "@/hooks/use-brands";
 import { useCategories } from "@/hooks/use-categories";
 import type { Product } from "@/types/product";
 
@@ -96,12 +97,17 @@ function buildApiParams(params: URLSearchParams): Record<string, string> {
   return api;
 }
 
-function formatParamLabel(value: string): string {
-  return value
-    .split("-")
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
+function parseBrandList(value: string | null): string[] {
+  const seen = new Set<string>();
+  const brands: string[] = [];
+  for (const part of (value ?? "").split(",")) {
+    const name = part.trim();
+    const key = name.toLowerCase();
+    if (!name || seen.has(key)) continue;
+    seen.add(key);
+    brands.push(name);
+  }
+  return brands;
 }
 
 function SortSelect({ activeSort, onChange, className }: { activeSort: string; onChange: (value: string) => void; className: string }) {
@@ -120,7 +126,9 @@ function ShopContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { categories } = useCategories();
+  const { brands } = useBrands();
 
+  const selectedBrands = useMemo(() => parseBrandList(searchParams.get("brand")), [searchParams]);
   const selectedCategory = paramOrNull(searchParams.get("category"));
   const activeSort = normalizeSort(searchParams.get("sort"));
   const searchQuery = paramOrNull(searchParams.get("search")) || "";
@@ -156,6 +164,38 @@ function ShopContent() {
     },
     [pushParams],
   );
+
+  const setBrands = useCallback(
+    (nextBrands: string[]) => {
+      pushParams((next) => {
+        if (nextBrands.length === 0) {
+          next.delete("brand");
+        } else {
+          next.set("brand", nextBrands.join(","));
+        }
+      });
+    },
+    [pushParams],
+  );
+
+  const brandOptions = useMemo(() => {
+    const names: string[] = [];
+    const seen = new Set<string>();
+    const add = (value: string) => {
+      const name = value.trim();
+      const key = name.toLowerCase();
+      if (!name || seen.has(key)) return;
+      seen.add(key);
+      names.push(name);
+    };
+
+    for (const brand of brands) add(brand.name);
+    if (names.length === 0 && process.env.NODE_ENV !== "production") {
+      for (const profile of BRAND_PROFILES) add(profile.name);
+    }
+    for (const selected of selectedBrands) add(selected);
+    return names;
+  }, [brands, selectedBrands]);
 
   const setPage = useCallback(
     (page: number) => {
@@ -258,7 +298,6 @@ function ShopContent() {
   const activeFilterChips = useMemo(() => {
     const chips: { id: string; label: string; remove: () => void }[] = [];
 
-    const brand = paramOrNull(searchParams.get("brand"));
     const featured = paramOrNull(searchParams.get("featured"));
     const bestSeller = paramOrNull(searchParams.get("bestSeller"));
     const inStock = paramOrNull(searchParams.get("inStock"));
@@ -271,11 +310,13 @@ function ShopContent() {
       });
     }
 
-    if (brand) {
+    for (const brand of selectedBrands) {
+      const key = brand.toLowerCase();
+      const label = brandOptions.find((option) => option.toLowerCase() === key) ?? brand;
       chips.push({
-        id: "brand",
-        label: formatParamLabel(brand),
-        remove: () => updateParam("brand", null),
+        id: `brand:${key}`,
+        label,
+        remove: () => setBrands(selectedBrands.filter((item) => item.toLowerCase() !== key)),
       });
     }
 
@@ -333,6 +374,9 @@ function ShopContent() {
     return chips;
   }, [
     setBand,
+    setBrands,
+    selectedBrands,
+    brandOptions,
     activeMaxPrice,
     activeMinPrice,
     searchQuery,
@@ -359,17 +403,17 @@ function ShopContent() {
   return (
     <ProductListingLayout
       banner={
-        <>
-          <CollectionBanner
-            title={title}
-            text={searchLabel ? "Search again from the header, or choose a category below." : listingTab?.description ?? collection.text}
-            art={collection.art}
-          />
-          <CategoryCircles selected={selectedCategory} onSelect={(slug) => updateParam("category", slug)} />
-        </>
+        <CollectionBanner
+          title={title}
+          text={searchLabel ? "Search again from the header, or choose a category below." : listingTab?.description ?? collection.text}
+          art={collection.art}
+        />
       }
       filters={
         <ShopFilters
+          brands={brandOptions}
+          selectedBrands={selectedBrands}
+          onBrandsChange={setBrands}
           inStock={Boolean(paramOrNull(searchParams.get("inStock")))}
           minPrice={Number(activeMinPrice) || 0}
           maxPrice={Math.min(Number(activeMaxPrice) || PRICE_MAX, PRICE_MAX)}
