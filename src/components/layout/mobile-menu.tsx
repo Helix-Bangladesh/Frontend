@@ -22,7 +22,7 @@ const SUPPORT_LINKS = [
   { label: "Pre-order", href: "/pre-order" },
   { label: "Track Order", href: "/track-order" },
   { label: "Warranty Registration", href: "/warranty-registration" },
-  { label: "Cancellation & Replacement Policy", href: "/returns" },
+  { label: "Return and Refund Policy", href: "/returns" },
   { label: "Customer Support", href: "/contact" },
 ];
 

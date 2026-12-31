@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 
 /** The light blue-grey of the two phone buttons above a listing. */
-const PHONE_BUTTON = "liquid-control flex h-11 items-center justify-center rounded-[12px] border border-white/70 bg-white/80 text-sm font-semibold text-ink shadow-sm backdrop-blur-md";
+const PHONE_BUTTON = "liquid-control flex h-11 items-center justify-center rounded-[12px] border border-ink/15 bg-white text-[13px] font-semibold text-ink shadow-[0_2px_10px_rgba(15,17,22,0.06)]";
 
 type ProductListingLayoutProps = {
   /** Full-width blocks above the listing: title band and category shortcuts. */
@@ -60,7 +60,7 @@ export function ProductListingLayout({
     <div className="mx-auto w-full max-w-[1470px] px-4 pb-12 lg:px-12">
       {banner}
 
-      <div className="mb-4 grid grid-cols-2 gap-4 md:hidden">
+      <div className="mb-4 mt-3 grid grid-cols-2 gap-4 md:hidden">
         <button type="button" onClick={() => setFiltersOpen(true)} className={PHONE_BUTTON}>
           Filters{filterCount > 0 ? ` (${filterCount})` : ""}
         </button>
@@ -70,12 +70,12 @@ export function ProductListingLayout({
         </label>
       </div>
 
-      <div className="flex items-start gap-5 lg:gap-6">
+      <div className="flex items-start gap-5 md:mt-4 lg:gap-6">
         <aside className="hidden w-[250px] shrink-0 md:block lg:w-[270px]">{filters}</aside>
 
         <div className="min-w-0 flex-1">
-          <div className="mb-3 flex items-center justify-between gap-3 max-md:justify-center max-md:rounded-sm max-md:bg-white max-md:py-2">
-            <p className="text-sm text-ink md:text-base">{countLabel}</p>
+          <div className="mb-3 flex items-center justify-between gap-3 max-md:justify-center max-md:rounded-[10px] max-md:border max-md:border-ink/10 max-md:bg-white max-md:py-2">
+            <p className="text-[13px] font-medium text-ink/85 md:text-base md:font-normal md:text-ink">{countLabel}</p>
             <div className="hidden md:block">{sort}</div>
           </div>
           {chips}

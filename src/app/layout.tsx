@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/700.css";
 import "@fontsource/hind-siliguri/400.css";
 import "@fontsource/hind-siliguri/500.css";
 import "@fontsource/hind-siliguri/600.css";
@@ -113,8 +116,10 @@ export default function RootLayout({
             <PromotionCampaign />
             <BackToTop />
             <ChatButtons />
-            <main className="flex-1">{children}</main>
-            <Footer />
+            <div className="flex flex-1 flex-col bg-[#06070a]">
+              <main className="relative flex-1 overflow-clip rounded-b-[32px] bg-surface sm:rounded-b-[64px] lg:rounded-b-[96px]">{children}</main>
+              <Footer />
+            </div>
             <MobileBottomBar />
           </QueryProvider>
         </GoogleAuthProvider>

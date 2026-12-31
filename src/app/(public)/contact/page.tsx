@@ -16,7 +16,7 @@ const POLICIES = [
     link: "Register your warranty",
   },
   {
-    title: "Return & Replacement Policy",
+    title: "Return and Refund Policy",
     text: "Report a damaged, defective or wrong item within 48 hours of delivery. We check the product before approving a replacement.",
     href: "/returns",
     link: "Read the full policy",

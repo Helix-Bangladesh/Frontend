@@ -6,7 +6,7 @@ const SIZE_CLASSES = {
   sm: { wordmark: "h-4", mark: "h-4 w-4" },
   md: { wordmark: "h-5", mark: "h-5 w-5" },
   lg: { wordmark: "h-6", mark: "h-6 w-6" },
-  header: { wordmark: "h-[25px] lg:h-[29px]", mark: "h-5 w-5 lg:h-6 lg:w-6" },
+  header: { wordmark: "h-8 lg:h-9", mark: "h-6 w-6 lg:h-7 lg:w-7" },
   footer: { wordmark: "h-6", mark: "h-6 w-6" },
 } as const;
 

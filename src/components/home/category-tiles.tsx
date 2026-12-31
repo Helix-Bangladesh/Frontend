@@ -121,7 +121,7 @@ export function CategoryTiles() {
   return (
     <section
       aria-labelledby="home-categories-heading"
-      className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:px-12 lg:pb-16 lg:pt-14"
+      className="mx-auto mb-[25px] w-full max-w-[1440px] px-4 sm:px-6 lg:px-12"
     >
       <SectionBoxHeader id="home-categories-heading" title="Categories" centered />
 

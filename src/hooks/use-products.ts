@@ -182,11 +182,12 @@ async function fetchProductsByTab(
   }
 }
 
-export function useProducts(filters?: Record<string, string>) {
+export function useProducts(filters?: Record<string, string>, options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: ["products", filters],
     queryFn: () => fetchProducts(filters),
     retry: false,
+    enabled: options?.enabled ?? true,
   });
 }
 

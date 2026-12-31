@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** The cream title band above a product listing. */
-export function CollectionBanner({ title, text, art }: { title: string; text: string; art: string[] }) {
+export function CollectionBanner({ title, text, art }: { title: string; text?: string; art: string[] }) {
   const [expanded, setExpanded] = useState(false);
   const [cutOff, setCutOff] = useState(false);
   const textRef = useRef<HTMLParagraphElement>(null);
+  const hasText = Boolean(text?.trim());
 
   // "Read More" appears only when the two lines really do hide something.
   useEffect(() => {
@@ -19,15 +20,24 @@ export function CollectionBanner({ title, text, art }: { title: string; text: st
   }, [expanded, text]);
 
   return (
-    <div className="liquid-glass flex min-h-[104px] items-center justify-between gap-6 rounded-[20px] px-5 py-4 sm:px-7 lg:min-h-[136px]">
+    <div
+      className={cn(
+        "liquid-glass flex items-center justify-between gap-6 rounded-[20px] border-ink/15 px-5 sm:px-7",
+        hasText ? "min-h-[104px] py-4 lg:min-h-[136px]" : "min-h-[72px] py-3.5 sm:min-h-[80px] lg:min-h-[136px]",
+      )}
+    >
       <div className="min-w-0">
         <h1 className="text-[28px] font-semibold tracking-[-0.035em] text-ink lg:text-[36px]">{title}</h1>
-        {/* One short paragraph: cut to two lines on small screens until asked for. */}
-        <p ref={textRef} className={cn("mt-1 max-w-3xl text-sm text-ink/75 lg:mt-2", !expanded && "max-lg:line-clamp-2")}>{text}</p>
-        {cutOff || expanded ? (
-          <button type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} className="text-sm font-medium text-ink/45 lg:hidden">
-            {expanded ? "Read Less" : "Read More"}
-          </button>
+        {hasText ? (
+          <>
+            {/* One short paragraph: cut to two lines on small screens until asked for. */}
+            <p ref={textRef} className={cn("mt-1 max-w-3xl text-sm text-ink/75 lg:mt-2", !expanded && "max-lg:line-clamp-2")}>{text}</p>
+            {cutOff || expanded ? (
+              <button type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} className="text-sm font-medium text-ink/45 lg:hidden">
+                {expanded ? "Read Less" : "Read More"}
+              </button>
+            ) : null}
+          </>
         ) : null}
       </div>
       <div aria-hidden="true" className="hidden h-32 shrink-0 items-center lg:flex">

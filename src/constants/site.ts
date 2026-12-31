@@ -9,6 +9,9 @@ export const SITE_DESCRIPTION =
   "Thoughtfully chosen technology, everyday essentials and useful gadgets from Helix in Bangladesh.";
 export const SITE_URL = "https://helixbangladesh.com";
 
+/** Shared “last updated” date shown on the company policy pages. */
+export const POLICY_LAST_UPDATED = "1 January 2027";
+
 // Real contact numbers are configured through public environment variables so
 // the storefront never publishes the old demo number. Leave blank until the
 // Helix numbers are ready: phone/WhatsApp surfaces hide themselves cleanly.

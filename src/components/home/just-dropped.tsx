@@ -36,7 +36,7 @@ export function JustDropped() {
   if (!loading && products.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-12 lg:py-20" aria-label="Just dropped">
+    <section className="mx-auto mb-[25px] max-w-[1440px] px-4 sm:px-6 lg:px-12" aria-label="Just dropped">
       <SectionBoxHeader
         title="Just dropped"
         action={<ViewAllLink href="/shop?tab=new" label="See all new" />}

@@ -338,6 +338,29 @@
     backdrop-filter: blur(24px) saturate(1.4);
   }
 
+  /* Footer brand strip — a dark glass slab over the footer's ambient glow. */
+  .footer-brand-glass {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background:
+      linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.025) 34%,
+        rgba(255, 255, 255, 0) 60%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(32, 38, 53, 0.78) 0%,
+        rgba(17, 21, 31, 0.64) 100%
+      );
+    box-shadow:
+      0 28px 70px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+  }
+
   .liquid-control {
     transition:
       transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -365,6 +388,10 @@
 
   .liquid-glass-dark {
     background: #15181e;
+  }
+
+  .footer-brand-glass {
+    background: #171c27;
   }
 }
 
@@ -408,6 +435,9 @@
   width: calc(100% - 16px);
   max-width: 1440px;
   margin-inline: auto;
+  /* 18px room under the cards + 7px here keeps their full shadow visible and
+     the visual gap to the next section at 25px. */
+  margin-bottom: 7px;
 }
 
 .brand-marquee {
@@ -511,6 +541,21 @@
   .brand-marquee::-webkit-scrollbar { display: none; }
   .brand-marquee-track { animation: none; }
   .brand-logo-card { transition: none; }
+}
+
+/* Liquid Glass dock on phones. The backdrop blur lives on its own masked
+   layer so the effect follows the curved SVG silhouette. Putting the filter on
+   the SVG itself blurred its rectangular bounding box and left visible edges
+   around the dock. */
+.mobile-dock-glass {
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.12);
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.12);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mobile-dock-glass {
+    background: rgba(255, 255, 255, 0.62);
+  }
 }
 
 /* On phones each hero slide carries its own soft image shade, like boAt's
@@ -874,6 +919,14 @@
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
+}
+
+/* Company policy pages use Poppins throughout so policy copy reads like a
+   formal brand document. Scoped here, headings included, without changing the
+   storefront's Inter-based interface typography. */
+.policy-page,
+.policy-page :where(h1, h2, h3, h4, h5, h6) {
+  font-family: "Poppins", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Product name inside product / combo cards — medium weight like the reference

@@ -4,9 +4,9 @@ import { SOCIAL_LINKS } from "@/constants/social-links";
 
 const iconClass = "h-[19px] w-[19px]";
 
-/** Transparent, lightly outlined circles — the reference footer's subtle social row. */
+/** Lightly frosted circles — the subtle social row inside the footer's glass brand strip. */
 const ringClass =
-  "flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-transparent text-white/65 transition-colors hover:border-white/40 hover:text-white";
+  "flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.045] text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white";
 
 function OutlineIcon({ children }: { children: React.ReactNode }) {
   return (

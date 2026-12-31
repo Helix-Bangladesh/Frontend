@@ -6,6 +6,7 @@ import { SectionBoxHeader } from "@/components/home/section-box-header";
 import { ViewAllLink } from "@/components/home/view-all-link";
 import { useCategoryBanners } from "@/hooks/use-category-banners";
 import { useProducts } from "@/hooks/use-products";
+import { BUNDLED_CATEGORY_BANNERS } from "@/constants/category-banners";
 import { categoryHref } from "@/constants/toocki";
 import { useCategories } from "@/hooks/use-categories";
 import { safeHref } from "@/lib/safe-href";
@@ -20,7 +21,6 @@ import type { Product } from "@/types/product";
  */
 /** Bundled sample artwork shown until a banner is uploaded from the admin panel. */
 const SAMPLE_BANNER_BY_SLUG: Record<string, string> = {
-  cables: "/banners/cables-sample.svg",
   chargers: "/banners/chargers-sample.svg",
   "car-chargers": "/banners/car-chargers-sample.svg",
   "power-banks": "/banners/power-banks-sample.svg",
@@ -34,15 +34,19 @@ const SAMPLE_BANNER_BY_SLUG: Record<string, string> = {
  * size is around 1200 × 220 to 1440 × 400 px.
  */
 function CategoryBannerImage({ banner, slug, title }: { banner: CategoryBanner | undefined; slug: string; title: string }) {
-  const uploaded = banner && isRenderableImageSrc(banner.imageUrl) ? banner.imageUrl : null;
-  const imageUrl = uploaded ?? SAMPLE_BANNER_BY_SLUG[slug];
+  const uploaded = banner && isRenderableImageSrc(banner.imageUrl) ? banner.imageUrl.trim() : null;
+  const bundled = BUNDLED_CATEGORY_BANNERS[slug];
+  const imageUrl = uploaded ?? bundled?.src ?? SAMPLE_BANNER_BY_SLUG[slug];
   if (!imageUrl) return null;
 
+  const srcSet = uploaded ? undefined : bundled?.srcSet;
   const href = safeHref(banner?.targetUrl) ?? categoryHref(slug);
   const image = (
     <img
       src={imageUrl}
-      alt={banner?.altText || `Helix ${title} banner`}
+      srcSet={srcSet}
+      sizes={srcSet ? "(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 3rem), min(calc(100vw - 6rem), 1344px)" : undefined}
+      alt={uploaded ? banner?.altText || `Helix ${title} banner` : bundled?.alt ?? `Helix ${title} banner`}
       className="block h-auto w-full rounded-[8px]"
     />
   );
@@ -78,7 +82,7 @@ export function CategoryShowcase() {
   return (
     <>
       {blocks.map((block) => (
-        <section key={block.slug} className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-12 lg:py-20" aria-label={`Helix ${block.title}`}>
+        <section key={block.slug} className="mx-auto mb-[25px] max-w-[1440px] px-4 sm:px-6 lg:px-12" aria-label={`Helix ${block.title}`}>
           <div className="mb-7 sm:mb-8">
             <CategoryBannerImage banner={bySlug[block.slug]} slug={block.slug} title={block.title} />
           </div>

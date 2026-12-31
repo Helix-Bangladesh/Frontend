@@ -58,6 +58,7 @@ export const STATIC_ROUTES: ReadonlyArray<{
   { path: "/authenticity", changeFrequency: "monthly", priority: 0.4 },
   { path: "/delivery", changeFrequency: "monthly", priority: 0.4 },
   { path: "/returns", changeFrequency: "monthly", priority: 0.4 },
+  { path: "/warranty-policy", changeFrequency: "monthly", priority: 0.4 },
   { path: "/warranty-registration", changeFrequency: "monthly", priority: 0.4 },
   { path: "/pre-order", changeFrequency: "monthly", priority: 0.4 },
   { path: "/track-order", changeFrequency: "monthly", priority: 0.3 },

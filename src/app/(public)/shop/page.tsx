@@ -5,6 +5,8 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { ChevronDown, Filter, X } from "lucide-react";
 import { HomeCard } from "@/components/home/home-card";
 import { ProductListingLayout } from "@/components/product/product-listing-layout";
+import { CategoryBrandStrip } from "@/components/shop/category-brand-strip";
+import { CategoryHeading } from "@/components/shop/category-heading";
 import { CollectionBanner } from "@/components/shop/collection-banner";
 import { CAPACITY_BANDS, PRICE_MAX, ShopFilters, WATTAGE_BANDS, type Band } from "@/components/shop/shop-filters";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -400,14 +402,38 @@ function ShopContent() {
   const title = searchLabel
     ? `Search results for "${searchLabel}"`
     : listingTab?.title ?? chosen?.label ?? "Shop All";
+  const isCategoryLanding = Boolean(chosen && selectedCategory && !searchLabel && !listingTab);
+
   return (
     <ProductListingLayout
       banner={
-        <CollectionBanner
-          title={title}
-          text={searchLabel ? "Search again from the header, or choose a category below." : listingTab?.description ?? collection.text}
-          art={collection.art}
-        />
+        <>
+          {isCategoryLanding ? (
+            <CategoryHeading slug={chosen?.slug ?? selectedCategory ?? ""} title={title} art={chosen?.art} />
+          ) : (
+            <CollectionBanner
+              title={title}
+              text={
+                searchLabel
+                  ? "Search again from the header, or choose a category below."
+                  : listingTab?.description ?? collection.text
+              }
+              art={collection.art}
+            />
+          )}
+          {selectedCategory ? (
+            <CategoryBrandStrip
+              categorySlug={selectedCategory}
+              categoryLabel={chosen?.label ?? selectedCategory}
+              selectedBrands={selectedBrands}
+              onToggleBrand={(brandName) => {
+                const key = brandName.toLowerCase();
+                const active = selectedBrands.some((brand) => brand.toLowerCase() === key);
+                setBrands(active ? selectedBrands.filter((brand) => brand.toLowerCase() !== key) : [...selectedBrands, brandName]);
+              }}
+            />
+          ) : null}
+        </>
       }
       filters={
         <ShopFilters

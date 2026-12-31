@@ -22,6 +22,22 @@ const iconClass = "h-4 w-4 shrink-0 stroke-[1.8]";
 const dockShapePath =
   "M25.5 0.5H130.5C151.5 0.5 151.5 23.5 177.5 23.5C203.5 23.5 203.5 0.5 224.5 0.5H329.5A24.5 24.5 0 0 1 354 25A24.5 24.5 0 0 1 329.5 49.5H25.5A24.5 24.5 0 0 1 1 25A24.5 24.5 0 0 1 25.5 0.5Z";
 
+/** The same dock silhouette as a CSS mask, so the glass blur is clipped to it. */
+const dockGlassMask = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 50" preserveAspectRatio="none"><path d="${dockShapePath}" fill="#000"/></svg>`,
+)}")`;
+
+const dockGlassMaskStyle = {
+  WebkitMaskImage: dockGlassMask,
+  maskImage: dockGlassMask,
+  WebkitMaskRepeat: "no-repeat",
+  maskRepeat: "no-repeat",
+  WebkitMaskSize: "100% 100%",
+  maskSize: "100% 100%",
+  WebkitMaskPosition: "center",
+  maskPosition: "center",
+} as const;
+
 type CartFlight = CartAddAnimationDetail & { id: number };
 
 function CartAddFlight({
@@ -132,19 +148,20 @@ export function MobileBottomBar() {
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-[100px] md:hidden"
       >
         <div className="pointer-events-auto absolute inset-x-2.5 bottom-[max(8px,env(safe-area-inset-bottom))] h-[50px]">
+          <div aria-hidden="true" className="mobile-dock-glass pointer-events-none absolute inset-0" style={dockGlassMaskStyle} />
           <svg
             aria-hidden="true"
             viewBox="0 0 355 50"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full backdrop-blur-xl backdrop-saturate-150 drop-shadow-[0_6px_18px_rgba(0,0,0,0.16)]"
+            className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.16)]"
           >
             <defs>
               <clipPath id="dock-glass-clip">
                 <path d={dockShapePath} />
               </clipPath>
               <linearGradient id="dock-glass-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgba(255,255,255,0.68)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0.42)" />
+                <stop offset="0%" stopColor="rgba(255,255,255,0.76)" />
+                <stop offset="100%" stopColor="rgba(255,255,255,0.5)" />
               </linearGradient>
             </defs>
             <g clipPath="url(#dock-glass-clip)">
