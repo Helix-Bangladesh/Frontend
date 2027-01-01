@@ -10,10 +10,11 @@
  * module directly under Node's type stripping.
  */
 import type { MetadataRoute } from "next";
-import { BLOG_SITEMAP_REVALIDATE_SECONDS, getSeoBlogPosts, getSeoCatalog } from "../lib/seo/data.ts";
+import { getSeoBlogPosts, getSeoCatalog } from "../lib/seo/data.ts";
 import { buildSitemapEntries } from "../lib/seo/sitemap.ts";
 
-export const revalidate = BLOG_SITEMAP_REVALIDATE_SECONDS;
+// Next.js requires a literal here; keep in sync with blog fetch revalidation.
+export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { products, combos } = await getSeoCatalog();
