@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
           <li>Order and purchase details, including products, prices, quantities and delivery status.</li>
           <li>Account details, such as your username, email address and profile picture if you sign in with Google.</li>
           <li>Product preferences, wishlist items, reviews, ratings and feedback you choose to submit.</li>
-          <li>Information you share with customer support, through our contact form, warranty registration, dealer enquiry or similar forms.</li>
+          <li>Information you share with customer support, through our contact form, warranty registration or similar forms.</li>
         </PolicyList>
         <h3>Technical information</h3>
         <p>When you visit our website, certain information may be collected automatically, including:</p>
@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
           <li>Providing customer support, processing warranty registrations and handling returns or replacements.</li>
           <li>Creating and securing your account and allowing you to sign in.</li>
           <li>Publishing reviews, ratings and feedback you choose to submit.</li>
-          <li>Responding to your questions, warranty requests and dealer enquiries.</li>
+          <li>Responding to your questions, warranty requests and customer-care enquiries.</li>
           <li>Improving our website, products, product range and customer service.</li>
           <li>Understanding customer behaviour and measuring website performance.</li>
           <li>Detecting, preventing and investigating fraud, spam, abuse, automated attacks and unauthorised activity.</li>
@@ -141,7 +141,7 @@ export default function PrivacyPolicyPage() {
 
       <PolicySection title="9. Social Media">
         <p>
-          We may maintain a presence on social platforms such as Facebook and Instagram. Interactions with our
+          We may maintain a presence on social platforms such as Facebook, Instagram, TikTok and YouTube. Interactions with our
           social media pages are subject to the privacy policies and terms of those platforms. We may receive
           information you choose to provide through comments, messages or other engagements.
         </p>

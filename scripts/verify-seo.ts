@@ -433,8 +433,7 @@ check("Organization has @type Organization", organization["@type"] === "Organiza
 check("Organization carries the site name and URL", organization.name === SITE_NAME && organization.url === SITE_URL);
 check(
   "Organization mirrors the configured social profiles in sameAs",
-  Array.isArray(organization.sameAs) &&
-    organization.sameAs.length === SOCIAL_LINKS.filter((link) => link.icon !== "whatsapp").length,
+  Array.isArray(organization.sameAs) && organization.sameAs.length === SOCIAL_LINKS.length,
 );
 check(
   "Organization does NOT list WhatsApp as a profile",

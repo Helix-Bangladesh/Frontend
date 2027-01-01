@@ -22,8 +22,9 @@ const SUPPORT_LINKS = [
   { label: "Pre-order", href: "/pre-order" },
   { label: "Track Order", href: "/track-order" },
   { label: "Warranty Registration", href: "/warranty-registration" },
+  { label: "After Sales Support", href: "/after-sales-support" },
   { label: "Return and Refund Policy", href: "/returns" },
-  { label: "Customer Support", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const cardClass = "rounded-sm bg-white";

@@ -51,5 +51,5 @@ export const PRIMARY_NAV: PrimaryNavEntry[] = [
     { id: "shop", kind: "mega", label: "Shop All", href: "/shop", columns: MEGA_MENU_COLUMNS },
     { id: "brands", kind: "link", label: "Brands", href: "/brands" },
     { id: "track", kind: "link", label: "Track Order", href: "/track-order" },
-    { id: "support", kind: "link", label: "Customer Support", href: "/contact" },
+    { id: "after-sales", kind: "link", label: "After Sales Support", href: "/after-sales-support" },
 ];

@@ -267,8 +267,7 @@ export function generateArticleJsonLd(input: ArticleInput): JsonLdNode {
 
 /**
  * `Organization` node — the site-wide identity Google uses for the knowledge
- * panel. WhatsApp is a messaging link, not a profile, so it is excluded from
- * `sameAs`.
+ * panel. Its `sameAs` list mirrors the social profiles configured for the footer.
  */
 export function generateOrganizationJsonLd(): JsonLdNode {
   return {
@@ -287,7 +286,7 @@ export function generateOrganizationJsonLd(): JsonLdNode {
       addressCountry: "BD",
       addressLocality: "Dhaka",
     },
-    sameAs: SOCIAL_LINKS.filter((link) => link.icon !== "whatsapp").map((link) => link.href),
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
   };
 }
 

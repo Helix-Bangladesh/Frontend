@@ -10,7 +10,7 @@
  */
 
 /** Social network keys used by the footer icons and the SEO sameAs map. */
-export type SocialIconName = "instagram" | "facebook" | "whatsapp";
+export type SocialIconName = "facebook" | "instagram" | "tiktok" | "youtube";
 
 export type SocialLink = {
   name: string;

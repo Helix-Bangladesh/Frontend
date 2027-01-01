@@ -118,7 +118,7 @@ export default function WarrantyPolicyPage() {
 
         <h3>Unauthorised sources and end-of-life products</h3>
         <PolicyList>
-          <li>Products not supplied by {SITE_NAME} or an authorised Helix dealer or sales channel, or where the invoice or serial details do not match our records.</li>
+          <li>Products not supplied by {SITE_NAME} or through an authorised Helix sales channel, or where the invoice or serial details do not match our records.</li>
           <li>Products that have reached the end of their normal service life due to age or heavy use.</li>
         </PolicyList>
       </PolicySection>

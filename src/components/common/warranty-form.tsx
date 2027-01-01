@@ -11,7 +11,7 @@ import { isBotProtectionSatisfied } from "@/lib/turnstile";
 import { useCategories } from "@/hooks/use-categories";
 
 /** Must match `WARRANTY_PLACES` in the backend. */
-const PLACES = ["Helix website", "Daraz", "Pickaboo", "Retail store", "Dealer", "Facebook / online seller", "Other"];
+const PLACES = ["Helix website", "Daraz", "Pickaboo", "Retail store", "Facebook / online seller", "Other"];
 const SCORES = Array.from({ length: 10 }, (_, index) => String(index + 1));
 const selectClass =
   "mt-1 h-11 w-full appearance-none rounded-xl border border-brand-200 bg-white pl-4 pr-10 text-sm text-ink";

@@ -921,11 +921,14 @@
   }
 }
 
-/* Company policy pages use Poppins throughout so policy copy reads like a
-   formal brand document. Scoped here, headings included, without changing the
-   storefront's Inter-based interface typography. */
+/* Company policy and customer-care pages use Poppins throughout so long-form
+   copy and support content follow the Motion View reference typography.
+   Scoped here, headings included, without changing the storefront's
+   Inter-based interface typography. */
 .policy-page,
-.policy-page :where(h1, h2, h3, h4, h5, h6) {
+.policy-page :where(h1, h2, h3, h4, h5, h6),
+.care-page,
+.care-page :where(h1, h2, h3, h4, h5, h6) {
   font-family: "Poppins", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 

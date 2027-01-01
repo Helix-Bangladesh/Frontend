@@ -6,8 +6,8 @@ import { SITE_NAME } from "@/constants/site";
  * exporting metadata from a client component, so it lives here.
  */
 export const metadata: Metadata = {
-  title: "Customer Support",
-  description: `${SITE_NAME} customer support: warranty, replacement and cancellation help, for customers across Bangladesh.`,
+  title: "Contact Us",
+  description: `Contact ${SITE_NAME}: send a message about an order, a product or after-sales support. Email, support hours and care options for customers across Bangladesh.`,
   alternates: { canonical: "/contact" },
 };
 
