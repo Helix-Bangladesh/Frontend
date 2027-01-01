@@ -10,10 +10,10 @@
  * module directly under Node's type stripping.
  */
 import type { MetadataRoute } from "next";
-import { getSeoBlogPosts, getSeoCatalog } from "../lib/seo/data.ts";
+import { BLOG_SITEMAP_REVALIDATE_SECONDS, getSeoBlogPosts, getSeoCatalog } from "../lib/seo/data.ts";
 import { buildSitemapEntries } from "../lib/seo/sitemap.ts";
 
-export const revalidate = 3600;
+export const revalidate = BLOG_SITEMAP_REVALIDATE_SECONDS;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { products, combos } = await getSeoCatalog();
