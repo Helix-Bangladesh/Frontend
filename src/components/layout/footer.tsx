@@ -105,7 +105,7 @@ export function Footer() {
         </div>
 
         <div className="px-2 md:px-0 xl:pt-0">
-          <div className="grid max-w-[640px] grid-cols-2 gap-x-4 gap-y-8 pb-1 pt-6 sm:gap-x-10 md:max-w-none md:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1.3fr)] md:gap-x-8 md:gap-y-0 md:pb-0 md:pt-7 lg:grid-cols-[minmax(0,220px)_minmax(0,220px)_minmax(0,1fr)] xl:grid-cols-[190px_170px_minmax(0,1fr)] xl:gap-x-6 xl:pt-0">
+          <div className="grid max-w-[640px] grid-cols-2 gap-x-4 gap-y-8 pb-1 pt-6 sm:gap-x-10 md:max-w-none md:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1.3fr)] md:gap-x-8 md:gap-y-0 md:pb-0 md:pt-7 lg:grid-cols-[minmax(0,220px)_minmax(0,220px)_minmax(0,1fr)] xl:grid-cols-3 xl:gap-x-4 xl:pt-0">
             {SECTIONS.map((section) => (
               <nav key={section.title} aria-label={section.title}>
                 <p className={headingClass}>{section.title}</p>
@@ -121,7 +121,7 @@ export function Footer() {
               </nav>
             ))}
 
-            <div className="relative col-span-2 md:col-span-1 md:pl-5 lg:pl-7 xl:pl-5">
+            <div className="relative col-span-2 md:col-span-1 md:pl-5 lg:pl-7 xl:pl-4">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute left-0 top-0 hidden h-full w-px bg-[linear-gradient(180deg,rgba(255,255,255,0.04)_0%,rgba(255,255,255,0.15)_20%,rgba(255,255,255,0.15)_80%,rgba(255,255,255,0.04)_100%)] md:block"
