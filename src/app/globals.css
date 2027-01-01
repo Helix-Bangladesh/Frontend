@@ -380,6 +380,40 @@
   }
 }
 
+/* Fade the footer's warm glows into its near-black top edge. The rounded page
+   sheet reveals this same colour behind its bottom corners, so the hand-off
+   reads as one continuous black-to-red gradient on every browser. */
+.footer-ambient {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 24px, #000 96px);
+  mask-image: linear-gradient(180deg, transparent 0, transparent 24px, #000 96px);
+}
+
+/* Site splash mark — a quiet grey h. that breathes while the storefront boots. */
+@keyframes helix-loader-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.985);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.site-loader-mark {
+  animation: helix-loader-breathe 1.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader-mark {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .liquid-glass,
   .liquid-glass-strong {

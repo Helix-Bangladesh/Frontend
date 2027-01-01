@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewAllLink } from "@/components/home/view-all-link";
 import { brandSlug } from "@/constants/brands";
 
 /**
@@ -25,7 +26,7 @@ type LogoSize = "wordmark" | "stacked" | "badge-lg" | "badge" | "tile";
 
 const BRAND_LOGOS: Record<string, { file: string; size: LogoSize }> = {
   oneplus: { file: "oneplus.svg", size: "wordmark" },
-  sio: { file: "sio.webp", size: "badge-lg" },
+  sio: { file: "sio.webp", size: "wordmark" },
   toocki: { file: "toocki.webp", size: "wordmark" },
   xiaomi: { file: "xiaomi.svg", size: "badge" },
   realme: { file: "realme.webp", size: "tile" },
@@ -76,6 +77,9 @@ export function BrandStrip() {
             );
           })}
         </ul>
+      </div>
+      <div className="-mt-1.5 flex justify-center pb-1.5 md:hidden">
+        <ViewAllLink href="/brands" label="View all brands" />
       </div>
     </section>
   );

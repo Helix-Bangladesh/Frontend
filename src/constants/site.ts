@@ -5,6 +5,7 @@ import type { Product } from "@/types/product";
 import { CATALOG_2026_PRODUCTS } from "./catalog-2026.ts";
 
 export const SITE_NAME = "Helix";
+export const SITE_HOME_TITLE = `${SITE_NAME}: Best E-commerce Site in Bangladesh for Authentic Products`;
 export const SITE_DESCRIPTION =
   "Thoughtfully chosen technology, everyday essentials and useful gadgets from Helix in Bangladesh.";
 export const SITE_URL = "https://helixbangladesh.com";
@@ -12,16 +13,16 @@ export const SITE_URL = "https://helixbangladesh.com";
 /** Shared “last updated” date shown on the company policy pages. */
 export const POLICY_LAST_UPDATED = "1 January 2027";
 
-// Real contact numbers are configured through public environment variables so
-// the storefront never publishes the old demo number. Leave blank until the
-// Helix numbers are ready: phone/WhatsApp surfaces hide themselves cleanly.
-export const SITE_WHATSAPP: string = (process.env.NEXT_PUBLIC_SITE_WHATSAPP ?? "").replace(/\D/g, "");
+// Public contact details. The Helix phone number is the default; environment
+// variables can override it per deployment without a code change.
+const DEFAULT_SITE_PHONE = "+8801303100179";
 export const SITE_EMAIL: string = process.env.NEXT_PUBLIC_SITE_EMAIL?.trim() || "hello@helixbangladesh.com";
-export const SITE_PHONE: string = process.env.NEXT_PUBLIC_SITE_PHONE?.trim() || "";
+export const SITE_PHONE: string = process.env.NEXT_PUBLIC_SITE_PHONE?.trim() || DEFAULT_SITE_PHONE;
+const rawWhatsApp = process.env.NEXT_PUBLIC_SITE_WHATSAPP?.replace(/\D/g, "") || SITE_PHONE.replace(/\D/g, "");
+export const SITE_WHATSAPP: string = rawWhatsApp.startsWith("0") ? `880${rawWhatsApp.slice(1)}` : rawWhatsApp;
 // Messenger chat page (facebook.com/<name>), configured when the real page is ready.
 export const SITE_FACEBOOK_PAGE: string = process.env.NEXT_PUBLIC_SITE_FACEBOOK_PAGE?.trim() || "";
 
-// PLACEHOLDER hours: confirm before launch.
 export const SUPPORT_HOURS: string = "10:00 AM – 6:00 PM, Saturday to Thursday";
 
 // TODO: replace with the hashtag you will use.

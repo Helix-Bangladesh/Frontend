@@ -15,6 +15,7 @@ import { BotProtection } from "@/components/providers/bot-protection";
 import { SwipeHistory } from "@/components/common/swipe-history";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { SiteLoader } from "@/components/layout/site-loader";
 import { MobileBottomBar } from "@/components/layout/mobile-bottom-bar";
 import { CartDrawer } from "@/components/cart/cart-summary";
 import { Toaster } from "@/components/ui/toaster";
@@ -23,7 +24,7 @@ import { BackToTop } from "@/components/layout/back-to-top";
 import { ChatButtons } from "@/components/layout/chat-buttons";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { AnalyticsConsentBanner } from "@/components/analytics/analytics-consent";
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/constants/site";
+import { SITE_NAME, SITE_HOME_TITLE, SITE_DESCRIPTION, SITE_URL } from "@/constants/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   // social scrapers silently ignore.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Thoughtful Tech for Everyday Life`,
+    default: SITE_HOME_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${SITE_NAME} — Thoughtful Tech for Everyday Life`,
+    title: SITE_HOME_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -80,7 +81,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Thoughtful Tech for Everyday Life`,
+    title: SITE_HOME_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },
@@ -104,6 +105,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col bg-surface text-ink font-sans antialiased" suppressHydrationWarning>
+        <SiteLoader />
         <BotProtection />
         <GoogleAuthProvider>
           <QueryProvider>

@@ -56,7 +56,7 @@ import robots from "../src/app/robots.ts";
 import sitemap from "../src/app/sitemap.ts";
 import { BLOG_POSTS } from "../src/constants/blog.ts";
 import { FAQS } from "../src/constants/faq.ts";
-import { SITE_NAME, SITE_URL } from "../src/constants/site.ts";
+import { SITE_EMAIL, SITE_NAME, SITE_PHONE, SITE_URL } from "../src/constants/site.ts";
 import { SOCIAL_LINKS } from "../src/constants/social-links.ts";
 import { LOCAL_CATALOG_COMBOS, LOCAL_CATALOG_PRODUCTS } from "../src/lib/seo/data.ts";
 import {
@@ -439,6 +439,22 @@ check(
   "Organization does NOT list WhatsApp as a profile",
   Array.isArray(organization.sameAs) && !organization.sameAs.some((href) => String(href).includes("wa.me")),
 );
+check(
+  "Organization publishes the Helix phone and support email",
+  organization.telephone === SITE_PHONE && organization.email === SITE_EMAIL,
+);
+const contactPoint = organization.contactPoint as Record<string, unknown>;
+const supportHours = contactPoint.hoursAvailable as Record<string, unknown>;
+check(
+  "Organization contactPoint carries customer service details and hours",
+  contactPoint["@type"] === "ContactPoint" &&
+    contactPoint.telephone === SITE_PHONE &&
+    contactPoint.contactType === "customer service" &&
+    Array.isArray(supportHours.dayOfWeek) &&
+    supportHours.dayOfWeek.length === 6 &&
+    supportHours.opens === "10:00" &&
+    supportHours.closes === "18:00",
+);
 
 const website = generateWebSiteJsonLd();
 check("WebSite has @type WebSite", website["@type"] === "WebSite");
@@ -594,6 +610,11 @@ check(
 check(
   "homepage renders Organization + WebSite JSON-LD",
   /generateOrganizationJsonLd\(/.test(homePageSource) && /generateWebSiteJsonLd\(/.test(homePageSource),
+);
+const nextConfigSource = readFileSync(join(APP_ROOT, "next.config.mjs"), "utf8");
+check(
+  "next.config delivers metadata in <head> instead of streaming it into <body>",
+  nextConfigSource.includes("htmlLimitedBots: /.*/"),
 );
 check(
   "FAQ page renders FAQPage JSON-LD from the shared list",

@@ -27,6 +27,9 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Dynamic product metadata otherwise streams at the end of <body>, where
+  // crawlers that do not execute JavaScript cannot see its description.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [
       {

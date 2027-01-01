@@ -27,7 +27,7 @@ export function HelixWordmark({ className }: LogoProps) {
 }
 
 /** The compact "h." mark from the same kit — favicons, avatars and empty states. */
-export function HelixMark({ className }: LogoProps) {
+export function HelixMark({ className, monochrome = false }: LogoProps & { monochrome?: boolean }) {
   return (
     <svg
       viewBox="0 0 12 12"
@@ -36,8 +36,8 @@ export function HelixMark({ className }: LogoProps) {
       focusable="false"
       className={cn("w-auto", className)}
     >
-      <path fill="#000000" d="M2.5 2.5h1v3h-1zM4.5 4.5h2v1h-2zM2.5 5.5h2v1h-2zM6.5 5.5h1v4h-1zM2.5 6.5h1v3h-1z"/>
-      <rect x="8.5" y="8.5" width="1" height="1" fill="#E8090B" />
+      <path fill={monochrome ? "currentColor" : "#000000"} d="M2.5 2.5h1v3h-1zM4.5 4.5h2v1h-2zM2.5 5.5h2v1h-2zM6.5 5.5h1v4h-1zM2.5 6.5h1v3h-1z"/>
+      <rect x="8.5" y="8.5" width="1" height="1" fill={monochrome ? "currentColor" : "#E8090B"} />
     </svg>
   );
 }

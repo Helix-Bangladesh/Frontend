@@ -18,7 +18,7 @@
  * `<JsonLd>` component and this harness both go through it.
  */
 import type { Product, ProductMedia } from "@/types/product";
-import { SITE_DESCRIPTION, SITE_NAME } from "../../constants/site.ts";
+import { SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, SITE_PHONE } from "../../constants/site.ts";
 import { SOCIAL_LINKS } from "../../constants/social-links.ts";
 import { productPath } from "../product-path.ts";
 import { absoluteUrl, SITE_ORIGIN } from "./urls.ts";
@@ -281,10 +281,26 @@ export function generateOrganizationJsonLd(): JsonLdNode {
       "@type": "ImageObject",
       url: absoluteUrl("/logo/helix-square-light.png"),
     },
+    telephone: SITE_PHONE,
+    email: SITE_EMAIL,
     address: {
       "@type": "PostalAddress",
       addressCountry: "BD",
       addressLocality: "Dhaka",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: SITE_PHONE,
+      email: SITE_EMAIL,
+      contactType: "customer service",
+      areaServed: "BD",
+      availableLanguage: ["English", "Bengali"],
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        opens: "10:00",
+        closes: "18:00",
+      },
     },
     sameAs: SOCIAL_LINKS.map((link) => link.href),
   };

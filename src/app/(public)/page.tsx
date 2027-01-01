@@ -12,10 +12,11 @@ import { TrustStrip } from "@/components/home/trust-strip";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { SITE_HOME_TITLE } from "@/constants/site";
 import { getInitialHomePromiseBar } from "@/lib/home-promise-bar-server";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Helix — Thoughtful Tech for Everyday Life",
+  title: SITE_HOME_TITLE,
   description:
     "Explore smarter technology, everyday essentials and useful gadgets — chargers, cables, power banks and mobile accessories at Helix in Bangladesh.",
   path: "/",

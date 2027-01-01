@@ -42,13 +42,9 @@ function BrandMark() {
     <Link
       href="/"
       aria-label="Helix home"
-      className="group relative inline-flex w-fit shrink-0 items-center justify-center no-underline"
+      className="inline-flex w-fit shrink-0 items-center justify-center no-underline"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-16 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/30 blur-2xl sm:h-20 sm:w-48 lg:h-24 lg:w-60"
-      />
-      <HelixWordmark className="relative h-11 text-white drop-shadow-[0_6px_22px_rgba(229,22,29,0.38)] sm:h-12 lg:h-16" />
+      <HelixWordmark className="h-11 text-white sm:h-12 lg:h-16" />
     </Link>
   );
 }
@@ -57,8 +53,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[linear-gradient(180deg,#06070a_0%,#0a0c11_30%,#120a0e_52%,#23090e_72%,#3d0c14_90%,#52111b_100%)] text-white/75">
       <FooterWatcher />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-[8%] h-80 w-[32rem] rounded-full bg-accent/20 blur-[110px]" />
+      <div aria-hidden="true" className="footer-ambient pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute bottom-[2%] left-1/2 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[130px]" />
       </div>
 

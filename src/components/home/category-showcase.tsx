@@ -82,12 +82,12 @@ export function CategoryShowcase() {
   return (
     <>
       {blocks.map((block) => (
-        <section key={block.slug} className="mx-auto mb-[25px] max-w-[1440px] px-4 sm:px-6 lg:px-12" aria-label={`Helix ${block.title}`}>
+        <section key={block.slug} className="mx-auto mb-[25px] max-w-[1440px] px-4 sm:px-6 lg:px-12" aria-label={block.title}>
           <div className="mb-7 sm:mb-8">
             <CategoryBannerImage banner={bySlug[block.slug]} slug={block.slug} title={block.title} />
           </div>
 
-          <SectionBoxHeader title={`Helix ${block.title}`} action={<ViewAllLink href={categoryHref(block.slug)} />} />
+          <SectionBoxHeader title={block.title} action={<ViewAllLink href={categoryHref(block.slug)} />} />
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5 lg:grid-cols-6 lg:gap-6">
             {block.items.map((product: Product) => (

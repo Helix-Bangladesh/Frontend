@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProductImage } from "@/components/common/product-image";
+import { HelixMark } from "@/components/layout/helix-logo";
 import type { BlogPostSummary } from "@/types/blog";
 
 /** Shared date formatting for blog cards and article headers. */
@@ -30,8 +31,8 @@ export function BlogPostCard({ post }: { post: BlogPostSummary }) {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
           ) : (
-            <div aria-hidden="true" className="flex h-full items-center justify-center bg-[#fff3df] text-2xl font-black text-accent">
-              toocki
+            <div aria-hidden="true" className="flex h-full items-center justify-center bg-[#fff3df]">
+              <HelixMark className="h-10 w-auto" />
             </div>
           )}
         </div>
