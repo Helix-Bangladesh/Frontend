@@ -153,11 +153,6 @@ export function CategoryTiles() {
       startScroll: element.scrollLeft,
       moved: false,
     };
-    try {
-      element.setPointerCapture(event.pointerId);
-    } catch {
-      // Pointer capture is an enhancement; dragging still works without it.
-    }
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -165,11 +160,28 @@ export function CategoryTiles() {
     const element = scroller.current;
     if (!element || !state.active || event.pointerId !== state.pointerId) return;
     const distance = event.clientX - state.startX;
-    if (Math.abs(distance) > 4) state.moved = true;
+    if (!state.moved && Math.abs(distance) > 4) {
+      state.moved = true;
+      try {
+        // Capture only once this is a drag. Capturing on pointerdown would
+        // retarget the click from the card link to the scroller.
+        element.setPointerCapture(event.pointerId);
+      } catch {
+        // Pointer capture is an enhancement; dragging still works without it.
+      }
+    }
     if (state.moved) {
       element.scrollLeft = state.startScroll - distance;
       if (event.cancelable) event.preventDefault();
     }
+  };
+
+  const onPointerLeave = () => {
+    const state = drag.current;
+    if (!state.active || state.moved) return;
+    state.active = false;
+    state.pointerId = null;
+    resume();
   };
 
   const finishDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -257,6 +269,7 @@ export function CategoryTiles() {
           onBlur={resume}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
+          onPointerLeave={onPointerLeave}
           onPointerUp={finishDrag}
           onPointerCancel={finishDrag}
           onClickCapture={onClickCapture}
