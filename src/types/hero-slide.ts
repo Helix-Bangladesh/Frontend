@@ -7,6 +7,7 @@
 export type HeroSlide = {
   id: string;
   imageUrl: string;
+  mobileImageUrl?: string;
   targetUrl: string;
   altText?: string;
   order: number;

@@ -15,8 +15,12 @@ type HeroImageSlide = {
   imageUrl: string;
   targetUrl: string;
   altText?: string;
-  /** Square artwork shown in place of the landscape image on phones. */
+  /** Alternative artwork shown in place of the desktop image on smaller screens. */
   mobileImageUrl?: string;
+  /** Breakpoint for the alternative artwork: `sm` below 640px, `md` below 768px. */
+  mobileBreakpoint?: "sm" | "md";
+  /** Uploaded posters cover their art-directed frame; the bundled promo keeps contain. */
+  posterFit?: "cover" | "contain";
 };
 
 /** The Helix-branded fallback shown while no banners have been published. */
@@ -146,7 +150,10 @@ function ImageSlidePoster({ slide, priority }: { slide: HeroImageSlide; priority
     <img
       src={posterSrc(slide.imageUrl)}
       alt={slide.altText?.trim() || "Helix promotion"}
-      className={cn("h-full w-full", slide.mobileImageUrl ? "object-contain" : "object-cover")}
+      className={cn(
+        "h-full w-full",
+        slide.posterFit === "cover" ? "object-cover" : slide.mobileImageUrl ? "object-contain" : "object-cover",
+      )}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
     />
@@ -156,7 +163,10 @@ function ImageSlidePoster({ slide, priority }: { slide: HeroImageSlide; priority
 
   return (
     <picture className="block h-full w-full">
-      <source media="(max-width: 639px)" srcSet={posterSrc(slide.mobileImageUrl)} />
+      <source
+        media={slide.mobileBreakpoint === "md" ? "(max-width: 767px)" : "(max-width: 639px)"}
+        srcSet={posterSrc(slide.mobileImageUrl)}
+      />
       {image}
     </picture>
   );
@@ -333,12 +343,21 @@ export function HeroSection() {
       kind: "image",
       id: slide.id,
       imageUrl: slide.imageUrl,
+      mobileImageUrl: isRenderableImageSrc(slide.mobileImageUrl) ? slide.mobileImageUrl.trim() : undefined,
+      mobileBreakpoint: "md",
+      posterFit: "cover",
       targetUrl: slide.targetUrl,
       altText: slide.altText,
     }));
 
   const slides: Slide[] = !isLoading && uploadedSlides.length > 0 ? uploadedSlides : STATIC_SLIDES;
-  const hasStaticPromo = slides.some((slide) => slide.kind === "image" && slide.mobileImageUrl);
+  const isStaticFallback = slides.some((slide) => slide.kind === "g");
+  const hasStaticPromo =
+    isStaticFallback && slides.some((slide) => slide.kind === "image" && slide.mobileImageUrl);
+  // Admin-uploaded posters follow boAt's art direction: 1440 × 600 (12:5) on
+  // desktop, with an optional dedicated mobile banner (1080 × 720, 3:2) below
+  // 768px. Without a mobile upload, the desktop poster simply scales at 12:5.
+  const hasUploadedPoster = !isLoading && uploadedSlides.length > 0;
   const slideCountRef = useRef(slides.length);
 
   useEffect(() => {
@@ -350,6 +369,10 @@ export function HeroSection() {
   // rather than in an effect, so nothing is written back just to fix a read.
   const activeIndex = current < slides.length ? current : 0;
   const activeSlide = slides[activeIndex];
+  const activeHasMobileArtwork =
+    activeSlide?.kind === "image" &&
+    activeSlide.mobileBreakpoint === "md" &&
+    Boolean(activeSlide.mobileImageUrl);
   const activePaper = activeSlide?.kind === "g" && activeSlide.tone === "paper";
   const mobileShade = activeSlide ? mobileShadeFor(activeSlide) : "#1a2024";
 
@@ -418,7 +441,8 @@ export function HeroSection() {
     >
       <div
         className={cn(
-          "hero-ambient mx-auto mt-0 w-full max-w-[1360px] sm:mt-3 sm:w-[calc(100%-48px)] lg:w-[calc(100%-32px)] lg:max-w-[1920px]",
+          "hero-ambient mx-auto mt-0 w-full sm:mt-3 sm:w-[calc(100%-48px)] lg:w-[calc(100%-32px)]",
+          hasUploadedPoster ? "max-w-[1440px]" : "max-w-[1360px] lg:max-w-[1920px]",
           hasStaticPromo && "hero-ambient--framed",
         )}
         style={{ "--hero-mobile-shade": mobileShade } as CSSProperties}
@@ -426,11 +450,16 @@ export function HeroSection() {
         <div
           className={cn(
             "relative overflow-hidden",
-            hasStaticPromo
-              ? "h-[259px] sm:h-[300px] sm:rounded-[24px] sm:bg-[#07090d] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
-              : activeSlide?.kind === "g"
-                ? "rounded-[16px] bg-surface-warm sm:rounded-[24px] sm:h-[300px] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
-                : "h-[140px] rounded-[16px] border border-border bg-white sm:h-[250px] sm:rounded-[24px] lg:h-[340px] xl:h-[360px]",
+            hasUploadedPoster
+              ? cn(
+                  "rounded-[16px] border border-border bg-white sm:rounded-[24px]",
+                  activeHasMobileArtwork ? "aspect-[3/2] md:aspect-[12/5]" : "aspect-[12/5]",
+                )
+              : hasStaticPromo
+                ? "h-[259px] sm:h-[300px] sm:rounded-[24px] sm:bg-[#07090d] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
+                : activeSlide?.kind === "g"
+                  ? "rounded-[16px] bg-surface-warm sm:rounded-[24px] sm:h-[300px] lg:aspect-[1976/688] lg:h-auto lg:rounded-none"
+                  : "h-[140px] rounded-[16px] border border-border bg-white sm:h-[250px] sm:rounded-[24px] lg:h-[340px] xl:h-[360px]",
           )}
           onTouchStart={(event) => {
             touchStart.current = event.touches[0].clientX;

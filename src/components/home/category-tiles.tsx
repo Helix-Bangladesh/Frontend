@@ -231,11 +231,11 @@ export function CategoryTiles() {
       <div className="mx-auto max-w-[720px] px-5 text-center">
         <h2
           id="home-categories-heading"
-          className="font-sans text-[clamp(1.75rem,4.5vw,2.5rem)] font-[650] leading-[1.1] tracking-[-0.03em] text-ink"
+          className="font-sans text-[clamp(1.5rem,4.2vw,2.5rem)] font-[650] leading-[1.1] tracking-[-0.03em] text-ink"
         >
           Product Categories
         </h2>
-        <p className="mx-auto mt-2 max-w-[540px] text-[13.5px] leading-[1.7] text-ink-soft sm:mt-2.5 sm:text-[14.5px] lg:text-[15px]">
+        <p className="mx-auto mt-2 max-w-[540px] text-[14px] leading-[1.65] text-ink-soft sm:mt-2.5 sm:text-[15px]">
           Chosen for everyday life.
         </p>
       </div>
@@ -300,7 +300,7 @@ export function CategoryTiles() {
                           )}
                         />
                       </span>
-                      <h3 className="m-0 mb-0.5 flex h-[2.5em] w-full items-center justify-center text-center text-[clamp(10.5px,3vw,13px)] font-normal leading-[1.25] tracking-[-0.01em] text-ink sm:mb-0 sm:text-[clamp(15px,2.1vw,24px)] lg:text-[clamp(14px,1.25vw,16px)]">
+                      <h3 className="m-0 mb-0.5 flex h-[2.5em] w-full items-center justify-center text-center text-[clamp(12px,3.3vw,13.5px)] font-normal leading-[1.25] tracking-[-0.01em] text-ink sm:mb-0 sm:text-[15px] xl:text-[16px]">
                         <span className="line-clamp-2">{category.label}</span>
                       </h3>
                     </Link>
