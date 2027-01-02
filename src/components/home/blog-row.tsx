@@ -1,52 +1,57 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { BlogPostCard, formatBlogDate } from "@/components/blog/blog-post-card";
+import { formatBlogDate } from "@/components/blog/blog-post-card";
 import { ProductImage } from "@/components/common/product-image";
+import { SectionBoxHeader } from "@/components/home/section-box-header";
+import { ViewAllLink } from "@/components/home/view-all-link";
 import { HelixMark } from "@/components/layout/helix-logo";
-import { Section } from "@/components/home/section";
 import { getPublishedBlogPosts } from "@/lib/blog";
 import type { BlogPostSummary } from "@/types/blog";
 
-/** One scan-friendly article row for phones: thumbnail, category, date and a two-line title. */
-function CompactBlogRow({ post }: { post: BlogPostSummary }) {
+/** One horizontally scrollable article card, following boAt's image-first blog layout. */
+function BlogRailCard({ post }: { post: BlogPostSummary }) {
   const date = formatBlogDate(post.publishedAt ?? post.createdAt);
 
   return (
-    <article>
+    <article className="group w-[80vw] shrink-0 snap-start lg:w-[32%]">
       <Link
         href={`/blog/${post.slug}`}
-        className="group flex items-center gap-3 p-3 no-underline transition-colors hover:bg-[#fbfaf8] active:bg-surface-warm"
+        className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[#e8e5df] bg-[#fafafa] no-underline shadow-[0_2px_10px_rgba(15,17,22,0.025)] transition-[border-color,box-shadow] duration-300 ease-out hover:border-[#d6d6d2] hover:shadow-[0_12px_28px_rgba(15,17,22,0.09)]"
       >
-        <span className="relative block h-[72px] w-[88px] shrink-0 overflow-hidden rounded-[10px] bg-[#fff3df] min-[380px]:h-[76px] min-[380px]:w-[104px]">
+        <span className="relative block aspect-[600/304] w-full shrink-0 overflow-hidden bg-[#f3f1ed]">
           {post.coverImage ? (
             <ProductImage
               src={post.coverImage}
               alt=""
               fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 379px) 88px, 104px"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              sizes="(max-width: 1023px) 80vw, 32vw"
             />
           ) : (
-            <span aria-hidden="true" className="flex h-full w-full items-center justify-center">
-              <HelixMark className="h-8 w-auto" />
+            <span aria-hidden="true" className="flex h-full w-full items-center justify-center bg-[#fff3df]">
+              <HelixMark className="h-10 w-auto" />
             </span>
           )}
         </span>
 
-        <span className="min-w-0 flex-1">
-          <span className="flex flex-col items-start gap-0.5 text-[10px] leading-[1.3] text-ink/45">
-            <span className="font-semibold uppercase tracking-[0.12em] text-accent">{post.category}</span>
-            {date ? <span>{date}</span> : null}
-          </span>
-          <span className="mt-1.5 line-clamp-3 block font-sans text-[14px] font-semibold leading-[1.35] tracking-[-0.01em] text-ink transition-colors group-hover:text-[#2c5cf2] min-[380px]:line-clamp-2">
+        <span className="flex flex-1 flex-col px-3 pb-3 pt-[11px]">
+          <h3 className="line-clamp-2 h-10 font-sans text-[16px] font-[700] leading-[20px] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-accent">
             {post.title}
+          </h3>
+
+          <span className="mt-auto flex items-center justify-between gap-3 pt-[22px]">
+            {date ? (
+              <span className="whitespace-nowrap text-[12px] font-medium leading-none text-ink-muted">{date}</span>
+            ) : (
+              <span />
+            )}
+            <span
+              className="min-w-0 truncate text-right text-[12px] font-[700] leading-none text-accent"
+              title={post.category}
+            >
+              {post.category}
+            </span>
           </span>
         </span>
-
-        <ChevronRight
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-ink/25 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-[#2c5cf2]"
-        />
       </Link>
     </article>
   );
@@ -54,28 +59,27 @@ function CompactBlogRow({ post }: { post: BlogPostSummary }) {
 
 /** Latest articles from the admin. Hidden until at least one is published. */
 export async function BlogRow() {
-  const posts = (await getPublishedBlogPosts()).slice(0, 3);
+  const posts = (await getPublishedBlogPosts()).slice(0, 6);
   if (posts.length === 0) return null;
 
   return (
-    <Section title="Read Blogs" titleClassName="mb-4 text-lg sm:mb-8 sm:text-xl md:text-2xl lg:mb-10">
-      <div className="divide-y divide-[#efede9] overflow-hidden rounded-[14px] border border-[#e8e5df] bg-white shadow-[0_2px_10px_rgba(15,17,22,0.025)] sm:hidden">
-        {posts.map((post) => (
-          <CompactBlogRow key={post.slug} post={post} />
-        ))}
+    <section aria-labelledby="home-blog-heading" className="mx-auto mb-[25px] max-w-[1440px]">
+      <div className="px-4 sm:px-6 lg:px-12">
+        <SectionBoxHeader id="home-blog-heading" title="Read Blogs" action={<ViewAllLink href="/blog" />} />
       </div>
 
-      <div className="hidden gap-4 sm:grid sm:grid-cols-3">
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Latest blog articles"
+        tabIndex={0}
+        data-swipe-ignore="true"
+        className="flex snap-x snap-mandatory scroll-pl-4 gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 pb-2 outline-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:scroll-pl-6 sm:px-6 lg:scroll-pl-12 lg:gap-[30px] lg:px-12"
+      >
         {posts.map((post) => (
-          <BlogPostCard key={post.slug} post={post} />
+          <BlogRailCard key={post.slug} post={post} />
         ))}
       </div>
-
-      <div className="mt-4 text-center sm:mt-6">
-        <Link href="/blog" className="inline-block rounded-md bg-[#f2a93b] px-6 py-2.5 text-sm font-semibold text-ink no-underline">
-          Read All Blogs
-        </Link>
-      </div>
-    </Section>
+    </section>
   );
 }
