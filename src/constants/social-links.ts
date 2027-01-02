@@ -3,10 +3,9 @@
 // module, and Node resolves relative specifiers by their real file name.
 
 /**
- * Social profiles shown in the storefront footer.
- *
- * Add Helix's real profile URLs here at launch. Until then each network renders as
- * "coming soon" instead of linking to an account that does not belong to Helix.
+ * Social profiles shown in the storefront footer and mirrored in the
+ * Organization JSON-LD `sameAs` list. Networks not listed here render as
+ * "coming soon" instead of linking to an unrelated account.
  */
 
 /** Social network keys used by the footer icons and the SEO sameAs map. */
@@ -18,4 +17,20 @@ export type SocialLink = {
   icon: SocialIconName;
 };
 
-export const SOCIAL_LINKS: readonly SocialLink[] = [];
+export const SOCIAL_LINKS: readonly SocialLink[] = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/helixbangladeshofficial",
+    icon: "facebook",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/helix_bangladesh/",
+    icon: "instagram",
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@helix.bangladesh",
+    icon: "tiktok",
+  },
+];
