@@ -359,7 +359,7 @@ export default function AfterSalesSupportPage() {
                     <div className="relative">
                       <HelixWordmark className="h-auto w-[132px] text-white" />
                       <p className="mt-4 max-w-[230px] text-sm leading-6 text-white/65">
-                        Thoughtful technology for the everyday, backed by care that stays.
+                        Exceptional customer service, backed by care that stays.
                       </p>
                     </div>
                   </div>

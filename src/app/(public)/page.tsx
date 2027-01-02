@@ -10,15 +10,14 @@ import { BrandStrip } from "@/components/home/brand-strip";
 import { TopPicks } from "@/components/home/top-picks";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { JsonLd } from "@/components/seo/json-ld";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/constants/site";
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { SITE_HOME_TITLE } from "@/constants/site";
 import { getInitialHomePromiseBar } from "@/lib/home-promise-bar-server";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: SITE_HOME_TITLE,
-  description:
-    "Explore smarter technology, everyday essentials and useful gadgets — chargers, cables, power banks and mobile accessories at Helix in Bangladesh.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   path: "/",
   // The title already carries the brand; the root template would repeat it.
   absoluteTitle: true,

@@ -5,7 +5,7 @@ import { WARRANTY_MONTHS } from "@/constants/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Meet Helix: a Bangladesh-based destination for thoughtfully chosen chargers, cables, power banks, audio and everyday mobile accessories.",
+    "Meet Helix: the biggest online gadget shop in Bangladesh for chargers, cables, power banks, audio and smart accessories at the best price, with exceptional customer service.",
   alternates: { canonical: "/about" },
 };
 
@@ -20,10 +20,9 @@ export default function AboutPage() {
 
         <div className="mt-5 space-y-5 text-[16.5px] font-normal leading-[1.75] text-[#1b1b1d] sm:mt-6 sm:space-y-6 sm:text-[18.5px] sm:leading-[1.8] lg:text-justify">
           <p>
-            Helix is a Bangladesh-based destination for thoughtfully chosen mobile accessories and everyday
-            charging essentials. We bring together reliable chargers, cables, power banks, audio and other
-            useful technology under one roof, so building a better everyday setup is simpler to find, compare
-            and trust.
+            Helix is the biggest online gadget shop in Bangladesh. We bring together chargers, cables, power
+            banks, audio and smart accessories from trusted brands at the best price, with exceptional customer
+            service — so every gadget you need for daily life is simpler to find, compare and trust.
           </p>
 
           <h2 className="text-center text-[21px] font-[700] leading-snug tracking-[-0.01em] text-black sm:text-[23px]">
@@ -59,8 +58,8 @@ export default function AboutPage() {
           </h2>
           <ul className="list-disc space-y-3 pl-5 marker:text-[#a1a1aa]">
             <li>
-              <strong className="font-[600] text-black">A considered selection:</strong> rather than stocking
-              everything, we look for useful products that fit real routines and offer genuine day-to-day value.
+              <strong className="font-[600] text-black">A wide, trusted range:</strong> we bring together the
+              gadgets and accessories people use every day and offer them at the best price we can.
             </li>
             <li>
               <strong className="font-[600] text-black">Guidance you can use:</strong> if a charger or cable is
@@ -96,7 +95,8 @@ export default function AboutPage() {
             <Link href="/contact" className={linkClass}>
               get in touch with our team
             </Link>{" "}
-            whenever you need a hand. Welcome to Helix, where thoughtful technology is made for the everyday.
+            whenever you need a hand. Welcome to Helix, your ultimate destination for every gadget you need in
+            daily life.
           </p>
         </div>
       </article>

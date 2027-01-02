@@ -45,9 +45,9 @@ const G_SLIDES: HeroGSlide[] = [
   {
     kind: "g",
     id: "g-discover",
-    eyebrow: "The Helix edit / Everyday tech",
+    eyebrow: "The Helix edit / Everyday gadgets",
     title: "Discover what's next.",
-    text: "Explore smarter technology, everyday essentials, and useful gadgets from the brands you trust.",
+    text: "The ultimate destination for all your gadget needs — at the best price, with exceptional customer service.",
     primaryLabel: "Explore products",
     primaryHref: "/shop",
     secondaryLabel: "View the power edit",

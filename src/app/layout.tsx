@@ -13,18 +13,12 @@ import { GoogleAuthProvider } from "@/providers/google-auth-provider";
 import { StoreHydration } from "@/components/providers/store-hydration";
 import { BotProtection } from "@/components/providers/bot-protection";
 import { SwipeHistory } from "@/components/common/swipe-history";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { SiteLoader } from "@/components/layout/site-loader";
-import { MobileBottomBar } from "@/components/layout/mobile-bottom-bar";
-import { CartDrawer } from "@/components/cart/cart-summary";
+import { StorefrontLayout } from "@/components/layout/storefront-layout";
 import { Toaster } from "@/components/ui/toaster";
-import { PromotionCampaign } from "@/components/common/promotion-campaign";
-import { BackToTop } from "@/components/layout/back-to-top";
-import { ChatButtons } from "@/components/layout/chat-buttons";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { AnalyticsConsentBanner } from "@/components/analytics/analytics-consent";
-import { SITE_NAME, SITE_HOME_TITLE, SITE_DESCRIPTION, SITE_URL } from "@/constants/site";
+import { SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "@/constants/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -39,11 +33,11 @@ export const metadata: Metadata = {
   // social scrapers silently ignore.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_HOME_TITLE,
+    default: SITE_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: ["Helix", "electronics", "charger", "cable", "power bank", "mobile accessories", "bangladesh"],
+  keywords: ["Helix", "online gadget shop Bangladesh", "gadgets", "electronics", "charger", "cable", "power bank", "mobile accessories", "bangladesh"],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -71,7 +65,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: SITE_HOME_TITLE,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -81,7 +75,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_HOME_TITLE,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },
@@ -113,17 +107,8 @@ export default function RootLayout({
             <StoreHydration />
             <GoogleAnalytics />
             <AnalyticsConsentBanner />
-            <Navbar />
-            <CartDrawer />
             <Toaster />
-            <PromotionCampaign />
-            <BackToTop />
-            <ChatButtons />
-            <div className="flex flex-1 flex-col bg-[#06070a]">
-              <main className="relative flex-1 overflow-clip rounded-b-[32px] bg-surface sm:rounded-b-[64px] lg:rounded-b-[96px]">{children}</main>
-              <Footer />
-            </div>
-            <MobileBottomBar />
+            <StorefrontLayout>{children}</StorefrontLayout>
           </QueryProvider>
         </GoogleAuthProvider>
       </body>

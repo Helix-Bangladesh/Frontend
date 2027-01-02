@@ -5,9 +5,10 @@ import type { Product } from "@/types/product";
 import { CATALOG_2026_PRODUCTS } from "./catalog-2026.ts";
 
 export const SITE_NAME = "Helix";
-export const SITE_HOME_TITLE = `${SITE_NAME}: Best E-commerce Site in Bangladesh for Authentic Products`;
+export const SITE_TAGLINE = "The Biggest Online Gadget Shop in Bangladesh";
+export const SITE_TITLE = `${SITE_NAME}: ${SITE_TAGLINE}`;
 export const SITE_DESCRIPTION =
-  "Thoughtfully chosen technology, everyday essentials and useful gadgets from Helix in Bangladesh.";
+  "The ultimate destination for all your gadget needs in your daily life at the best price in Bangladesh, with exceptional customer service.";
 export const SITE_URL = "https://helixbangladesh.com";
 
 /** Shared “last updated” date shown on the company policy pages. */

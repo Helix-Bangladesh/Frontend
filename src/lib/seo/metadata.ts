@@ -9,7 +9,7 @@
  * Relative `.ts` imports keep this module loadable by `scripts/verify-seo.ts`.
  */
 import type { Metadata } from "next";
-import { SITE_NAME } from "../../constants/site.ts";
+import { SITE_NAME, SITE_TAGLINE } from "../../constants/site.ts";
 import { absoluteUrl } from "./urls.ts";
 
 /**
@@ -29,7 +29,7 @@ export const DEFAULT_OG_IMAGE = {
   url: "/og_default.png",
   width: 1733,
   height: 908,
-  alt: `${SITE_NAME} — Thoughtful tech for everyday life`,
+  alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
 } as const;
 
 export interface PageMetadataInput {

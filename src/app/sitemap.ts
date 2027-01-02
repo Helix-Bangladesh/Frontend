@@ -13,8 +13,7 @@ import type { MetadataRoute } from "next";
 import { getSeoBlogPosts, getSeoCatalog } from "../lib/seo/data.ts";
 import { buildSitemapEntries } from "../lib/seo/sitemap.ts";
 
-// Next.js requires a literal here; keep in sync with blog fetch revalidation.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { products, combos } = await getSeoCatalog();

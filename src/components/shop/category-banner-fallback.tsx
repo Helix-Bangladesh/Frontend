@@ -1,3 +1,5 @@
+import { SITE_TAGLINE } from "@/constants/site";
+
 /** Short banner lines used until the admin uploads a picture for the category. */
 const TAGLINE_BY_SLUG: Record<string, string> = {
   cables: "Power, without the tangle.",
@@ -15,10 +17,10 @@ const TAGLINE_BY_SLUG: Record<string, string> = {
   "gaming-gear": "Play longer. React faster.",
   "smart-gadgets": "Clever upgrades for every day.",
   "storage-memory": "Room for every memory.",
-  "home-appliances": "Thoughtful tech for everyday living.",
+  "home-appliances": "Smart comfort for everyday living.",
 };
 
-const DEFAULT_TAGLINE = "Thoughtful technology for the everyday.";
+const DEFAULT_TAGLINE = `${SITE_TAGLINE}.`;
 
 /**
  * Helix artwork shown when a category has no uploaded banner. It keeps the

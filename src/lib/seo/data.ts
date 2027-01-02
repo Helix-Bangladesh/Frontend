@@ -30,11 +30,8 @@ import { BLOG_POSTS } from "../../constants/blog.ts";
 /** Abort a metadata fetch after this long; a page render must never hang. */
 const FETCH_TIMEOUT_MS = 4000;
 
-/** How long a successful catalogue metadata fetch stays warm. */
+/** How long a successful metadata fetch stays warm. */
 const REVALIDATE_SECONDS = 3600;
-
-/** Blog publishing is immediate, so sitemap discovery refreshes more often. */
-export const BLOG_SITEMAP_REVALIDATE_SECONDS = 300;
 
 /** Max rows requested when building the sitemap. */
 const CATALOG_PAGE_SIZE = 200;
@@ -59,7 +56,7 @@ function isProduct(value: unknown): value is Product {
 }
 
 /** GET a JSON document, or `null` for any failure. Never throws. */
-async function fetchJson(path: string, revalidateSeconds = REVALIDATE_SECONDS): Promise<unknown | null> {
+async function fetchJson(path: string): Promise<unknown | null> {
   const base = apiBase();
   if (!base) {
     return null;
@@ -69,7 +66,7 @@ async function fetchJson(path: string, revalidateSeconds = REVALIDATE_SECONDS): 
     const init: NextFetchInit = {
       headers: { accept: "application/json" },
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      next: { revalidate: revalidateSeconds },
+      next: { revalidate: REVALIDATE_SECONDS },
     };
     const response = await fetch(`${base}${path}`, init);
     if (!response.ok) {
@@ -250,7 +247,7 @@ export async function getSeoBlogPosts(): Promise<SeoBlogPost[]> {
         return BLOG_POSTS.map((post) => ({ slug: post.slug, createdAt: post.date }));
     }
 
-    const payload = await fetchJson("/blog", BLOG_SITEMAP_REVALIDATE_SECONDS);
+    const payload = await fetchJson("/blog");
     const remote = (payload as { posts?: unknown } | null)?.posts;
     if (!Array.isArray(remote)) return [];
 
